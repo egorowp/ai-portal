@@ -10,7 +10,7 @@
     "models",
     "Hugging Face"
   ],
-  "status": "review",
+  "status": "rejected",
   "created_at": "2026-11-25T11:24:10.430787+00:00",
   "summary": "По предоставленным метаданным речь идёт о модели с идентификатором 3a8c4bfd2cab59af, slug zakir0101/llm-l1-v30, названием zakir0101/llm-l1-v30 и описанием «Модель из каталога Hugging Face». Модель зарегистрирована в Hugging Face, имеет теги models и Hugging Face, статус review. Данных о её архитектуре, параметрах, обучающих данных, возможностях и применении недостаточно. Первоисточник: https://huggingface.co/zakir0101/llm-l1-v30.",
   "content": {
@@ -20,5 +20,21 @@
   },
   "ai_provider": "openrouter",
   "ai_model": "openrouter/free",
-  "generated_at": "2026-11-25T15:41:18.969014+00:00"
+  "generated_at": "2026-11-25T15:41:18.969014+00:00",
+  "review": {
+    "history": [
+      {
+        "action": "reject",
+        "status": "rejected",
+        "actor": "editor",
+        "timestamp": "2026-11-30T18:40:21.273Z",
+        "comment": "Модель в статусе review"
+      }
+    ],
+    "revision": 1,
+    "reviewed_by": "editor",
+    "reviewed_at": "2026-11-30T18:40:21.273Z",
+    "decision": "reject",
+    "comment": "Модель в статусе review"
+  }
 }
