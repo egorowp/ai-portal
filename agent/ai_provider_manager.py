@@ -274,24 +274,31 @@ class AIProviderManager:
                         bool(refusal),
                         len(tool_calls),
                     )
+                
                     raise AIProviderError(
-                        "Provider returned empty response "
-                        f"(finish_reason={finish_reason}, refusal={bool(refusal)}, "
-                        f"tool_calls={len(tool_calls)})"
+                        f"Provider returned empty response "
+                        f"(finish_reason={finish_reason}, "
+                        f"refusal={bool(refusal)}, tool_calls={len(tool_calls)})"
                     )
+
                 if validator is not None:
                     validator(content)
                 return GenerationResult(content, provider.name, provider.model)
             except Exception as error:
                 retryable = self._is_retryable(error)
+
+                
                 if retryable:
                     failures = self.transient_failures.get(provider.name, 0) + 1
                     self.transient_failures[provider.name] = failures
+                
                     if failures >= self.circuit_breaker_threshold:
                         self.disabled_providers.add(provider.name)
+                
                         logger.error(
-                            "Circuit breaker OPEN: provider=%s disabled for the rest "
-                            "of this run after %d consecutive transient failures",
+                            "Circuit breaker OPEN: provider=%s "
+                            "disabled for the rest of this run after %d "
+                            "consecutive transient failures",
                             provider.name,
                             failures,
                         )

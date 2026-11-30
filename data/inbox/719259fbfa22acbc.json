@@ -1,0 +1,15 @@
+{
+  "id": "719259fbfa22acbc",
+  "slug": "show-hn-nuv1-a-real-time-animated-character-on-esp32-s3-board",
+  "title": "Show HN: Nuv1, a real time animated character on ESP32-S3 board",
+  "url": "https://nuv1.com/",
+  "source": "Hacker News",
+  "published_at": "2026-11-29T09:47:41Z",
+  "description": "Hi, my name is Massimo and I&#x27;m part of NuvolaProject, an artistic crew based in Rome (Italy). Let me introduce our very last project, Nuv1 a fully animated interactive character, with AI powered evolution to install with a custom firmware on the Waveshare ESP32-S3-Touch-AMOLED-1.75C). It has a lot of functionalities (clock with multiple watch faces, stopwatch, meteo, voice note recording) and with the (still to be released) iOS app it will do even more. Technicalities: no video, no sprite, every frame is computed on the chip. The eyes run at 60fps, the body at around 30 on the 466x466 AMOLED. There is a small neural network that runs directly on the chip that will change the character attitude according to the way the user interacts with it. It can even reacts when it meets another Nuv1. I put a lot of attention on privacy, no camera, no constant audio recording (it records audio only when you press the dedicated button), even the AI process (with the iOS APP) could run on your mobile for STT or even your custom server if you don&#x27;t want to use third parties providers (like Anthropic or OpenAI, even if Nuv1 is compatible with their APIs and you probably need it if you want",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-11-29T14:16:16.558529+00:00"
+}

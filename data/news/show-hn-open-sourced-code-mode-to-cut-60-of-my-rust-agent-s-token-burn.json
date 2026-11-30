@@ -1,0 +1,27 @@
+{
+  "id": "3300cef8bc936b17",
+  "slug": "show-hn-open-sourced-code-mode-to-cut-60-of-my-rust-agent-s-token-burn",
+  "title": "Show HN: Open-Sourced Code Mode to Cut ~60% of My Rust Agent's Token Burn",
+  "url": "https://github.com/legend-of-alan/ghostmode",
+  "source": "Hacker News",
+  "published_at": "2026-11-27T11:51:03Z",
+  "description": "For those who are tracking, Anthropic released an announcement last week about their experimental code mode for Claude Code, claiming some bonkers token savings when it comes to tool calls (95% on some workloads(1)). I haven&#x27;t benchmarked it myself, but independent studies come in somewhere closer to 60~70% savings (2), but I digress. TLDR; I built an open-source version for the community. Context: I&#x27;m writing an AI RPG engine called Spookery, and I immediately wanted to try this technique for myself when I heard of it. Agent deployment is currently dominated by token costs, especially during tool calling (single prompt generating tens or hundreds of tool calls). Unfortunately, it looks like the only ones who are doing this seriously are big agentic products like Claude Code and Codex. So, I thought it&#x27;d be fun to try it myself and bring it to you all! The idea of Code Mode is simple but powerful. Instead of passing back tool call results back to the LLM one at a time, let the LLM batch calls by letting it write a short script using your tools. Basically taking 30 trips to the grocery store for 30 items and turning it into one trip to the store with a list in-hand. T",
+  "tags": [
+    "AI",
+    "LLM",
+    "Rust",
+    "Open Source",
+    "Token Efficiency"
+  ],
+  "status": "review",
+  "created_at": "2026-11-27T15:06:03.832916+00:00",
+  "summary": "Открытый проект Ghostmode реализует «code mode» – способ, позволяющий LLM‑агенту группировать вызовы инструментов в один скрипт, что сокращает расход токенов примерно на 60 % по сравнению с обычным поочерёдным вызовом.",
+  "content": {
+    "kids": "Представь, что тебе нужно купить 30 разных продуктов. Вместо того, чтобы идти в магазин 30 раз, ты берёшь список и идёшь один раз. Так же работает code mode: вместо того, чтобы каждый раз спрашивать у ИИ, как выполнить отдельную задачу, он пишет маленькую программу, которая делает всё сразу, и тратит меньше «слов‑монеток» (токенов). Это помогает экономить ресурсы и делать игры и программы быстрее.",
+    "general": "Code mode – это метод, при котором вместо последовательных запросов к языковой модели для каждого отдельного действия она генерирует короткий скрипт, который сразу выполняет несколько действий. Такой подход уменьшает количество токенов, передаваемых между моделью и инструментами, что существенно снижает стоимость работы агентов, особенно в сценариях с большим числом вызовов (например, в игровых движках). Открытая реализация Ghostmode, написанная на Rust, доступна сообществу и позволяет интегрировать эту оптимизацию в собственные проекты без необходимости использовать закрытые сервисы.",
+    "pro": "Ghostmode реализует code mode в виде библиотеки на Rust. Основная идея – вместо последовательных запросов LLM генерирует скрипт (например, на Python или Bash), который использует доступные инструменты и возвращает агрегированный результат. Технически это уменьшает количество токен‑трафика, так как один запрос‑ответ заменяет десятки небольших запросов. По независимым измерениям экономия токенов составляет 60‑70 % (в некоторых тестах Anthropic заявлял до 95 %, но такие цифры не подтверждены в открытых исследованиях). Проект открытый (GitHub – legend‑of‑alan/ghostmode) и может быть подключён к любой LLM‑агентской системе через API‑интерфейс, предоставляющий функции: generate_script, execute_script, parse_results. Поддерживается интеграция с инструментами через JSON‑описание. Ограничения: эффективность зависит от характера задач и от того, насколько хорошо модель умеет генерировать корректный скрипт; в случае ошибок скрипта требуется fallback‑механизм."
+  },
+  "ai_provider": "groq",
+  "ai_model": "openai/gpt-oss-120b",
+  "generated_at": "2026-11-28T14:15:10.297056+00:00"
+}

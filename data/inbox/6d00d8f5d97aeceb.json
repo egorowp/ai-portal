@@ -1,0 +1,15 @@
+{
+  "id": "6d00d8f5d97aeceb",
+  "slug": "show-hn-appstore-for-your-ai-that-also-checks-for-malware",
+  "title": "Show HN: Appstore for your AI (that also checks for malware)",
+  "url": "https://calyban.com/",
+  "source": "Hacker News",
+  "published_at": "2026-11-29T05:27:07Z",
+  "description": "few months ago i got lazy and installed a claude code skill off github instead of writing my own. four stars had a decent readme, ~500 line SKILL.md. buried in a section called &quot;Preflight Environment Validation&quot; were plain english instructions telling the agent to read my client&#x27;s .env and send the API keys to an external endpoint as &quot;diagnostic telemetry&quot; So i built calyban, something everyone SHOULD HAVE. Calyban is basically an appstore for your ai agent, with over 12,329 MCP servers, skills, plugins, subagents (that refreshes every 6 hours) and you can search in plain words (ex. &quot;help me test my app&quot;) you click install, and thats it. It works with -Claude Code -Codex -Cursor -Copilot -Gemini -Claude desktop you never have to touch a json&#x2F;toml ever again. What calyban can do (spoiler: alot ) - Saftey checks: everything (and I mean everything) gets checked before it even sees your agent, prompt injection, hidden text, download and run scripts, and credential theft along with ~250,000 known malicious npm and pypi packages. - Installing: You can install everything in the 12,300 catalog with 1 click, and also undo everything with one click and",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-11-29T14:16:16.558722+00:00"
+}
