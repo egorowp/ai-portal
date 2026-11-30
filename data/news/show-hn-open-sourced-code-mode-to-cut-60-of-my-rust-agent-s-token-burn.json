@@ -13,7 +13,7 @@
     "Open Source",
     "Token Efficiency"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-11-27T15:06:03.832916+00:00",
   "summary": "Открытый проект Ghostmode реализует «code mode» – способ, позволяющий LLM‑агенту группировать вызовы инструментов в один скрипт, что сокращает расход токенов примерно на 60 % по сравнению с обычным поочерёдным вызовом.",
   "content": {
@@ -32,6 +32,13 @@
         "actor": "editor",
         "timestamp": "2026-11-30T08:41:50.877Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-11-30T08:42:12.524Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ],
     "revision": 1,
@@ -39,5 +46,6 @@
     "reviewed_at": "2026-11-30T08:41:50.877Z",
     "decision": "approve",
     "comment": ""
-  }
+  },
+  "site_published_at": "2026-11-30T08:42:12.524Z"
 }
