@@ -16,7 +16,7 @@
     "RAG",
     "unavailable-repo"
   ],
-  "status": "review",
+  "status": "rejected",
   "created_at": "2026-11-24T13:47:30.201052+00:00",
   "summary": "Репозиторий на GitHub (freshertalk/tcs-ai-hackathon-2025) заявлен как проект с использованием ИИ для помощи сотрудникам TCS в изучении внутренних проектов, подготовке к собеседованиям и карьерном росте. Однако первоисточник по ссылке https://github.com/freshertalk/tcs-ai-hackathon-2025 возвращает ошибку 404 (не найден). Детали реализации, архитектуры, используемых моделей и лицензии проверить невозможно.",
   "content": {
@@ -26,5 +26,21 @@
   },
   "ai_provider": "openrouter",
   "ai_model": "openrouter/free",
-  "generated_at": "2026-11-25T11:25:29.514260+00:00"
+  "generated_at": "2026-11-25T11:25:29.514260+00:00",
+  "review": {
+    "history": [
+      {
+        "action": "reject",
+        "status": "rejected",
+        "actor": "editor",
+        "timestamp": "2026-11-30T18:41:37.948Z",
+        "comment": "Статус: review. Ошибка генерации: HTTP 404 Not Found"
+      }
+    ],
+    "revision": 1,
+    "reviewed_by": "editor",
+    "reviewed_at": "2026-11-30T18:41:37.948Z",
+    "decision": "reject",
+    "comment": "Статус: review. Ошибка генерации: HTTP 404 Not Found"
+  }
 }
