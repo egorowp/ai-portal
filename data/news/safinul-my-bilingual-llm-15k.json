@@ -13,7 +13,7 @@
     "model",
     "AI"
   ],
-  "status": "review",
+  "status": "rejected",
   "created_at": "2026-11-26T15:17:57.945301+00:00",
   "summary": "Модель Safinul/my-bilingual-llm-15k размещена в каталоге Hugging Face и, судя по названию, представляет собой небольшую языковую модель, способную работать с двумя языками.",
   "content": {
@@ -23,5 +23,21 @@
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",
-  "generated_at": "2026-11-29T14:16:32.157508+00:00"
+  "generated_at": "2026-11-29T14:16:32.157508+00:00",
+  "review": {
+    "history": [
+      {
+        "action": "reject",
+        "status": "rejected",
+        "actor": "editor",
+        "timestamp": "2026-11-30T08:40:53.822Z",
+        "comment": "Не нужная статья"
+      }
+    ],
+    "revision": 1,
+    "reviewed_by": "editor",
+    "reviewed_at": "2026-11-30T08:40:53.822Z",
+    "decision": "reject",
+    "comment": "Не нужная статья"
+  }
 }
