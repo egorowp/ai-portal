@@ -1,0 +1,15 @@
+{
+  "id": "9f6cb7b17e790cbe",
+  "slug": "show-hn-i-built-a-shared-drive-that-runs-web-apps",
+  "title": "Show HN: I built a shared drive that runs web apps",
+  "url": "https://www.usefolio.ai",
+  "source": "Hacker News",
+  "published_at": "2026-11-30T14:38:30Z",
+  "description": "tldr; Folio is a shared drive that can also run web apps that are stored on it. Check out this 12 min demo here: https:&#x2F;&#x2F;www.usefolio.ai&#x2F;docs&#x2F;demo and a quick 1.5min video overview on the landing page here: https:&#x2F;&#x2F;www.usefolio.ai&#x2F; . We’re giving it out for free for now (until we can’t stomach the compute bill). We are affiliate marketers, and we build a lot of one-off tools for creating videos with AI. Our tools and files ended up scattered across git repos, local computers, cloud drives, AI artifacts etc. We wanted something to help organize everything in one place, cloud synced, versioned and collaboration-friendly. We’ve been around long enough to remember how some people turned Dropbox files into websites [1], until Dropbox stopped rendering HTML in 2016 [2] and Google Drive ended web hosting the same year [3]. But things get complicated when you also let those web apps modify the files on the shared drive. You need versioning to help restore files to previous states, database-like semantics for serializing writes to the filesystem and shared building blocks that prevent multiple apps from re-implementing the same functionality. A lot of our ",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-11-30T16:55:46.614746+00:00"
+}

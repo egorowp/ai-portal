@@ -1,0 +1,15 @@
+{
+  "id": "41552028b4ff03ef",
+  "slug": "mradermacher-wiroai-turkish-llm-9b-gguf",
+  "title": "mradermacher/wiroai-turkish-llm-9b-GGUF",
+  "url": "https://huggingface.co/mradermacher/wiroai-turkish-llm-9b-GGUF",
+  "source": "Hugging Face",
+  "published_at": "2026-11-30T15:45:30.000Z",
+  "description": "Модель из каталога Hugging Face.",
+  "tags": [
+    "models",
+    "Hugging Face"
+  ],
+  "status": "review",
+  "created_at": "2026-11-30T16:55:48.027016+00:00"
+}

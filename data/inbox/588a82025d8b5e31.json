@@ -1,0 +1,15 @@
+{
+  "id": "588a82025d8b5e31",
+  "slug": "ask-hn-how-do-you-approach-testing-ai-powered-features-in-applications",
+  "title": "Ask HN: How do you approach testing AI-powered features in applications?",
+  "url": "https://news.ycombinator.com/item?id=50697831",
+  "source": "Hacker News",
+  "published_at": "2026-11-30T09:54:21Z",
+  "description": "Two of our e-commerce clients are adding AI search. One sells supplements, the other sells lingerie and sex toys. Both are established brands. What I need to check: - it understands what the shopper means, not just keywords - it only recommends the client&#x27;s own products - it follows the system prompt rules - no health claims on supplements, and no adult weird results (gender complications and what not) - do not want this to turn into social media outrage&#x2F;memes for them. My Current plan is : a few shopper profiles, a set of queries for each, run them and check the results against what we expect. Not sure that&#x27;s enough. - Do you use a tool for this, or build your own? - How do you decide if a result is good or bad? I am planning on running separate AI models against it, - How would evals look like for this? - If you use another AI to check results, how do you keep token costs down? (playing with limited budget) - How you would automate something like this? - What do you still check by hand? Anything from real projects helps, even if it&#x27;s messy.",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-11-30T16:55:46.614788+00:00"
+}
