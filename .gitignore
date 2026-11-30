@@ -7,3 +7,5 @@ node_modules/
 dist/
 .astro/
 site/dist/
+.wrangler/
+.dev.vars

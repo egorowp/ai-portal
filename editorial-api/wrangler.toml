@@ -1,0 +1,10 @@
+name = "ai-portal-editorial-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[vars]
+GITHUB_OWNER = "egorowp"
+GITHUB_REPO = "ai-portal"
+GITHUB_BRANCH = "main"
+GITHUB_CONTENT_DIR = "data/news"
+ALLOWED_ORIGIN = "https://egorowp.github.io"

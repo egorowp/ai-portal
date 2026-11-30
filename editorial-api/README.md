@@ -1,0 +1,88 @@
+# AI Portal Editorial API
+
+Cloudflare Worker for the editorial dashboard at `https://egorowp.github.io/ai-portal/editorial/`.
+
+The Worker uses password login and short-lived HMAC-signed bearer sessions. It stores article JSON in the GitHub repository and uses the GitHub Contents API for edits. The GitHub token is never exposed to the browser.
+
+## Cloudflare configuration
+
+Worker name: `ai-portal-editorial-api`
+
+The Worker can use its `workers.dev` address; a custom domain is not required.
+
+### Variables
+
+The following non-secret variables are configured in `wrangler.toml`:
+
+- `GITHUB_OWNER = "egorowp"`
+- `GITHUB_REPO = "ai-portal"`
+- `GITHUB_BRANCH = "main"`
+- `GITHUB_CONTENT_DIR = "data/news"`
+- `ALLOWED_ORIGIN = "https://egorowp.github.io"`
+
+### Secrets
+
+Configure these in Cloudflare Workers & Pages → `ai-portal-editorial-api` → Settings → Variables and Secrets:
+
+- `GITHUB_TOKEN` — GitHub fine-grained token limited to this repository with Contents read/write.
+- `EDITORIAL_ADMIN_PASSWORD` — editor login password.
+- `SESSION_SECRET` — random signing secret, at least 32 characters.
+
+Do not put secret values in Git, Astro variables, or browser code.
+
+## Deploy
+
+From this directory:
+
+```powershell
+npm ci
+npm run typecheck
+npx wrangler login
+npx wrangler deploy
+```
+
+Deploying updates the existing Worker named `ai-portal-editorial-api`. Existing dashboard Secrets remain attached to that Worker. Confirm that all three Secrets exist before deploying.
+
+## GitHub Pages configuration
+
+In GitHub → Settings → Secrets and variables → Actions → Variables, set:
+
+`PUBLIC_EDITORIAL_API_URL=https://ai-portal-editorial-api.ip-anna-fomenko.workers.dev`
+
+The value is public by design; it is only the API base URL.
+
+The Pages workflow passes this variable to Astro during build. After pushing changes to `site/**`, GitHub Actions rebuilds and deploys the site.
+
+## Login and session
+
+- `POST /api/login` accepts `{ "password": "..." }`.
+- Successful login returns a signed bearer token valid for 8 hours.
+- The frontend keeps the token in `sessionStorage` and sends it as `Authorization: Bearer ...`.
+- `GET /api/session` checks the current token.
+- `GET /health` reports Worker and configuration status.
+
+The current login attempt counter is in-memory per Worker isolate and is only a basic mitigation. For production use, also configure Cloudflare Rate Limiting for `POST /api/login` (for example, limit repeated requests per IP). Do not rely on CORS as authentication; all protected API routes verify the signed session.
+
+## API routes
+
+- `GET /api/articles?status=review|revision|approved|rejected|published|all`
+- `GET /api/articles/:filename`
+- `GET /api/articles/:filename/history`
+- `GET /api/articles/:filename/diff?commit=...`
+- `PUT /api/articles/:filename` — save editable fields (`title`, `summary`, `content.kids/general/pro`, `tags`).
+- `POST /api/articles/:filename/approve`
+- `POST /api/articles/:filename/revision` — comment required.
+- `POST /api/articles/:filename/reject` — comment required.
+- `POST /api/articles/:filename/restore` — restore a commit in that file's history as a new commit.
+
+All write operations require the current GitHub file SHA. A stale SHA returns HTTP 409 instead of overwriting newer edits. Every editorial action adds an event to `review.history` and creates a Git commit.
+
+## Editorial lifecycle
+
+- `review`: awaiting editorial review.
+- `revision`: returned for corrections.
+- `approved`: approved and included in the next Pages build.
+- `published`: Pages deployment succeeded; the Pages workflow changes `approved` to `published` after deployment.
+- `rejected`: declined and excluded from public pages.
+
+The AI Agent creates generated articles as `review`. Public Astro pages should only include `approved` and `published` records.

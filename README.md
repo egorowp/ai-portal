@@ -126,7 +126,7 @@ npm run build
 - `summary`, `content.kids`, `content.general`, `content.pro`
 - `tags`, `status`, `created_at`
 
-Статусы первой версии: `review` и `published`. Агент не переводит материал в `published` автоматически.
+Редакционные статусы: `review`, `revision`, `approved`, `published`, `rejected`. AI Agent создаёт статьи в `review`; публичная сборка включает только `approved` и `published`.
 
 ## 8. Текущие ограничения MVP
 
@@ -147,3 +147,65 @@ data/library/          база знаний
 site/                  Astro frontend
 .github/workflows/     автоматизация GitHub Actions
 ```
+
+## 9. Editorial Review (добавлено)
+
+В проект добавлен редакционный модуль:
+
+- `site/src/pages/editorial/index.astro` — интерфейс очереди и редактор трёх версий материала (Kids / General / Pro).
+- `editorial-api/` — Cloudflare Worker, который проверяет Cloudflare Access JWT и работает с GitHub Contents API.
+- `data/news/*.json` — источник истины для статей, статусов и структурированной истории решений.
+- `.github/workflows/pages.yml` — сборка и публикация Astro; после успешного deployment переводит `approved` в `published`.
+- `.github/workflows/agent.yml` — запуск AI Agent по расписанию и вручную.
+
+### Статусы
+
+`review` → ожидает проверки; `revision` → отправлено на доработку; `approved` → одобрено и включается в следующую сборку; `published` → Pages deployment прошёл успешно; `rejected` → отклонено.
+
+### Настройка Editorial API
+
+Полная инструкция по Worker, Cloudflare Access, GitHub token и переменной `PUBLIC_EDITORIAL_API_URL` находится в [`editorial-api/README.md`](editorial-api/README.md).
+
+Коротко:
+
+1. Разверните Worker на custom domain в Cloudflare.
+2. Защитите домен Worker приложением Cloudflare Access и добавьте разрешённые email редакторов.
+3. Передайте Worker secret `GITHUB_TOKEN` (fine-grained token только для этого репозитория, Contents read/write).
+4. Укажите `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ALLOWED_ORIGIN` и `EDITOR_EMAILS` в `editorial-api/wrangler.toml`.
+5. В GitHub Actions Variables добавьте `PUBLIC_EDITORIAL_API_URL` с адресом Worker.
+6. Запустите Pages workflow повторно, чтобы собрать интерфейс с правильным API URL.
+
+**Не добавляйте GitHub token в `site/`, `PUBLIC_*` variables, исходники браузера или репозиторий.** Он должен существовать только как Cloudflare Worker Secret.
+
+### Editorial API endpoints
+
+- `GET /api/articles?status=review|revision|all`
+- `GET /api/articles/:filename`
+- `GET /api/articles/:filename/history`
+- `GET /api/articles/:filename/diff?commit=...`
+- `PUT /api/articles/:filename`
+- `POST /api/articles/:filename/approve`
+- `POST /api/articles/:filename/revision`
+- `POST /api/articles/:filename/reject`
+- `POST /api/articles/:filename/restore`
+
+Каждое сохранение создаёт Git commit и запись в `review.history`. Для защиты от параллельного редактирования используется SHA файла; устаревшая версия получает HTTP 409. Восстановление старой версии создаёт новый commit, не переписывая Git history.
+
+### Circuit Breaker AI providers
+
+В AI Provider Manager добавлен простой circuit breaker: после двух последовательных временных ошибок провайдер пропускается до конца текущего запуска Agent. Настройка: `AI_CIRCUIT_BREAKER_THRESHOLD` (по умолчанию `2`). Успешный HTTP-ответ сбрасывает серию транспортных ошибок.
+
+
+## Editorial Review
+
+Редакторская панель доступна по адресу:
+
+`https://egorowp.github.io/ai-portal/editorial/`
+
+Она использует отдельный Cloudflare Worker из каталога `editorial-api/`. Worker хранит GitHub token только на сервере и предоставляет редактору вход по паролю, подписанную сессию на 8 часов, редактирование Kids / General / Pro, редакционные решения, историю, сравнение и восстановление версий.
+
+Перед публикацией сайта задайте GitHub Actions Variable:
+
+`PUBLIC_EDITORIAL_API_URL=https://ai-portal-editorial-api.ip-anna-fomenko.workers.dev`
+
+Для обновления Worker откройте `editorial-api/README.md`. Не добавляйте `GITHUB_TOKEN`, `EDITORIAL_ADMIN_PASSWORD` или `SESSION_SECRET` в репозиторий.

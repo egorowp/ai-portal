@@ -1,10 +1,11 @@
-﻿"""Unit tests for provider configuration, limits and fallback."""
+"""Unit tests for provider configuration, limits and fallback."""
 
 import os
 import unittest
 from unittest.mock import patch
 
 from agent.ai_provider_manager import (
+    APIConnectionError,
     AIProviderError,
     AIProviderManager,
     GenerationResult,
@@ -81,6 +82,44 @@ class AIProviderManagerTests(unittest.TestCase):
             manager = AIProviderManager()
         self.assertEqual(manager.providers[0].max_requests, 0)
         self.assertFalse(manager._can_use(manager.providers[0]))
+        manager.close()
+
+
+    def test_circuit_breaker_disables_provider_for_current_run(self):
+        with patch.dict(os.environ, {"AI_CIRCUIT_BREAKER_THRESHOLD": "2"}, clear=False):
+            manager = self.make_manager()
+        provider = manager.providers[0]
+        manager.transient_failures[provider.name] = 2
+        manager.disabled_providers.add(provider.name)
+        self.assertFalse(manager._can_use(provider))
+        self.assertTrue(manager._can_use(manager.providers[1]))
+        manager.close()
+
+
+    def test_circuit_breaker_opens_after_consecutive_transient_failures(self):
+        with patch.dict(os.environ, {"AI_CIRCUIT_BREAKER_THRESHOLD": "2"}, clear=False):
+            manager = self.make_manager()
+        manager.max_retries = 2
+        provider = manager.providers[0]
+
+        class FakeCompletions:
+            def create(self, **kwargs):
+                raise APIConnectionError("temporary network failure")
+
+        class FakeClient:
+            chat = type("Chat", (), {"completions": FakeCompletions()})()
+
+        manager._get_client = lambda _provider: FakeClient()
+        with patch("agent.ai_provider_manager.time.sleep", return_value=None):
+            with self.assertRaises(APIConnectionError):
+                manager._generate_with_provider(
+                    provider, [{"role": "user", "content": "test"}], 0.2, 100, None
+                )
+
+        self.assertEqual(manager.transient_failures[provider.name], 2)
+        self.assertIn(provider.name, manager.disabled_providers)
+        self.assertFalse(manager._can_use(provider))
+        self.assertEqual(manager.request_counts[provider.name], 2)
         manager.close()
 
     def test_request_budget_counts_each_attempt(self):

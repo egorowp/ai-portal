@@ -1,0 +1,297 @@
+---
+import Base from '../../layouts/Base.astro';
+const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, '');
+---
+<Base title="Editorial Review — AI Portal" description="Редакционная проверка материалов AI Portal">
+  <section class="editorial" data-api-base={apiBase}>
+    <div class="page-head">
+      <div><p class="eyebrow">AI PORTAL / WORKSPACE</p><h1>Editorial Review</h1><p class="muted">Проверка, редактирование и публикационное решение по материалам AI Agent.</p></div>
+      <div class="head-actions" id="head-actions" hidden>
+        <button class="secondary" id="refresh">↻ Обновить очередь</button>
+        <button class="secondary" id="logout">Выйти</button>
+      </div>
+    </div>
+
+    <section class="login-card card" id="login-panel">
+      <h2>Вход редактора</h2>
+      <p class="muted">Введите пароль редактора для доступа к материалам и редакционным действиям.</p>
+      <form id="login-form">
+        <label for="editor-password">Пароль</label>
+        <input id="editor-password" type="password" autocomplete="current-password" required maxlength="1024" />
+        <button class="primary" type="submit" id="login-submit">Войти</button>
+        <p class="login-error" id="login-error" role="alert"></p>
+      </form>
+    </section>
+
+    <div class="stats" id="stats" hidden>
+      <div><strong id="count-review">—</strong><span>На проверке</span></div>
+      <div><strong id="count-revision">—</strong><span>На доработке</span></div>
+      <div><strong id="count-approved">—</strong><span>Одобрено</span></div>
+      <div><strong id="count-rejected">—</strong><span>Отклонено</span></div>
+    </div>
+
+    <div class="workspace" id="workspace" hidden>
+      <aside class="queue card">
+        <div class="queue-head"><h2>Очередь</h2><select id="status-filter" aria-label="Фильтр по статусу"><option value="review">На проверке</option><option value="revision">На доработке</option><option value="all">Все материалы</option></select></div>
+        <div id="queue-list" class="queue-list"><p class="muted">Загрузка материалов…</p></div>
+      </aside>
+
+      <section class="editor card" id="editor-panel">
+        <div class="empty-state"><div class="empty-icon">✎</div><h2>Выберите материал</h2><p class="muted">Выберите статью в очереди, чтобы проверить и отредактировать её.</p></div>
+      </section>
+    </div>
+    <div class="notice" id="notice" role="status" aria-live="polite"></div>
+  </section>
+</Base>
+
+<style is:global>
+  .editorial{padding:24px 0 56px;color:#172033}.head-actions{display:flex;gap:8px;flex-wrap:wrap}.login-card{max-width:440px;margin:34px auto;padding:24px}.login-card h2{margin-top:0}.login-card form{display:grid;gap:10px}.login-card label{font-size:13px;font-weight:700}.login-card input{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:12px;font:inherit}.login-card button{justify-self:start}.login-error{color:#b91c1c;font-size:13px;min-height:18px;margin:0} [hidden]{display:none!important}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}.page-head h1{font-size:34px;margin:6px 0}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;color:#64748b;margin:0}.muted{color:#64748b}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.stats>div,.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px}.stats>div{padding:15px 18px}.stats strong{display:block;font-size:25px}.stats span{font-size:12px;color:#64748b}.workspace{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:16px;align-items:start}.card{padding:18px}.queue{min-height:450px}.queue-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.queue-head h2{font-size:17px;margin:0}.queue-head select{max-width:145px}.queue-list{display:grid;gap:9px;margin-top:16px}.queue-item{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;cursor:pointer;color:inherit}.queue-item:hover,.queue-item.active{border-color:#2563eb;background:#f8fbff}.queue-item strong{display:block;font-size:13px;line-height:1.4;margin-bottom:6px}.queue-item small{color:#64748b;font-size:11px}.pill{display:inline-block;font-size:10px;border-radius:99px;padding:3px 8px;background:#fff7ed;color:#9a3412;margin-top:7px}.pill.approved{background:#ecfdf5;color:#047857}.pill.rejected{background:#fef2f2;color:#b91c1c}.editor h2{font-size:19px;margin:0}.editor-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}.meta{font-size:12px;color:#64748b;margin:6px 0}.source-link{font-size:12px}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:12px;font-weight:700;color:#475569}.field input,.field textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px 11px;font:inherit;background:#fff;color:#172033}.field textarea{min-height:150px;resize:vertical;line-height:1.55}.field textarea.short{min-height:85px}.tabs{display:flex;gap:6px;border-bottom:1px solid #e2e8f0;margin-top:18px}.tab{border:0;background:transparent;padding:10px 13px;color:#64748b;cursor:pointer;border-bottom:2px solid transparent}.tab.active{color:#1d4ed8;border-color:#2563eb;font-weight:700}.tab-panel{display:none}.tab-panel.active{display:block}.actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid #e2e8f0;margin-top:18px}.actions button,.secondary{border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer}.primary{background:#172033;color:#fff}.success{background:#dcfce7;color:#166534}.danger{background:#fee2e2;color:#991b1b}.warning{background:#fef3c7;color:#92400e}.secondary{background:#e2e8f0;color:#334155}.comment{min-height:72px!important}.history{margin-top:20px;border-top:1px solid #e2e8f0;padding-top:14px}.history h3{font-size:14px}.history-item{padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:12px}.history-item small{display:block;color:#64748b;margin-top:3px}.history-item button{margin-top:5px;margin-right:10px;border:0;background:none;color:#1d4ed8;cursor:pointer;padding:0}.diff-field{margin:12px 0}.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.diff-grid>div{min-width:0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:9px}.diff-grid small{font-weight:700;color:#64748b}.diff-grid pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace;max-height:300px;overflow:auto}.empty-state{text-align:center;padding:80px 20px}.empty-icon{font-size:32px;color:#94a3b8}.notice{position:fixed;right:22px;bottom:22px;max-width:min(420px,calc(100vw - 44px));padding:12px 16px;border-radius:10px;background:#172033;color:white;box-shadow:0 10px 30px #0f172a22;display:none;z-index:10}.notice.show{display:block}button:disabled{opacity:.5;cursor:not-allowed} @media(max-width:850px){.workspace{grid-template-columns:1fr}.queue{min-height:0}.queue-list{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}@media(max-width:600px){.diff-grid{grid-template-columns:1fr}.page-head{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:13px}}
+</style>
+
+<script>
+  type Article = { id: string; slug: string; title: string; url: string; source?: string; status: string; summary?: string; description?: string; generated_at?: string; created_at?: string; ai_provider?: string; ai_model?: string; tags?: string[]; content?: { kids?: string; general?: string; pro?: string }; review?: { history?: Array<{action:string;status:string;actor:string;timestamp:string;comment:string}> } };
+  type Entry = { filename: string; sha: string; article: Article };
+  const root = document.querySelector<HTMLElement>('.editorial')!;
+  const apiBase = root.dataset.apiBase || '';
+  const queueList = document.querySelector<HTMLElement>('#queue-list')!;
+  const editorPanel = document.querySelector<HTMLElement>('#editor-panel')!;
+  const notice = document.querySelector<HTMLElement>('#notice')!;
+  const statusFilter = document.querySelector<HTMLSelectElement>('#status-filter')!;
+  const loginPanel = document.querySelector<HTMLElement>('#login-panel')!;
+  const loginForm = document.querySelector<HTMLFormElement>('#login-form')!;
+  const loginError = document.querySelector<HTMLElement>('#login-error')!;
+  const loginSubmit = document.querySelector<HTMLButtonElement>('#login-submit')!;
+  const stats = document.querySelector<HTMLElement>('#stats')!;
+  const workspace = document.querySelector<HTMLElement>('#workspace')!;
+  const headActions = document.querySelector<HTMLElement>('#head-actions')!;
+  let authToken = sessionStorage.getItem('ai-portal-editorial-token') || '';
+  let entries: Entry[] = [];
+  let selected: Entry | null = null;
+  let noticeTimer: number | undefined;
+
+  const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
+  const showNotice = (message: string) => { notice.textContent = message; notice.classList.add('show'); window.clearTimeout(noticeTimer); noticeTimer = window.setTimeout(() => notice.classList.remove('show'), 5000); };
+  const api = async (path: string, init: RequestInit = {}) => {
+    if (!apiBase) throw new Error('Не задан PUBLIC_EDITORIAL_API_URL. Настройте адрес Editorial Worker и пересоберите сайт.');
+    const requestHeaders = new Headers(init.headers);
+    if (init.body && !requestHeaders.has('Content-Type')) requestHeaders.set('Content-Type', 'application/json');
+    if (authToken && path !== '/api/login') requestHeaders.set('Authorization', `Bearer ${authToken}`);
+    const response = await fetch(`${apiBase}${path}`, { ...init, credentials: 'omit', headers: requestHeaders });
+    const data = await response.json().catch(() => ({}));
+    if (response.status === 401 && path !== '/api/login') {
+      authToken = '';
+      sessionStorage.removeItem('ai-portal-editorial-token');
+      showLogin('Сессия истекла. Войдите повторно.');
+    }
+    if (!response.ok) throw new Error(data.error || `API error ${response.status}`);
+    return data;
+  };
+
+  function showLogin(message = '') {
+    loginPanel.hidden = false;
+    stats.hidden = true;
+    workspace.hidden = true;
+    headActions.hidden = true;
+    loginError.textContent = message;
+  }
+
+  function showDashboard() {
+    loginPanel.hidden = true;
+    stats.hidden = false;
+    workspace.hidden = false;
+    headActions.hidden = false;
+  }
+
+  async function signIn(event: SubmitEvent) {
+    event.preventDefault();
+    loginError.textContent = '';
+    loginSubmit.disabled = true;
+    try {
+      const password = document.querySelector<HTMLInputElement>('#editor-password')!.value;
+      const result = await api('/api/login', { method: 'POST', body: JSON.stringify({ password }) });
+      authToken = result.token;
+      sessionStorage.setItem('ai-portal-editorial-token', authToken);
+      (document.querySelector<HTMLInputElement>('#editor-password')!).value = '';
+      showDashboard();
+      await loadQueue();
+    } catch (error) {
+      loginError.textContent = (error as Error).message;
+    } finally {
+      loginSubmit.disabled = false;
+    }
+  }
+
+  async function checkSession() {
+    if (!authToken) { showLogin(); return; }
+    try {
+      const result = await api('/api/session');
+      if (!result.authenticated) throw new Error('Сессия недействительна. Войдите повторно.');
+      showDashboard();
+      await loadQueue();
+    } catch {
+      authToken = '';
+      sessionStorage.removeItem('ai-portal-editorial-token');
+      showLogin('Войдите в редакторскую панель.');
+    }
+  }
+  const date = (value?: string) => value ? new Date(value).toLocaleString('ru-RU') : '—';
+
+  async function loadQueue() {
+    queueList.innerHTML = '<p class="muted">Загрузка…</p>';
+    try {
+      const status = statusFilter.value;
+      const data = await api(`/api/articles?status=${encodeURIComponent(status)}`);
+      entries = data.articles || [];
+      renderQueue();
+      const all = status === 'all' ? entries : (await api('/api/articles?status=all')).articles || [];
+      for (const key of ['review','revision','approved','rejected']) {
+        const node = document.querySelector<HTMLElement>(`#count-${key}`)!;
+        node.textContent = String(all.filter((entry: Entry) => entry.article.status === key).length);
+      }
+      if (selected) {
+        const fresh = entries.find(entry => entry.filename === selected!.filename);
+        if (fresh) { selected = fresh; renderEditor(); }
+        else { selected = null; editorPanel.innerHTML = '<div class="empty-state"><h2>Материал не входит в текущий фильтр</h2><p class="muted">Выберите другую статью или измените фильтр.</p></div>'; }
+      }
+    } catch (error) {
+      queueList.innerHTML = `<p class="muted">${escapeHtml((error as Error).message)}</p>`;
+      showNotice((error as Error).message);
+    }
+  }
+
+  function renderQueue() {
+    if (!entries.length) { queueList.innerHTML = '<p class="muted">В этой очереди пока нет материалов.</p>'; return; }
+    queueList.innerHTML = entries.map(entry => `<button class="queue-item ${selected?.filename === entry.filename ? 'active' : ''}" data-file="${escapeHtml(entry.filename)}"><strong>${escapeHtml(entry.article.title)}</strong><small>${escapeHtml(entry.article.source || 'Источник не указан')} · ${escapeHtml(date(entry.article.generated_at as string || entry.article.created_at as string))}</small><br><span class="pill ${escapeHtml(entry.article.status)}">${escapeHtml(entry.article.status)}</span></button>`).join('');
+    queueList.querySelectorAll<HTMLButtonElement>('[data-file]').forEach(button => button.addEventListener('click', () => selectArticle(button.dataset.file!)));
+  }
+
+  async function selectArticle(filename: string) {
+    try {
+      const data = await api(`/api/articles/${encodeURIComponent(filename)}`);
+      selected = { filename, sha: data.sha, article: data.article };
+      renderQueue(); renderEditor();
+      await loadHistory();
+    } catch (error) { showNotice((error as Error).message); }
+  }
+
+  function renderEditor() {
+    if (!selected) return;
+    const a = selected.article;
+    let sourceUrl = '#';
+    try { const parsed = new URL(a.url); if (['http:', 'https:'].includes(parsed.protocol)) sourceUrl = parsed.href; } catch {}
+    editorPanel.innerHTML = `
+      <div class="editor-top"><div><h2>${escapeHtml(a.title)}</h2><p class="meta">${escapeHtml(a.source || '')} · Статус: ${escapeHtml(a.status)} · AI: ${escapeHtml((a as any).ai_provider || '—')} / ${escapeHtml((a as any).ai_model || '—')}</p><a class="source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Открыть первоисточник ↗</a></div><span class="pill ${escapeHtml(a.status)}">${escapeHtml(a.status)}</span></div>
+      <div class="field"><label for="article-title">Заголовок</label><input id="article-title" maxlength="240" value="${escapeHtml(a.title)}"></div>
+      <div class="field"><label for="article-summary">Краткое содержание</label><textarea class="short" id="article-summary">${escapeHtml(a.summary || '')}</textarea></div>
+      <div class="field"><label for="article-tags">Теги (через запятую)</label><input id="article-tags" value="${escapeHtml((a.tags || []).join(', '))}"></div>
+      <div class="tabs"><button class="tab active" data-tab="kids">Kids</button><button class="tab" data-tab="general">General</button><button class="tab" data-tab="pro">Pro</button></div>
+      <div class="tab-panel active" data-panel="kids"><div class="field"><label for="content-kids">Версия для школьников</label><textarea id="content-kids">${escapeHtml(a.content?.kids || '')}</textarea></div></div>
+      <div class="tab-panel" data-panel="general"><div class="field"><label for="content-general">Версия для широкой аудитории</label><textarea id="content-general">${escapeHtml(a.content?.general || '')}</textarea></div></div>
+      <div class="tab-panel" data-panel="pro"><div class="field"><label for="content-pro">Техническая версия</label><textarea id="content-pro">${escapeHtml(a.content?.pro || '')}</textarea></div></div>
+      <div class="field"><label for="review-comment">Комментарий редактора</label><textarea id="review-comment" class="comment" placeholder="Причина отклонения, замечания или комментарий к решению…"></textarea></div>
+      <div class="actions"><button class="primary" id="save-draft">Сохранить</button><button class="success" id="approve">Одобрить</button><button class="warning" id="request-revision">На доработку</button><button class="danger" id="reject">Отклонить</button></div>
+      <section class="history"><h3>История редакционных действий и Git-коммитов</h3><div id="history-list"><p class="muted">Загрузка истории…</p></div><div id="version-diff"></div></section>`;
+    editorPanel.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach(button => button.addEventListener('click', () => {
+      editorPanel.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      editorPanel.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      button.classList.add('active'); editorPanel.querySelector(`[data-panel="${button.dataset.tab}"]`)?.classList.add('active');
+    }));
+    editorPanel.querySelector('#save-draft')?.addEventListener('click', saveDraft);
+    editorPanel.querySelector('#approve')?.addEventListener('click', () => decide('approve'));
+    editorPanel.querySelector('#request-revision')?.addEventListener('click', () => decide('revision'));
+    editorPanel.querySelector('#reject')?.addEventListener('click', () => decide('reject'));
+    const locked = !['review','revision'].includes(a.status);
+    editorPanel.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('.field input, .field textarea').forEach(field => { if (field.id !== 'review-comment') field.disabled = locked; });
+    editorPanel.querySelectorAll<HTMLButtonElement>('.actions button').forEach(button => button.disabled = locked);
+  }
+
+  function collectArticle() {
+    return {
+      title: (document.querySelector<HTMLInputElement>('#article-title')!).value,
+      summary: (document.querySelector<HTMLTextAreaElement>('#article-summary')!).value,
+      tags: (document.querySelector<HTMLInputElement>('#article-tags')!).value.split(',').map(tag => tag.trim()).filter(Boolean),
+      content: {
+        kids: (document.querySelector<HTMLTextAreaElement>('#content-kids')!).value,
+        general: (document.querySelector<HTMLTextAreaElement>('#content-general')!).value,
+        pro: (document.querySelector<HTMLTextAreaElement>('#content-pro')!).value
+      }
+    };
+  }
+
+  async function saveDraft() {
+    if (!selected) return;
+    try {
+      const data = await api(`/api/articles/${encodeURIComponent(selected.filename)}`, { method: 'PUT', body: JSON.stringify({ sha: selected.sha, article: collectArticle(), comment: (document.querySelector<HTMLTextAreaElement>('#review-comment')!).value || 'Редакционный черновик сохранён' }) });
+      showNotice(`Изменения сохранены. Commit ${data.commit.slice(0,7)}`); await selectArticle(selected.filename); await loadQueue();
+    } catch (error) { showNotice((error as Error).message); }
+  }
+
+  async function decide(action: 'approve'|'revision'|'reject') {
+    if (!selected) return;
+    const comment = (document.querySelector<HTMLTextAreaElement>('#review-comment')!).value.trim();
+    if (action !== 'approve' && !comment) { showNotice('Для доработки или отклонения укажите комментарий.'); return; }
+    const labels = { approve: 'Одобрить статью?', revision: 'Отправить статью на доработку?', reject: 'Отклонить статью?' };
+    if (!window.confirm(labels[action])) return;
+    try {
+      const data = await api(`/api/articles/${encodeURIComponent(selected.filename)}/${action}`, { method: 'POST', body: JSON.stringify({ sha: selected.sha, comment, article: collectArticle() }) });
+      showNotice(`Решение сохранено: ${data.status}. Commit ${data.commit.slice(0,7)}`);
+      selected = null; editorPanel.innerHTML = '<div class="empty-state"><h2>Решение сохранено</h2><p class="muted">Выберите следующий материал.</p></div>';
+      await loadQueue();
+    } catch (error) { showNotice((error as Error).message); }
+  }
+
+  async function loadHistory() {
+    if (!selected) return;
+    try {
+      const data = await api(`/api/articles/${encodeURIComponent(selected.filename)}/history`);
+      const events = (data.review?.history || []).slice().reverse();
+      const commits = data.commits || [];
+      const node = editorPanel.querySelector<HTMLElement>('#history-list');
+      if (!node) return;
+      const eventHtml = events.map((event: any) => `<div class="history-item"><strong>${escapeHtml(event.action)} → ${escapeHtml(event.status)}</strong><small>${escapeHtml(event.actor)} · ${escapeHtml(date(event.timestamp))}</small><div>${escapeHtml(event.comment || '')}</div></div>`).join('');
+      const commitHtml = commits.map((commit: any) => `<div class="history-item"><strong>${escapeHtml(commit.message.split('\n')[0])}</strong><small>${escapeHtml(commit.author)} · ${escapeHtml(date(commit.date))} · ${escapeHtml(commit.sha.slice(0,7))}</small><a href="${escapeHtml(commit.url)}" target="_blank" rel="noopener noreferrer">Открыть commit ↗</a> <button data-diff="${escapeHtml(commit.sha)}">Сравнить с текущей</button> <button data-restore="${escapeHtml(commit.sha)}">Восстановить эту версию</button></div>`).join('');
+      node.innerHTML = `${eventHtml || '<p class="muted">Редакционных решений пока нет.</p>'}<h3>Git history</h3>${commitHtml || '<p class="muted">Коммиты не найдены.</p>'}`;
+      node.querySelectorAll<HTMLButtonElement>('[data-restore]').forEach(button => button.addEventListener('click', () => restoreVersion(button.dataset.restore!)));
+      node.querySelectorAll<HTMLButtonElement>('[data-diff]').forEach(button => button.addEventListener('click', () => showDiff(button.dataset.diff!)));
+    } catch (error) { const node = editorPanel.querySelector<HTMLElement>('#history-list'); if (node) node.textContent = (error as Error).message; }
+  }
+
+
+  async function showDiff(commit: string) {
+    if (!selected) return;
+    const target = editorPanel.querySelector<HTMLElement>('#version-diff');
+    if (!target) return;
+    target.innerHTML = '<p class="muted">Загрузка сравнения…</p>';
+    try {
+      const data = await api(`/api/articles/${encodeURIComponent(selected.filename)}/diff?commit=${encodeURIComponent(commit)}`);
+      const fields: Array<[string, string]> = [['Заголовок','title'],['Summary','summary'],['Kids','kids'],['General','general'],['Pro','pro'],['Теги','tags'],['Статус','status']];
+      target.innerHTML = `<h3>Сравнение с версией ${escapeHtml(commit.slice(0,7))}</h3>` + fields.map(([label,key]) => {
+        const before = Array.isArray(data.previous[key]) ? data.previous[key].join(', ') : String(data.previous[key] ?? '');
+        const after = Array.isArray(data.current[key]) ? data.current[key].join(', ') : String(data.current[key] ?? '');
+        if (before === after) return '';
+        return `<div class="diff-field"><strong>${escapeHtml(label)}</strong><div class="diff-grid"><div><small>Выбранная версия</small><pre>${escapeHtml(before)}</pre></div><div><small>Текущая версия</small><pre>${escapeHtml(after)}</pre></div></div></div>`;
+      }).join('') || '<p class="muted">Изменений в этих полях нет.</p>';
+    } catch (error) { target.textContent = (error as Error).message; }
+  }
+
+  async function restoreVersion(commit: string) {
+    if (!selected || !window.confirm(`Восстановить содержимое версии ${commit.slice(0,7)}? Будет создан новый commit.`)) return;
+    try {
+      const data = await api(`/api/articles/${encodeURIComponent(selected.filename)}/restore`, { method: 'POST', body: JSON.stringify({ sha: selected.sha, commit }) });
+      showNotice(`Версия восстановлена. Commit ${data.commit.slice(0,7)}`); await selectArticle(selected.filename); await loadQueue();
+    } catch (error) { showNotice((error as Error).message); }
+  }
+
+  loginForm.addEventListener('submit', signIn);
+  document.querySelector('#refresh')?.addEventListener('click', loadQueue);
+  document.querySelector('#logout')?.addEventListener('click', () => {
+    authToken = '';
+    sessionStorage.removeItem('ai-portal-editorial-token');
+    selected = null;
+    entries = [];
+    editorPanel.innerHTML = '<div class="empty-state"><h2>Вы вышли из системы</h2><p class="muted">Для продолжения войдите снова.</p></div>';
+    showLogin();
+  });
+  statusFilter.addEventListener('change', loadQueue);
+  checkSession();
+</script>
