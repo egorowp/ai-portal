@@ -1,0 +1,15 @@
+{
+  "id": "6654c81a11bb9c90",
+  "slug": "show-hn-gomodel-an-open-source-ai-gateway-litellm-alternative",
+  "title": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative",
+  "url": "https://gomodel.enterpilot.io/",
+  "source": "Hacker News",
+  "published_at": "2026-12-01T14:24:52Z",
+  "description": "In April 2026 I launched GoModel on HN. GoModel was 4-month-old project those days and nobody used it in prod. I&#x27;m grateful for the warm and enthusiastic reactions. Today GoModel has 145K+ docker pulls, 45+ contributors. Some companies decided to migrate from LiteLLM or OmniRoute. Wait - what is AI gateway ? It&#x27;s software for governing AI - you route all your traffic through it, and you can measure every dollar spend, observe every request, set-up budgets, rate limits, or block anything with guardrails. Also, with an AI gateway you can talk to all providers &#x2F; models with one dialect - OpenAI-compatible API or Anthropic-compatible API. What did we ship since April ? MCP proxy, guardrails, plugin system, messages&#x2F;Anthropic-compatible api, rate limits, LiteLLM migration command, 25+ new providers, early enterprise version, and more. This year: - LiteLLM was compromised two times - PortkeyAI stopped maintaining the open-source project after being acquired by Palo Alto Networks - TensorZero stopped operating and return the money to investors I believe that there is still a huge need for a fast, reliable, AI gateway on the market. Also, I believe that GoModel is the f",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-01T23:53:26.249147+00:00"
+}

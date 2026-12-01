@@ -1,0 +1,15 @@
+{
+  "id": "3322027223311971",
+  "slug": "show-hn-big-news-day-a-news-site-that-catalogs-talking-points-like-fol",
+  "title": "Show HN: Big News Day – a news site that catalogs talking points like folktales",
+  "url": "https://bignews.day/motifs",
+  "source": "Hacker News",
+  "published_at": "2026-12-01T14:46:24Z",
+  "description": "I&#x27;ve been scraping news front pages as a hobby off and on since 2020. Since October it&#x27;s been running hourly against about 270 sites, plus transcripts from about 140 podcasts and shows, and posts on Bluesky and Mastodon, and keeping everything except the social media posts (those I delete after 30 days, but I keep what I learned from them). It&#x27;s at 740k headlines so far. Most of the site is the obvious, I have an AI-improved version of a hand-rolled NLP algorithm I wrote 2 years ago to group headlines into the stories everyone is running (it started out with TF-IDF greedy grouping by cosine similarity, now it&#x27;s a bit more robust and uses embeddings), I track who had them first, and how headlines get rewritten. Back in 2024 I tried studying the topics the news was focused on for the election, like &quot;Biden is senile&quot; or &quot;Trump is deranged&quot;. I restarted in October with a more rigorous methodology: a motif index. Claims from shows and posts get filed under recurring story shapes, the way folklorists catalog tale types (&quot;The ailing king&quot;, &quot;Lawfare&quot;, &quot;Data center panic&quot;, &quot;The last guy&quot;). There are about 2,000 ",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-01T23:53:26.249056+00:00"
+}

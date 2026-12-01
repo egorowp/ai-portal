@@ -1,0 +1,15 @@
+{
+  "id": "a153783761bddaad",
+  "slug": "show-hn-type-anything-knit-a-real-sweater",
+  "title": "Show HN: Type anything, knit a real sweater",
+  "url": "https://artspark.ai/knit",
+  "source": "Hacker News",
+  "published_at": "2026-12-01T18:10:26Z",
+  "description": "Hey HN, this site makes custom knit sweater designs from your search or a photo on the spot. They&#x27;re real jacquard-knitted sweaters fulfilled by Printful. I&#x27;ve been fascinated with making physical goods with AI art for a while. I built generator and chat UI prototypes in the past, but they felt slow and tedious. Eventually I realized a regular shop is the best interface. But this required making generation really fast so it feels like search results and not prompting. I had to use the fastest LLM and image generation models available and tune them with prompt optimization to bring the quality up to par. Also, creating mockups via API was way too slow, so I had to create my own mockup generation to create accurate previews in milliseconds. The last step is quantization of colors for the 4 yarn limit, and mapping the generated artwork to the front, back and sleeve knit templates. Excited to see the awesome and wild designs you come up with!",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-01T23:53:26.248792+00:00"
+}

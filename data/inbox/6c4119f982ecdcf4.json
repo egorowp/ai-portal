@@ -1,0 +1,15 @@
+{
+  "id": "6c4119f982ecdcf4",
+  "slug": "beyond-the-best-team",
+  "title": "Beyond the Best Team",
+  "url": "https://news.ycombinator.com/item?id=50720938",
+  "source": "Hacker News",
+  "published_at": "2026-12-01T20:59:03Z",
+  "description": "Author here. Eight years ago I started working on team allocation: how to staff projects when people have different skills, capacity is limited, and some pairings work better than others. With two co-authors, I built an agent-based model where workers learn, collaborate and leave, and compared six allocation methods over 100-period simulations. The result that surprised us: a per-instance search method (GRS) and a hierarchical RL policy reached similar project success (0.707 vs 0.693), but by the end the search method&#x27;s collaboration network was about 2x denser (0.025 vs 0.013). The RL policy kept reselecting proven combinations. The gap disappeared under a linear objective, so it depends on how the scoring treats interactions, not on the algorithm alone. Caveats: it&#x27;s in-silico and the success function isn&#x27;t calibrated on real data yet. Code is on GitHub: https:&#x2F;&#x2F;github.com&#x2F;Superscriptus&#x2F;optimization-experiments-public, full paper is on SSRN: https:&#x2F;&#x2F;papers.ssrn.com&#x2F;sol3&#x2F;papers.cfm?abstract_id=7732999 The essay asks whether the same dynamic applies to human-AI teams, where the AI drafts first every time. I&#x27;d welcome criti",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-01T23:53:26.248741+00:00"
+}

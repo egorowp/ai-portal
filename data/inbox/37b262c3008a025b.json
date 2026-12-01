@@ -1,0 +1,15 @@
+{
+  "id": "37b262c3008a025b",
+  "slug": "show-hn-run-any-coding-agent-in-our-own-cloud-from-your-phone-oss",
+  "title": "Show HN: Run any coding agent in our own cloud from your phone (OSS)",
+  "url": "https://github.com/plexe-ai/pocketeng",
+  "source": "Hacker News",
+  "published_at": "2026-12-01T22:52:21Z",
+  "description": "I kept switching coding agents depending on the task. The labs now openly limit their models on some work (Anthropic says Fable 5.2 is deliberately weaker at things like kernel optimization), and no single agent is the best at everything. But each agent comes locked into its own app and cloud. Pocketeng puts them all on one server you control. Point the CLI at any box (or let it set up an EC2 instance in your AWS), and Claude Code, Codex and OpenCode run there in tmux, sharing the same repo and environment. You check in from your phone, look at the running dev server, and choose which agent handles what. It&#x27;s basically ssh + tmux, plus the parts I got tired of doing by hand: setup, a mobile UI, dev server preview and switching agents. Next up: one agent writes the change, another reviews it. Since they all share the same box, that turned out to be easy to set up, and I&#x27;m curious how much they catch in each other&#x27;s work. Built this just for myself and so, open source (Apache-2.0) and self-hostable: https:&#x2F;&#x2F;github.com&#x2F;plexe-ai&#x2F;pocketeng",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-01T23:53:26.248506+00:00"
+}

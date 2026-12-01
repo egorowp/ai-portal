@@ -1,0 +1,15 @@
+{
+  "id": "b3e68e02618dca56",
+  "slug": "show-hn-whittle-9b-2-1gb-ternary-vision-language-model-browser-demo",
+  "title": "Show HN: Whittle 9B – 2.1GB Ternary Vision-Language Model – Browser Demo",
+  "url": "https://www.literal-labs.ai/demos/whittle/",
+  "source": "Hacker News",
+  "published_at": "2026-12-01T13:06:29Z",
+  "description": "I&#x27;m Leon, the CTO of Literal Labs, and have been tinkering with AI models for over a decade. We have just released Whittle 9B, a ternary LLM that is significantly easier and cheaper to deploy than what it was based on, Qwen3.5 9B. The core focus for us internally is generalising the Whittle method to other models, indeed we&#x27;ve already applied it to vision, audio and other usecases such as World Models. Neural Networks are awesome but tend to require hardware that explodes the BOM cost, requires expensive GPUs in the cloud or drains the battery life (or don&#x27;t run fast enough on cheaper hardware). I&#x27;m keen to change the unit economics of deploying models today, and Whittle seems to be a general way to do that, from our external work to customer work carried out in the field in places like robotics, vision etc. The key results to be aware of are that we retain 97% of Qwen3.5 9B&#x27;s average score over 19 benchmarks whilst being 89% smaller than the 16-bit model, leading to 46.6 tok&#x2F;s on an iPhone 18 Pro and even faster on laptops like MacBooks. 4 bit models are really cool, we are 2.7x smaller than those, which starts to remove barriers for effective deploym",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-01T23:53:26.249310+00:00"
+}

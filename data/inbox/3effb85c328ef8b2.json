@@ -1,0 +1,15 @@
+{
+  "id": "3effb85c328ef8b2",
+  "slug": "show-hn-llm-security-pipeline-async-redis-backed-llm-guards-for-multi-",
+  "title": "Show HN: LLM-security-pipeline – Async, Redis-backed LLM guards for multi-pod",
+  "url": "https://pypi.org/project/llm-security-pipeline/",
+  "source": "Hacker News",
+  "published_at": "2026-12-01T21:00:39Z",
+  "description": "Hi HN, I built llm-security-pipeline because most LLM safety frameworks and guardrails assume a single local process. When you deploy AI agents or RAG applications across a multi-pod cloud environment, a user building up a multi-turn jailbreak or abusing tool-call budgets will have their requests distributed across different replicas. Without a shared, atomic state backend, your session thresholds and token buckets break. This library is an asynchronous, distributed defensive pipeline built to maintain state correctness under multi-process contention. It supports Redis (pinning session counters to a single slot for atomic updates in Redis Cluster), PostgreSQL, and MySQL. Features: • Multi-turn jailbreak mitigation and state synchronization across pods. • Scope-gated capability tokens for tool-calling defense (cryptographically signed constraints). • Side-channel exfiltration blocking (scans output for leaks hidden in Markdown&#x2F;HTML media tags or CSS url() before it completes streaming). • Protection against invisible Unicode codepoint smuggling and homoglyph attacks (e.g., bypassing lexical lists using Cyrillic lookalikes). • Zero-downtime signing key rotation. Honest limitatio",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-01T23:53:26.248687+00:00"
+}

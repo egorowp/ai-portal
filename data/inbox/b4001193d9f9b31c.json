@@ -1,0 +1,15 @@
+{
+  "id": "b4001193d9f9b31c",
+  "slug": "bh-language-ai-bh-llm-basic-1-2b",
+  "title": "BH-Language-AI/bh-llm-basic-1-2b",
+  "url": "https://huggingface.co/BH-Language-AI/bh-llm-basic-1-2b",
+  "source": "Hugging Face",
+  "published_at": "2026-12-01T22:59:08.000Z",
+  "description": "Модель из каталога Hugging Face.",
+  "tags": [
+    "models",
+    "Hugging Face"
+  ],
+  "status": "review",
+  "created_at": "2026-12-01T23:53:27.007609+00:00"
+}
