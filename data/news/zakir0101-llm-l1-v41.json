@@ -13,7 +13,7 @@
     "review",
     "metadata limitation"
   ],
-  "status": "review",
+  "status": "rejected",
   "created_at": "2026-11-24T20:35:58.809235+00:00",
   "summary": "На Hugging Face размещена модель zakir0101/llm‑l1‑v41. Описание модели ограничено фразой «Модель из каталога Hugging Face». Подробных технических характеристик, примеров использования или результатов тестов нет. При попытке обращения к модели возникла ошибка 404, указывающая, что запрашиваемый сервис больше недоступен. Поэтому доступна лишь базовая информация о наличии модели и её статусе «review». Ссылка на страницу модели: https://huggingface.co/zakir0101/llm-l1-v41.",
   "content": {
@@ -23,5 +23,21 @@
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",
-  "generated_at": "2026-11-25T10:14:37.607756+00:00"
+  "generated_at": "2026-11-25T10:14:37.607756+00:00",
+  "review": {
+    "history": [
+      {
+        "action": "reject",
+        "status": "rejected",
+        "actor": "editor",
+        "timestamp": "2026-12-02T08:26:10.719Z",
+        "comment": "Нет описания модели"
+      }
+    ],
+    "revision": 1,
+    "reviewed_by": "editor",
+    "reviewed_at": "2026-12-02T08:26:10.719Z",
+    "decision": "reject",
+    "comment": "Нет описания модели"
+  }
 }
