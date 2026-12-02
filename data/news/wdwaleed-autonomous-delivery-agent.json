@@ -13,7 +13,7 @@
     "github",
     "open-source"
   ],
-  "status": "review",
+  "status": "approved",
   "created_at": "2026-11-24T20:54:14.800778+00:00",
   "summary": "Учебный студенческий проект «autonomous-delivery-agent» от разработчика WDWaleed, созданный в рамках лабораторной работы по курсу «Искусственный интеллект» (5-й семестр программы BESE). В связи с ошибкой доступа к репозиторию детальные технические подробности реализации ограничены.",
   "content": {
@@ -23,5 +23,21 @@
   },
   "ai_provider": "gemini",
   "ai_model": "gemini-3.8-flash",
-  "generated_at": "2026-11-25T10:12:58.582817+00:00"
+  "generated_at": "2026-11-25T10:12:58.582817+00:00",
+  "review": {
+    "history": [
+      {
+        "action": "approve",
+        "status": "approved",
+        "actor": "editor",
+        "timestamp": "2026-12-02T08:25:23.564Z",
+        "comment": ""
+      }
+    ],
+    "revision": 1,
+    "reviewed_by": "editor",
+    "reviewed_at": "2026-12-02T08:25:23.564Z",
+    "decision": "approve",
+    "comment": ""
+  }
 }
