@@ -13,7 +13,7 @@
     "github",
     "open-source"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-11-24T20:54:14.800778+00:00",
   "summary": "Учебный студенческий проект «autonomous-delivery-agent» от разработчика WDWaleed, созданный в рамках лабораторной работы по курсу «Искусственный интеллект» (5-й семестр программы BESE). В связи с ошибкой доступа к репозиторию детальные технические подробности реализации ограничены.",
   "content": {
@@ -32,6 +32,13 @@
         "actor": "editor",
         "timestamp": "2026-12-02T08:25:23.564Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-02T08:26:03.669Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ],
     "revision": 1,
@@ -39,5 +46,6 @@
     "reviewed_at": "2026-12-02T08:25:23.564Z",
     "decision": "approve",
     "comment": ""
-  }
+  },
+  "site_published_at": "2026-12-02T08:26:03.669Z"
 }
