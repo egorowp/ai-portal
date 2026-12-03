@@ -1,0 +1,15 @@
+{
+  "id": "d1503f54d1b6c435",
+  "slug": "show-hn-modern-stunts-broderbund-s-stunts-in-godot-with-plugins-and-mo",
+  "title": "Show HN: Modern Stunts. Broderbund's Stunts in Godot with Plugins and Mods",
+  "url": "https://modernstunts.com/",
+  "source": "Hacker News",
+  "published_at": "2026-12-02T05:51:16Z",
+  "description": "Hi Hacker News. For the past few weeks, I&#x27;ve been working hard on re-implementing my favorite racing game, Broderbund&#x27;s Stunts, in Godot 4.7. There are similar projects (Chocolate Stunts, playstunts.com Stunts HD) but they stop at better graphics, shadows, and other minor additions. For Modern Stunts we have the improved graphics as well as: - Split-screen multiplayer, a first for Stunts - A plugin system that can change anything - Controller support with rumble Eleven plugins come with the game, including: Boost - Loops, corkscrews, pipes and big air fill a boost meter to spend. Respawn - Puts a lost or crashed car back on the road. Shadows - The sun casts shadows on the track, the cars and the grass. Minimap - Shows a small map of the track, both cars and the next tile to reach. Jukebox - Plays new music in the menus and a radio of your own songs in races. The full list is at https:&#x2F;&#x2F;modernstunts.com&#x2F;#mods Third parties can make their own plugins and drop them into the plugins&#x2F; folder next to the game. The repo also includes sample plugins and a guide for plugin devs. It is my hope that Modern Stunts can be modded in the same way that the original Do",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-03T05:02:42.658180+00:00"
+}

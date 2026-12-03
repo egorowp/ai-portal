@@ -1,0 +1,15 @@
+{
+  "id": "61b522111ecb30a8",
+  "slug": "somawam-learning-how-the-body-meets-the-world",
+  "title": "SomaWAM: Learning How the Body Meets the World",
+  "url": "http://arxiv.org/abs/2612.04358v1",
+  "source": "arXiv",
+  "published_at": "2026-12-02T18:59:51Z",
+  "description": "Humanoid loco-manipulation requires understanding whole-body motion and physical interactions with the environment. Recent World Action Models (WAMs) have shown promise in this domain by jointly predicting future video and action, yet their egocentric representations only partially capture whole-body dynamics and leave body-environment relationships implicit. We introduce SomaWAM, a body-grounded WAM that extends joint video-action prediction with awareness of the robot's own actuation, enabling it to explicitly model its physical interactions with the environment to guide action generation. Specifically, we first augment video prediction with multi-view 2D skeletal maps that capture whole-body motion and encode joint torques through color. These compact, video-compatible representations expose body dynamics and contact-related actuation cues that are otherwise obscured from the egocentric view. Building on these representations, a coding expert abstracts body-part dynamics into structured, interpretable relation code. This code specifies the interacting body parts and environmental entities, their interaction types, and how these interactions evolve over time. We integrate these v",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-03T05:02:43.334399+00:00"
+}

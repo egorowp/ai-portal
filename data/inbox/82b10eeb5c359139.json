@@ -1,0 +1,15 @@
+{
+  "id": "82b10eeb5c359139",
+  "slug": "ask-hn-what-are-some-of-your-favorite-ai-unlocks",
+  "title": "Ask HN: What are some of your favorite AI unlocks?",
+  "url": "https://news.ycombinator.com/item?id=50733471",
+  "source": "Hacker News",
+  "published_at": "2026-12-02T18:35:02Z",
+  "description": "Hi HN, I am always inspired by the comments on posts like this one: https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50724017 It basically always turns into a fantastic smorgasbord of people sharing their cool ideas. (Yes, there are the haters, but what&#x27;s new on HN). That gave me a thought. What are some of your favorite hacks &#x2F; unlocks &#x2F; omg-it-can-do-this-now things? I&#x27;ll start: all the major AIs are now very good at generating video (still frames). I have had AI present proposed iterations for a UI in a video review. I even had it pause at key moments with questions for me to respond to. So it is almost an interactive review. Eventually I would like to get to a point where my apps have very high liveness and I can basically see mostly-functional previews of new UI or feature ideas before I tell the agent to go make it so. Have any faves you&#x27;d like to share?",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-03T05:02:42.657917+00:00"
+}

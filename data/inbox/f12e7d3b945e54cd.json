@@ -1,0 +1,15 @@
+{
+  "id": "f12e7d3b945e54cd",
+  "slug": "show-hn-alborz-webmail-and-pim-dav",
+  "title": "Show HN: Alborz – Webmail and PIM (*DAV)",
+  "url": "https://alborzmail.com/",
+  "source": "Hacker News",
+  "published_at": "2026-12-02T13:11:02Z",
+  "description": "I degoogled over five years ago and started my own Dovecot+Postfix+Rspamd+ManageSieve mail server. I used a plethora of mail user agents (MUA): Evolution, Thunderbird, K-9, KMail, mutt, Apple Mail, etc. Each with their own quirks: Almost no ManageSieve anywhere, poor or no RTL support, poor merged views, abandoned extensions, etc. I did not use legacy webmails on my server. It was too much to maintain for a self-hoster. Overall poor very experience and scattered tooling. (The only decent option was Apple Mail). For calendars, address books, and todos I used a plethora of tools: DecSync, Radicale, Nextcloud, various calendar apps on different platforms, Tasks, Samsung Calendar, Android adapters, etc. Each with their own quirks: inconsistent experience across platforms, abandoned extensions and programs, poor RTL or no support, poor merged views, etc. Same as above, it was too much to maintain and overall very poor experience. (K-9 and Tasks were fantastic though). So I hard-forked Alps webmail, renamed it to Alborz, and started working on it since June this year using AI. I had one goal: replace all of the above with a single Go binary in a maintainable way with a consistent UI acro",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-03T05:02:42.658103+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "faff1435ab11ebbf",
+  "slug": "anyh-one-action-chunking-policy-for-any-execution-horizon",
+  "title": "AnyH: One Action-Chunking Policy for Any Execution Horizon",
+  "url": "http://arxiv.org/abs/2612.04360v1",
+  "source": "arXiv",
+  "published_at": "2026-12-02T18:59:51Z",
+  "description": "Modern robot manipulation policies predict action chunks and execute a prefix before replanning. The execution horizon governs a fundamental deployment trade-off: short horizons exhaust their action queue when inference is delayed, whereas long horizons commit to outdated observations as the scene evolves. Existing chunking policies nevertheless fix the execution horizon during training, leaving one model unable to adapt as latency and scene speed change online. We present AnyH, a horizon-conditioned policy that turns the execution horizon into an explicit runtime command across the integer range $[2, H_{\\max}]$, including off-menu lengths never seen during training. We combine horizon-conditioned prefix learning across a sparse training menu with single-pass flow-map generation that preserves one-step inference at every requested length, and formulate a feasible-horizon deployment interface that separates horizon execution from external horizon selection. Evaluated across three policy backbones (A2A, Consistency Policy, and $π_{0.5}$) in simulation and on a physical Franka arm, our method matches or exceeds separately trained per-horizon specialists across all trained horizons whi",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-03T05:02:43.334463+00:00"
+}

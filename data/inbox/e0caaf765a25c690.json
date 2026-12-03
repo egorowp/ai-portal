@@ -1,0 +1,15 @@
+{
+  "id": "e0caaf765a25c690",
+  "slug": "show-hn-pine-ai-agents-that-react-to-events-not-just-chat",
+  "title": "Show HN: Pine – AI agents that react to events, not just chat",
+  "url": "https://pine.pmnd.re/",
+  "source": "Hacker News",
+  "published_at": "2026-12-02T17:01:34Z",
+  "description": "Hi HN, I make pine. I needed a harness that is good with automation and code. I did try Openclaw before, Hermes, lots of things. But none could truly automate in an intuitive manner. If i tell Openclaw &quot;please watch my door cam for suspicious behaviour&quot;, or &quot;watch my scanner, for every scan extract payment details and fill out a wise payment&quot; --- the thing would just write a bunch of broken services that are bolted on. I needed something where the LLM sits inside a true event feedback loop. Pine runs AI agents that react to events: webhooks (github etc), mqtt, files, folders, schedules, web sockets, mail, device events, mac&#x27;s battery running low, etc. You give each agent a job (coder, ops, finance...) and wire events to it, for example &quot;when CI fails on GitHub, hand the run to coder&quot;. It has a TUI for servers, and a a desktop app https:&#x2F;&#x2F;x.com&#x2F;0xca0a&#x2F;status&#x2F;2128168757915009149 It&#x27;s MIT and runs on macOS, Windows and Linux, or npm install -g @pmndre&#x2F;pine). Happy to answer questions about how it works. --- PS some examples: wiring in decision models (JEV) and turning telegram into an 8-ball: https:&#x2F;&#x2F;x.com",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-03T05:02:42.658039+00:00"
+}
