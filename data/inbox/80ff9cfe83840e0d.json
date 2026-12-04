@@ -1,0 +1,15 @@
+{
+  "id": "80ff9cfe83840e0d",
+  "slug": "llm-jp-llm-jp-4-1-33b-thinking-eagle3",
+  "title": "llm-jp/llm-jp-4.1-33b-thinking-eagle3",
+  "url": "https://huggingface.co/llm-jp/llm-jp-4.1-33b-thinking-eagle3",
+  "source": "Hugging Face",
+  "published_at": "2026-12-04T05:42:25.000Z",
+  "description": "Модель из каталога Hugging Face.",
+  "tags": [
+    "models",
+    "Hugging Face"
+  ],
+  "status": "review",
+  "created_at": "2026-12-04T05:57:46.748924+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "30ed6e256f3fcc9b",
+  "slug": "mindi-the-missing-instance-dimension-in-visual-foundation-models",
+  "title": "MINDI: The Missing Instance Dimension in Visual Foundation Models",
+  "url": "http://arxiv.org/abs/2612.06304v1",
+  "source": "arXiv",
+  "published_at": "2026-12-03T18:59:00Z",
+  "description": "Modern visual foundation models have demonstrated remarkable semantic representation capabilities. Yet, their dense features often lack the instance-level discrimination needed to separate individual objects, particularly those belonging to the same category. As a result, extracting instance-level predictions from frozen backbones commonly requires sophisticated task-specific decoders. We challenge this paradigm with MINDI, a representation-learning framework that explicitly incorporates category-agnostic instance discrimination into visual foundation models while preserving their semantic capabilities. By jointly optimizing instance discrimination and semantic knowledge distillation, MINDI learns complementary representations within a single backbone. Extensive experiments across six diverse benchmarks (COCO, PASCAL VOC, Cityscapes, ADE20K, LVIS, and iSAID) demonstrate improved instance separability and successful transfer to unseen categories and visual domains, while retaining competitive semantic quality. MINDI-L/16 substantially improves instance ARI over the original DINOv3-L/16 by 20.7 points on LVIS novel, whose vocabulary comprises 1,124 categories, all unseen during MINDI",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-04T05:57:46.031026+00:00"
+}

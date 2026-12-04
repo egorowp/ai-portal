@@ -1,0 +1,15 @@
+{
+  "id": "69dda4cb807dfc93",
+  "slug": "atra-llmlab-pstar-cascade-gemma4-12b",
+  "title": "Atra-LLMlab/pstar-cascade-gemma4-12b",
+  "url": "https://huggingface.co/Atra-LLMlab/pstar-cascade-gemma4-12b",
+  "source": "Hugging Face",
+  "published_at": "2026-12-04T01:58:22.000Z",
+  "description": "Модель из каталога Hugging Face.",
+  "tags": [
+    "models",
+    "Hugging Face"
+  ],
+  "status": "review",
+  "created_at": "2026-12-04T05:57:46.749070+00:00"
+}

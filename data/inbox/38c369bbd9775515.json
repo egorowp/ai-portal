@@ -1,0 +1,15 @@
+{
+  "id": "38c369bbd9775515",
+  "slug": "show-hn-dney-guard-catch-sensitive-data-before-it-goes-to-chatgpt-or-c",
+  "title": "Show HN: DNey Guard – Catch sensitive data before it goes to ChatGPT or Claude",
+  "url": "https://github.com/gkasinath2020/dney-guard-chrome",
+  "source": "Hacker News",
+  "published_at": "2026-12-03T22:28:16Z",
+  "description": "Hi HN!! I&#x27;m Gautham (GK), and I built DNey Guard to protect me and my fam (with kids) who use ChatGPT and Claude everyday. Early this year, I caught myself entering my PII information (email and such) into Claude to help compose an email. Then I realized that though I was in the Max plan with Do not use data setting, I was giving Claude enough information to piece together me. Alarmingly, my fam &amp; kids also were giving bits of information here and there. So, I had Claude Agents build DNey Guard. A mechanism to stop the leaks dead in its tracks. Slowly the mechanism became a tool and the tool a platform. Today, DNey Guard is a free platform with a free Google Chrome Extension. You sign up and get a default set of Guards pre-installed for you. You can log into the platform on your phone or computer&#x2F;laptop and add more guards such as Content Safety, Topic Control, Jailbreak prevention, GDPR Compliance, COPPA Compliance (for Kids) etc. I have been dog-fooding it myself with my fam with kids and some friends with their families. The Agents have been trying to break the platform and harden it (almost) everyday as well. We publish all our numbers as relevant in our sites&#x2",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-04T05:57:45.426839+00:00"
+}

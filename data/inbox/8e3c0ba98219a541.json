@@ -1,0 +1,15 @@
+{
+  "id": "8e3c0ba98219a541",
+  "slug": "show-hn-depthfield-photo-a-mac-photo-editor-that-knows-what-you-clicke",
+  "title": "Show HN: DepthField Photo – a Mac photo editor that knows what you clicked",
+  "url": "https://depthfield.photo/",
+  "source": "Hacker News",
+  "published_at": "2026-12-03T15:43:07Z",
+  "description": "Hi, I&#x27;m Jens, solo dev of DepthField Photo. I have been building software for 30 years and DepthField Photo is the futuristic-UI image editor I always wanted (someone else) to build. From mid-2025 I worked on an online world for AI agents and needed to create a ton of 2D assets with generative AI, so I began building tools for generating my character sprites, locations, and items, and found that I enjoyed working on the genAI tools more than the world itself. So I pivoted in March, and the result became DepthField. DepthField Photo combines layer-based photo editing with filters, RAW, local depth-aware features etc. and generative AI with the latest image models. It also sees what&#x27;s in the image, segments and classifies what you click, and shows recommendations for contextual tools&#x2F;edits. So when you click a dog, it will offer &#x27;Brighten fur&#x27; as an option, whereas clicking a film camera will get you &#x27;Crisp product shot&#x27; and &#x27;Change color&#x27;. The recommendations are all made 100% locally using EfficientViT-SAM and SigLIP 2 with a curated vocabulary, so nothing is sent to the cloud unless the user chooses to make an AI edit. Everything works ",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-04T05:57:45.427108+00:00"
+}

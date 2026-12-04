@@ -1,0 +1,15 @@
+{
+  "id": "6f9ddbc6b4053d8b",
+  "slug": "ask-hn-what-are-we-talking-about-when-we-talk-about-harvest-now-decryp",
+  "title": "Ask HN: What are we talking about when we talk about Harvest Now, Decrypt Later?",
+  "url": "https://news.ycombinator.com/item?id=50755889",
+  "source": "Hacker News",
+  "published_at": "2026-12-04T03:07:21Z",
+  "description": "I do extensive business with he.net which is a large transit provider that probably sustains more than 100 Tbps, or ~400,000 PB&#x2F;year. A high estimate of global LTO production in 2026 is ~100,000 PB&#x2F;year. This assumes no redundancy - the raw capacity of the entire world production is only 1&#x2F;4 this one transit provider. It&#x27;s possible that global hard drive production, in Terabytes, is around 2 million PB, which might be close to annual US Internet traffic. So when we discuss &quot;Harvest Now, Decrypt Later&quot;[1], what are we talking about ? There is absolutely no hope of creating and sustaining a permanent archive of even a tiny fraction of global Internet traffic and any attempt to approach it would have market distortions and fiscal repercussions well beyond what we see during the AI buildout. If we restrict our thought experiment to the US, and we limit ourselves to just 1% of traffic , we&#x27;re talking about buying and deploying 1M hard drives per year. That&#x27;s without any redundancy or RAID, etc. ... and the traffic is already encrypted so in a true HNDL strategy, one cannot pre-select &quot;important&quot; or higher value traffic based on any sampl",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-04T05:57:45.426668+00:00"
+}

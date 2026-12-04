@@ -1,0 +1,15 @@
+{
+  "id": "8a2f6cb4e15951fd",
+  "slug": "horcrux-diary-browser-based-interactive-parchment-with-ocr-and-ai",
+  "title": "Horcrux Diary – Browser-based interactive parchment with OCR and AI",
+  "url": "https://news.ycombinator.com/item?id=50748254",
+  "source": "Hacker News",
+  "published_at": "2026-12-03T16:27:48Z",
+  "description": "Hi HN! I&#x27;m a new dev and this is my second pet project, inspired by Maxime Rivest&#x27;s idea for reMarkable, which I brought to the open web. Under the hood is a custom Canvas with ink absorption physics, client-side handwriting recognition via Tesseract.js, and an LLM with character and 9 hidden easter eggs. Since I&#x27;m still gaining experience, I&#x27;d be very glad for any feedback, especially if you find bugs or suggest how to improve the text recognition pipeline. github: https:&#x2F;&#x2F;github.com&#x2F;Nata-Abashkina&#x2F;horcrux-canvas",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-04T05:57:45.426874+00:00"
+}
