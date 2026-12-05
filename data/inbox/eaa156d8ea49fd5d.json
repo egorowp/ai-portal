@@ -1,0 +1,15 @@
+{
+  "id": "eaa156d8ea49fd5d",
+  "slug": "show-hn-dex-by-superdurable-lightweight-durable-execution-zero-depende",
+  "title": "Show HN: Dex by SuperDurable – Lightweight Durable Execution Zero Dependencies",
+  "url": "https://superdurable.io/",
+  "source": "Hacker News",
+  "published_at": "2026-12-04T21:39:40Z",
+  "description": "Hi HN - I am Long here with my co-founder Zane Zheng. Today we want to share our durable execution engine. We launched it last month, then a few companies using it production now and gave us really good feedback. https:&#x2F;&#x2F;github.com&#x2F;superdurable&#x2F;dex It&#x27;s zero dependencies. You can use Object Storage like S3 or just local disk only. The sever is built in Rust, with only 22MB in size, and only requires tens of MB memory to run (so you can run in a device). It&#x27;s easy to operate - single binary with S3 dependency. Efficient &amp; performt (67K read actions or 10K write actions per second on a 16 core ec2 instance). It&#x27;s a different programming framework that I worked on for 6 years since iWF( https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=34686216 which I shared here 4 years ago) -- A comment there was &quot;needing to spin up an unfamiliar database (elastic) is pretty much a show stopper for me.&quot; Now you don&#x27;t need it. You don&#x27;t even need Temporal (iWF was built on Temporal first which I got lots of questions why) Dex doesn&#x27;t replay your code(No Replay). It&#x27;s unlike other &quot;Durable Execution&quot; frameworks that let ",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-05T14:22:45.462662+00:00"
+}
