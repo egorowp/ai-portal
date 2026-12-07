@@ -14,7 +14,7 @@
     "Rust",
     "LLM"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-01T23:53:26.248585+00:00",
   "summary": "Dial — открытый кодинг‑агент, который вносит изменения в реальные репозитории, позволяя просматривать, откатывать и проверять правки, используя локальные или облачные модели ИИ.",
   "content": {
@@ -43,10 +43,18 @@
         "actor": "editor",
         "timestamp": "2026-12-07T10:19:22.131Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-07T10:20:28.339Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",
-  "generated_at": "2026-12-03T05:03:05.147427+00:00"
+  "generated_at": "2026-12-03T05:03:05.147427+00:00",
+  "site_published_at": "2026-12-07T10:20:28.339Z"
 }
