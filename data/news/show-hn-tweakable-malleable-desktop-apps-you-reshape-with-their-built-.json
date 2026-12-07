@@ -13,7 +13,7 @@
     "SvelteKit",
     "Hacker News"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-01T23:53:26.249400+00:00",
   "summary": "Tweakable – набор настольных приложений, в которые встроен AI‑ассистент, позволяющий менять их поведение и интерфейс «на лету» через режим редактирования, реализованный на Electron с SvelteKit и Vite HMR.",
   "content": {
@@ -42,10 +42,18 @@
         "actor": "editor",
         "timestamp": "2026-12-07T10:19:37.447Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-07T10:20:30.491Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",
-  "generated_at": "2026-12-03T05:02:59.478893+00:00"
+  "generated_at": "2026-12-03T05:02:59.478893+00:00",
+  "site_published_at": "2026-12-07T10:20:30.491Z"
 }
