@@ -1,0 +1,15 @@
+{
+  "id": "855718e3dcc41a96",
+  "slug": "to-keep-or-to-drop-quality-conditional-set-intervention-for-multimodal",
+  "title": "To Keep or to Drop? Quality-Conditional Set Intervention for Multimodal Generation",
+  "url": "http://arxiv.org/abs/2612.07968v1",
+  "source": "arXiv",
+  "published_at": "2026-12-04T18:56:09Z",
+  "description": "An available source can degrade a multimodal generator rather than help it, yet prior work mostly treats reliability via soft weighting or input scoring rather than a counterfactual question: does physically deleting that source improve the synthesized target? We introduce Quality-Conditional Set Intervention (QCSI), defining source reliability as the signed fidelity gain of physical deletion and regeneration paired with an absolute feasibility certificate, tested via four falsifiable contracts. Combining unary statistics with target-space relational disagreement, QCSI scores every nonempty subset, regenerates from the certified beneficial subset minimizing the upper loss bound under simultaneous Bonferroni feasibility bounds, falls back to certified keep-all when no drop is beneficial, or abstains when no subset qualifies. On BraTS MRI (480 patients), label-informed deletion confirms $+0.0350$ SSIM headroom, while relational and unary evidence complement each other across spatial versus intensity corruptions. On CodeBrain (420 patients), bias-field deletion lowers SSIM whereas noise deletion raises SSIM while harming high-frequency and lesion-boundary fidelity, decoupling utility ",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-07T17:00:19.913004+00:00"
+}

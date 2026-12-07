@@ -1,0 +1,15 @@
+{
+  "id": "491deacf37bf69e8",
+  "slug": "ask-hn-is-there-a-real-need-for-agentic-transactions",
+  "title": "Ask HN: Is there a real need for agentic transactions?",
+  "url": "https://news.ycombinator.com/item?id=50796130",
+  "source": "Hacker News",
+  "published_at": "2026-12-07T15:10:53Z",
+  "description": "I&#x27;m involved in fintech. A ton of companies makes marketing stunts in line of: &quot;Our agent fully autonomously bought flip-flops on Amazon!&quot;. Mastercard designs &quot;Agent Pay&quot; [1], which is fundamentally signed json passed with authorization to confirm agent transacted within limits assigned by user, while acting on it&#x27;s own. Google and OpenAI tried with their protocols (ACP&#x2F;AP2). Yet I find this performative more than practical. IMO all of use cases largely fall within two buckets: 1. Agent is useful to find good offer, setup cart &amp; checkout, but in the end I&#x27;m OK with confirming payment manually and feel no need to cut out this step - to little gain. Perhaps payment widget can be embedded within chat UI, but that&#x27;s it. 2. Agent is operating within closed market - eg. sets up extra resource on AWS. Payment here is solved and largely decoupled from action itself. No need for universal payment method. This existed before AI used by deterministic algorithms and remains unchanged with agents only augmenting the process. I see couple minor cases like &quot;keep me stocked with X&quot; or &quot;buy Y when it goes on sale&quot;, but they seem t",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-07T17:00:18.521926+00:00"
+}

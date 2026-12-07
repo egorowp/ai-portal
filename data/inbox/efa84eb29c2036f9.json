@@ -1,0 +1,15 @@
+{
+  "id": "efa84eb29c2036f9",
+  "slug": "show-hn-lk-47-a-3-393-elo-nnue-chess-engine-written-from-scratch-in-ru",
+  "title": "Show HN: LK-47 – A ~3,393 Elo NNUE chess engine written from scratch in Rust",
+  "url": "https://github.com/LK-maker-007/Underdog-src",
+  "source": "Hacker News",
+  "published_at": "2026-12-07T13:50:15Z",
+  "description": "Most &quot;AI chess&quot; demos either play without search (~2000 Elo) or show highlights against Stockfish&#x27;s UCI_Elo limiter. LK-47 is a full alpha-beta + bucketed NNUE chess engine written from scratch in Rust (no copied code from any other engine), trained on Kaggle free-tier T4 GPUs: 85.6% over 400 games vs Critter 1.6a (3+3, 1 thread) 7th of 14 (63.04%) in CEDR&#x27;s Oct 23 Examination, and 59.1% (+4 -2 =5) in CEDR Challenger Group E (Nov 11) 67.5% over 100 games vs Avalanche 2.1.0 (60+0.6) 2 wins and 15 draws in 100 8+0.08 blitz games vs full-strength Stockfish 19 (no UCI_Elo limit, using 8-ply generated openings) Full source, benchmarks, and a GIF of Round 42 against Stockfish 19 are in the repo (MIT): https:&#x2F;&#x2F;github.com&#x2F;LK-maker-007&#x2F;Underdog-src",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-07T17:00:18.521992+00:00"
+}

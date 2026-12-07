@@ -1,0 +1,15 @@
+{
+  "id": "50071a8c700c6fcd",
+  "slug": "transverse-momentum-dependent-distributions-phenomenology",
+  "title": "Transverse momentum dependent distributions: phenomenology",
+  "url": "http://arxiv.org/abs/2612.07954v1",
+  "source": "arXiv",
+  "published_at": "2026-12-04T18:47:18Z",
+  "description": "This chapter reviews the present status of the phenomenology of transverse momentum dependent parton distribution and fragmentation functions (TMD PDFs and FFs), emphasizing their role in uncovering the three-dimensional momentum structure of hadrons in Quantum Chromodynamics (QCD). We discuss the theoretical foundations of TMD factorization and evolution, and summarize phenomenological extractions from Semi-Inclusive Deep Inelastic Scattering (SIDIS), Drell-Yan, electroweak boson production, electron-positron annihilation, and proton-proton collisions. Particular attention is devoted to spin and azimuthal asymmetries, including the Sivers, Collins, Boer-Mulders, worm-gear, and pretzelosity effects, as well as the emerging phenomenology of gluon and nuclear TMDs. We also review recent advances in high-precision global QCD analyses, the interplay between perturbative and nonperturbative dynamics, and the growing role of lattice QCD, machine learning, existing and future experimental facilities. Together, these developments establish TMD phenomenology as a central framework for understanding the emergent multidimensional structure of hadronic matter.",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-07T17:00:19.913130+00:00"
+}

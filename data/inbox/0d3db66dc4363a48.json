@@ -1,0 +1,16 @@
+{
+  "id": "0d3db66dc4363a48",
+  "slug": "dareen-ui-plagiarism-checker-astar",
+  "title": "dareen-ui/plagiarism-checker-astar",
+  "url": "https://github.com/dareen-ui/plagiarism-checker-astar",
+  "source": "GitHub",
+  "published_at": "2026-12-07T16:49:31Z",
+  "description": "Plagiarism checker using A* search (word-level edit distance) - SC370 Artificial Intelligence, Group 2",
+  "tags": [
+    "open-source",
+    "GitHub",
+    "AI"
+  ],
+  "status": "review",
+  "created_at": "2026-12-07T17:00:20.746319+00:00"
+}

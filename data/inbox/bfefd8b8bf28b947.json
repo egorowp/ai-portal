@@ -1,0 +1,15 @@
+{
+  "id": "bfefd8b8bf28b947",
+  "slug": "rambling-thoughts-on-llm-consistency-and-harness-inflexibility",
+  "title": "Rambling thoughts on LLM consistency and harness inflexibility",
+  "url": "https://news.ycombinator.com/item?id=50785957",
+  "source": "Hacker News",
+  "published_at": "2026-12-06T18:03:13Z",
+  "description": "ive been thinking about llm&#x27;s struggle to stay consistent and follow nuanced instructions over time due to swiss cheese memory degradation over sequences of steps &#x2F; prompts... the solution in my mind is harness-driven... which i think is a mainstream thought at this point... though current solutions are still shallow and primitive... we need something more granular, precise, semantic, targeted, efficient, and reliable... i think there are two dimensions to this... semantic alignment and structural &#x2F; mechanical adherence... for semantic alignment its hard to write deterministic tests to validate conformance post-hoc... semantics seems only somewhat verifiable via ml &#x2F; ai and even then the lack of 100% yay or nay is problematic at scale or on critical work... meaning the best way to keep the llm on track is injecting semantic rules &#x2F; guidance via the harness during context assembly... the harness parses files into an ast under the hood to deterministically locate target nodes and run checks, while still feeding the llm the normal raw text file we are used to digesting... say i prompt my harness to modify some function... that target node sits inside nested sc",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-07T17:00:18.522154+00:00"
+}
