@@ -15,7 +15,7 @@
     "offline-ai",
     "JARVIS"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-03T05:02:43.910974+00:00",
   "summary": "Yahuro AI — открытый проект персонального ассистента в стиле JARVIS, объединяющий искусственный интеллект, голосовое управление, автоматизацию ПК и умный дом с поддержкой онлайн- и офлайн-режимов.",
   "content": {
@@ -44,10 +44,18 @@
         "actor": "editor",
         "timestamp": "2026-12-07T10:18:54.028Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-07T10:20:25.233Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "gemini",
   "ai_model": "gemini-3.8-flash",
-  "generated_at": "2026-12-04T05:58:56.518909+00:00"
+  "generated_at": "2026-12-04T05:58:56.518909+00:00",
+  "site_published_at": "2026-12-07T10:20:25.233Z"
 }
