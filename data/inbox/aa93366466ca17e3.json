@@ -1,0 +1,15 @@
+{
+  "id": "aa93366466ca17e3",
+  "slug": "ask-hn-software-is-music-what-is-a-live-concert",
+  "title": "Ask HN: Software is music, what is a live concert?",
+  "url": "https://news.ycombinator.com/item?id=50807715",
+  "source": "Hacker News",
+  "published_at": "2026-12-08T13:08:08Z",
+  "description": "I have this question. But it needs some explaining. Since last December I don&#x27;t write code anymore, and since April or so I don&#x27;t even review it anymore. I don&#x27;t trust AI with all technical decisions yet. The &quot;big picture&quot; decisions – e.g. where and how things get deployed, what storage to use, how to authenticate – I still want to be involved in. But I fully expect that even this will become unnecessary in the next months to a year. Frontier AI will build well whatever I want. It will build the thing right. But will it build the right thing? It can anticipate but never fully know what I want. My expectation is that at some point soon, telling the AI what the software shall do will be all that is left of software engineering. I&#x27;m pretty certain of this for 99% of the software, think your typical business application like a CRM. Maybe there&#x27;ll be some pockets of software for which &quot;fully vibed&quot; won&#x27;t work, think large scale systems like Google search, because they are too much out of distribution. But it won&#x27;t change the effect for most software engineers. So, you only need to tell the AI what you want. But that can still be qui",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-08T16:43:31.910335+00:00"
+}

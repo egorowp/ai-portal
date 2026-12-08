@@ -1,0 +1,15 @@
+{
+  "id": "8879c066f32c0f32",
+  "slug": "show-hn-raxis-i-rebuilt-pytorch-s-core-to-understand-how-it-works",
+  "title": "Show HN: Raxis – I rebuilt PyTorch's core to understand how it works",
+  "url": "https://github.com/pgmesa/raxis",
+  "source": "Hacker News",
+  "published_at": "2026-12-08T16:26:52Z",
+  "description": "Hey there! For three and a half years I&#x27;ve wanted to know what really happens inside PyTorch when you add two tensors, and why it is so fast while supporting so much. After two projects of my own, I came to the conclusion that diving into its source was the only way to really understand the most important parts, and the best way I found to understand each piece was to rebuild it, from tensors and strides, TensorIterator, SIMD kernels, reductions and threads to autograd and CUDA. The result is Raxis, a distillation of the PyTorch source code that keeps the techniques that make PyTorch fast and little else, with no generated code and far fewer layers, so you can actually follow it, and it&#x27;s about as fast. It&#x27;s on PyPI (pip install raxis), tested against PyTorch, and it trains real models like CNNs, Vision Transformers and nanoGPT. It doesn&#x27;t try to replace PyTorch either. It has no distributed training, no torch.compile, no float16&#x2F;bfloat16 and only NVIDIA GPUs, and much of what makes PyTorch&#x27;s source hard to read exists because of exactly those features. I have also written a series of articles for anyone as curious as I was, explaining what I learned a",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-08T16:43:31.910108+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "940f9053915fe271",
+  "slug": "has-ai-changed-how-much-you-enjoy-building-software",
+  "title": "Has AI changed how much you enjoy building software?",
+  "url": "https://news.ycombinator.com/item?id=50808884",
+  "source": "Hacker News",
+  "published_at": "2026-12-08T14:35:56Z",
+  "description": "I’ve been a reader here for years, but never a writer. So I’m sending this out like a bottle in the ocean. Maybe like as self-therapy, and maybe because I’d like to know if anyone else feels this way. I’m a 20+ year SaaS veteran and currently Head of AI at a vertical B2B SaaS company in Europe. I’m neither an AI worshiper nor a skeptic; I’m trying to be pragmatic about it. But lately, I’ve been enjoying software less than I used to. Maybe I’ve hit an AI hangover. Maybe I’m just tired. Either way, AI seems to have taken something away from the work for me. I’m trying to get back to those states of flow, but they don’t feel the same. I noticed it recently while reviewing an application built by someone without a technical background. They’d made impressive progress and had clearly put effort into learning how to use AI agents well. I took the review seriously: mapped the architecture with C4 diagrams, tried to understand the decisions, and used Claude to check some of my assumptions. I found a data-modeling issue that could compound over time a kind of ratchet effect. It wasn’t a crisis; only one customer was testing the product. I sent a report explaining why I thought it should be ",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-08T16:43:31.910215+00:00"
+}

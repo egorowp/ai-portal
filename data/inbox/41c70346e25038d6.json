@@ -1,0 +1,15 @@
+{
+  "id": "41c70346e25038d6",
+  "slug": "pointsplatv2-query-based-feed-forward-4d-gaussian-reconstruction",
+  "title": "PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction",
+  "url": "http://arxiv.org/abs/2612.11717v1",
+  "source": "arXiv",
+  "published_at": "2026-12-07T18:59:56Z",
+  "description": "On-the-fly dynamic reconstruction is crucial for real-time spatial computing and immersive applications, requiring 4D representations that render stably from free viewpoints. Existing feed-forward methods rapidly reconstruct scenes by predicting Gaussian representations aligned with individual input observations, such as views or timesteps. This observation-wise discrete prediction prevents them from directly consolidating multi-view and temporal observations into a shared continuous, compact 4D representation, resulting in temporal flickering and redundant Gaussian primitives. Conversely, optimization-based methods achieve spatiotemporal consistency and compactness, but their costly per-scene optimization limits low-latency applications. To bridge this gap, we introduce PointSplatV2, a query-based feed-forward framework for reconstructing 4D Gaussians. Given multi-view temporal observations, PointSplatV2 first uses a multi-view image encoder to construct a latent field from the input frames. It then builds key-spatiotemporal queries that sparsely yet completely cover the spatial projection of the 4D scene at a key timestep. Each query then aggregates features from this latent fiel",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-08T16:43:32.671256+00:00"
+}

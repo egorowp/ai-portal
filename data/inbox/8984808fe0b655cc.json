@@ -1,0 +1,15 @@
+{
+  "id": "8984808fe0b655cc",
+  "slug": "contactforge-amortizing-dexterous-skill-learning-via-a-shared-contact-",
+  "title": "ContactForge: Amortizing Dexterous Skill Learning via a Shared Contact-Centric World Model",
+  "url": "http://arxiv.org/abs/2612.11705v1",
+  "source": "arXiv",
+  "published_at": "2026-12-07T18:58:35Z",
+  "description": "Learning from human demonstrations is a promising approach to acquiring dexterous robotic skills. However, conventional model-free approaches implicitly encode physical interaction knowledge within policy parameters, limiting its reuse for subsequent skill acquisition. Our key insight is that diverse demonstrations share underlying hand-object contact dynamics that can be leveraged to amortize skill learning. Motivated by this insight, we propose ContactForge, a framework that enables knowledge sharing across demonstration-specific policies through a shared contact-centric differentiable world model. By explicitly forecasting contact evolution, the world model captures reusable hand-object dynamics from interactions collected across policies. Each policy, in turn, is independently optimized by backpropagating through imagined trajectories in the shared model, thereby benefiting from experience acquired by other policies. This design decouples reusable physical knowledge from demonstration-specific control strategies, facilitating subsequent skill acquisition. Experiments on 100 pick-and-place and 60 in-hand rotation trajectories demonstrate that ContactForge reduces the computation",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-08T16:43:32.671525+00:00"
+}
