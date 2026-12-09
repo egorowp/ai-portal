@@ -1,0 +1,15 @@
+{
+  "id": "08bbaebf18112895",
+  "slug": "andrea-ardenti-qwen3-5-397b-a17b-llm2exe",
+  "title": "andrea-ardenti/Qwen3.5-397B-A17B-LLM2EXE",
+  "url": "https://huggingface.co/andrea-ardenti/Qwen3.5-397B-A17B-LLM2EXE",
+  "source": "Hugging Face",
+  "published_at": "2026-12-09T15:42:06.000Z",
+  "description": "Модель из каталога Hugging Face.",
+  "tags": [
+    "models",
+    "Hugging Face"
+  ],
+  "status": "review",
+  "created_at": "2026-12-09T18:58:22.103423+00:00"
+}

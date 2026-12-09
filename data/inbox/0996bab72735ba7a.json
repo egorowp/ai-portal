@@ -1,0 +1,15 @@
+{
+  "id": "0996bab72735ba7a",
+  "slug": "geocompass-a-camera-aware-geometric-vlm-for-spatial-perception-and-rea",
+  "title": "GeoCompass: A Camera-Aware Geometric VLM for Spatial Perception and Reasoning",
+  "url": "http://arxiv.org/abs/2612.13697v1",
+  "source": "arXiv",
+  "published_at": "2026-12-08T18:59:35Z",
+  "description": "An image records a projection of a three-dimensional scene, so the apparent positions and sizes of objects depend jointly on scene structure and camera configuration. Viewing geometry therefore provides a common reference for reconstructing the scene and reasoning about its spatial relationships. We introduce GeoCompass, a camera-aware geometric vision-language model that makes this connection explicit by treating camera geometry as both an input modality and a prediction target. A dedicated camera encoder integrates supplied camera parameters into the multimodal representation, where camera tokens interact with geometric and semantic features through shared attention. Joint geometric and language learning couples camera estimation with depth and three-dimensional scene structure, retaining geometric supervision as the model learns to answer spatial questions. The same camera interface supports RGB-only inference through learned queries, allowing scene reconstruction and spatial reasoning directly from images. Experiments demonstrate improved geometric perception and spatial reasoning, with all public benchmark results obtained from RGB input alone. GeoCompass achieves the highest ",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-09T18:58:21.348284+00:00"
+}

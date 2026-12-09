@@ -1,0 +1,15 @@
+{
+  "id": "7c62c95cccb71adb",
+  "slug": "show-hn-openapi-mcp-gateway-openapi-to-mcp-with-per-client-oauth-scope",
+  "title": "Show HN: openapi-mcp-gateway – OpenAPI to MCP with per-client OAuth scopes",
+  "url": "https://github.com/mroops0111/openapi-mcp-gateway",
+  "source": "Hacker News",
+  "published_at": "2026-12-09T13:40:32Z",
+  "description": "I built openapi-mcp-gateway, which turns an OpenAPI spec into an MCP server. There are already many similar projects, but I added features that I found useful in practice and that are often overlooked, including multiple auth methods, dynamic tool exposure, and parameter shaping. The part I&#x27;d like to discuss is the scope mapping I built recently, for the permission problem with agents. Many APIs, especially internal ones, only take an API key or client credentials, since they were built for deterministic programs. However, an agent acts for different users in different situations, and the permissions it needs don&#x27;t match the granularity of the API&#x27;s scopes. LLMs are also nondeterministic, so users worry that an agent will misuse its permissions and do something irreversible. And in companies, it&#x27;s common to get only one OAuth client from a third-party SaaS for the MCP server, while many agents share it. The upstream can&#x27;t differentiate which agent is calling, which makes security control and auditing hard. So, in my design, the MCP server issues its own tokens. They are separate from the upstream auth, their scopes can be split per operation, and each clien",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-09T18:58:20.505489+00:00"
+}

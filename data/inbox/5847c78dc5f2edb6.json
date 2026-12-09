@@ -1,0 +1,15 @@
+{
+  "id": "5847c78dc5f2edb6",
+  "slug": "quantum-attacks-on-elliptic-curve-cryptography-within-the-block-times-",
+  "title": "Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies",
+  "url": "http://arxiv.org/abs/2612.13694v1",
+  "source": "arXiv",
+  "published_at": "2026-12-08T18:59:23Z",
+  "description": "Shor's algorithm for the discrete logarithm problem splits into a pre-key phase, in which the quantum computer is primed given a description and a generator of the group, and a post-key phase that depends on the target public key. In this work, we show how to distribute the recovery of an $m$-bit private key across a sufficiently large network of primed quantum computers to reduce the post-key latency from ${\\sim}\\,m/w$ windowed group operations on a single primed machine down to just one such operation, for a window size of $w$ qubits. Using classical networking alone, this latency may be reached for moderate $m$ via Ekerå's multi-run tradeoffs, but this requires a large fleet in which each machine independently executes the pre-key phase, and the lattice-based post-processing limits the scaling in $m$ for fixed $w$. For arbitrary $m$, the fleet size can be reduced by using a quantum network to entangle ${\\sim}\\,m/w$ machines prior to priming. Once this initial entanglement is established, no further quantum communication is needed. The computation reduces to a single-machine run split across the fleet, and the pre-key phase executes almost as quickly as the post-key phase. In bot",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-09T18:58:21.348358+00:00"
+}

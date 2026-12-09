@@ -1,0 +1,15 @@
+{
+  "id": "7793d911d1a01223",
+  "slug": "ask-hn-where-will-open-weight-ai-vs-big-ai-be-in-3-years",
+  "title": "Ask HN: Where will open weight AI vs. Big-AI be in 3 years?",
+  "url": "https://news.ycombinator.com/item?id=50825177",
+  "source": "Hacker News",
+  "published_at": "2026-12-09T16:57:41Z",
+  "description": "Reading recent posts got me thinking: looks like frontier labs are actively trying to make open weight AI less accessible to the general public. Specifically, by: 1. Coming out with alarms and dangers, that might be true or false; 2. Arguing for self-imposed regulation; 3. Lobbying in Washington; 4. (speculative) kicking Jensen into turmoil; Personally, I am a big believer in the individuals&#x27; rights to own and use open weight AI. Just like any other open source code. Three trends I am watching is particular are: 1. Big-AI reducing VC subsidies and enshittifying their models; 2. Consumer AI-grade hardware becoming more capable and accessible; 3. Improving open-source ecosystem of models, harnesses, and backends (vllm&#x2F;llama&#x2F;...); But where do you think this standoff will be in 3 years from now? Will open weight AI become cheap and abundant or will we be chained to use Big-AI?",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-09T18:58:20.505318+00:00"
+}

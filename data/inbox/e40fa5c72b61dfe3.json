@@ -1,0 +1,15 @@
+{
+  "id": "e40fa5c72b61dfe3",
+  "slug": "show-hn-comemor--stop-coding-agents-from-re-debugging-the-same-repo-er",
+  "title": "Show HN: CoMemor- Stop coding agents from re-debugging the same repo errors",
+  "url": "https://comemor.tech/",
+  "source": "Hacker News",
+  "published_at": "2026-12-09T04:54:12Z",
+  "description": "We all know how much we now rely on AI coding agents such as Claude Code, Cursor, Codex, Antigravity, etc. But AI agents have limited context memory, and it is stored in a single session. Coding agents burn tokens and time re-reading logs, retrying commands and re-investigating the same build and dependency errors across sessions in the same repo or working directory. This is the reason I&#x27;m building CoMemor: Persistent engineering memory for AI coding agents. CoMemor stores repository-specific engineering failures and their resolutions, then retrieves relevant historical context when similar problems occur again. It helps AI coding agents reuse previously learned fixes instead of repeatedly investigating the same problems. The local OSS tier is open sourced and free forever and a paid Team Cloud tier is on the build. Visit the below links for reference: GitHub: https:&#x2F;&#x2F;github.com&#x2F;CoMemor&#x2F;CoMemor What is CoMemor ?: https:&#x2F;&#x2F;www.linkedin.com&#x2F;posts&#x2F;comemor_whats-comemor-activit... Setup: https:&#x2F;&#x2F;drive.google.com&#x2F;file&#x2F;d&#x2F;1sZwGW-j2O2F6G_DwzxDdy1emFqx... Try CoMemor and let me know what you think about it!",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-09T18:58:20.505528+00:00"
+}

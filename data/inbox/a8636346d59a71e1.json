@@ -1,0 +1,15 @@
+{
+  "id": "a8636346d59a71e1",
+  "slug": "mradermacher-ngo-nepali-llm-4b-gguf",
+  "title": "mradermacher/ngo-nepali-llm-4b-GGUF",
+  "url": "https://huggingface.co/mradermacher/ngo-nepali-llm-4b-GGUF",
+  "source": "Hugging Face",
+  "published_at": "2026-12-09T17:48:11.000Z",
+  "description": "Модель из каталога Hugging Face.",
+  "tags": [
+    "models",
+    "Hugging Face"
+  ],
+  "status": "review",
+  "created_at": "2026-12-09T18:58:22.103383+00:00"
+}
