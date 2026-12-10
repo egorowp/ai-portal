@@ -1,0 +1,15 @@
+{
+  "id": "2e407bc6de358b28",
+  "slug": "aha-3d-3d-based-feedback-and-refinement-loop-for-agentic-real2sim",
+  "title": "AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim",
+  "url": "http://arxiv.org/abs/2612.15487v1",
+  "source": "arXiv",
+  "published_at": "2026-12-09T18:58:34Z",
+  "description": "Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the scene, compare it with the input and edit the scene program. We systematically study this loop and find a problem in each of its two parts. In feedback, the agent struggles to locate errors: it does not know which objects and frames to inspect, and can overlook small misalignments. In refinement, it predicts numerical values, such as object poses and light powers, by trial and error, which is slow and imprecise. Both, however, are well-studied problems in 3D vision. We present AHa-3D, a harness that brings 3D vision into the agentic loop as tools and leaves the judgments to the agent. For feedback, we leverage 3D-based priority queues and frame proposals to tell the agent what to inspect and from which frames, and X-Ray overlays the depth difference and the object's edges on the input, so that even a few-pixel offset becomes visible. For refinement, numerical solvers fit object poses and light powers, and the agent accepts or re",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-10T20:54:07.813877+00:00"
+}

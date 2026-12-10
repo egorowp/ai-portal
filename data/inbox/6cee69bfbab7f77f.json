@@ -1,0 +1,15 @@
+{
+  "id": "6cee69bfbab7f77f",
+  "slug": "streamjit-duplex-inference-for-timely-proactive-video-interaction",
+  "title": "StreamJIT: Duplex inference for Timely Proactive Video Interaction",
+  "url": "http://arxiv.org/abs/2612.15490v1",
+  "source": "arXiv",
+  "published_at": "2026-12-09T18:59:31Z",
+  "description": "Proactive streaming video interaction requires systems to continuously execute monitoring requests and respond promptly when target events occur. Existing methods leave answer generation on the post-trigger critical path, while event coverage alone does not establish whether notification timing and frequency satisfy the monitoring request. To address these limitations, we propose StreamJIT (Just-in-Time), which decouples answer preparation from notification delivery to enable low-latency responses and accurate proactive notifications. Its duplex architecture advances perception and candidate answer generation in parallel on shared visual features, moving part of answer computation before triggering while maintaining continuous observation. A temporal notification module learns when to deliver these candidates through request-level sequence supervision, treating valid notification times for each event as alternatives while jointly constraining event coverage, response timing, and notification counts. We further introduce JIT-Respond and request fulfillment rate (RFR) to evaluate complete request fulfillment across single-occurrence, recurring-event, and no-event monitoring scenarios",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-10T20:54:07.813741+00:00"
+}

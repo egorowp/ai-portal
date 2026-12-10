@@ -1,0 +1,15 @@
+{
+  "id": "352f88da37a0d23d",
+  "slug": "show-hn-webrail---compile-websites-into-0-2s-http-calls-for-ai-agents",
+  "title": "Show HN: Webrail - Compile websites into 0.2s HTTP calls for AI agents",
+  "url": "https://webrail.dev/",
+  "source": "Hacker News",
+  "published_at": "2026-12-10T14:33:36Z",
+  "description": "Hi, I’m Jaden Ahn. I built this tool called webrail, which makes you&#x2F;your AI agent browse a lot faster and a lot cheaper by skipping the browser when possible, getting things done using HTTP. I attached the link here: https:&#x2F;&#x2F;webrail.dev (MIT open-core repo: https:&#x2F;&#x2F;github.com&#x2F;webrail-dev&#x2F;webrail ) And here’s a demo: https:&#x2F;&#x2F;webrail.dev&#x2F;demo1 Here’s the command that you can run: CLI npx -y webrail init Claude Code claude mcp add webrail -- npx -y webrail mcp Integrating it into your existing Playwright script: accelerate(page) I built this because most of the AI browsing tools I tried were slow and super expensive if I used them a lot. I can’t do anything with browsing tools based on a Playwright + LLM agent combination, which opens the browser, closes the cookie banner, and spends thousands of tokens reading DOM trees and browser screenshots. How it works: It’s direct HTTP declarative JSON blueprints. The tool currently serves 1070 websites and 3363 actions. If you first encounter a public website, it doesn’t open the browser, but first checks JSON&#x2F;Shopify&#x2F;Next.js&#x2F;RSS, etc. It makes it already fast on the first-encou",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-10T20:54:07.177062+00:00"
+}

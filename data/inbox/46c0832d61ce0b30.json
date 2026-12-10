@@ -1,0 +1,15 @@
+{
+  "id": "46c0832d61ce0b30",
+  "slug": "show-hn-elixicad-turn-a-2d-floor-plan-into-a-constructible-3d-building",
+  "title": "Show HN: ElixiCAD – Turn a 2D floor plan into a constructible 3D building",
+  "url": "https://elixicad.realised.io/projects/f3d2b13e-431c-4a8b-92d2-92dbe7571f35?tab=assembly",
+  "source": "Hacker News",
+  "published_at": "2026-12-10T15:28:10Z",
+  "description": "Hi HN, I&#x27;m Brian, a solo developer based in Ireland. I&#x27;ve been exploring how CAD and AI can be combined to simplify the process of designing things that can actually be manufactured and assembled. ElixiCAD started as a personal project to help me design and build my own garden office despite me having a minimal construction background. I thought focusing on structural insulated panels (SIPs) might make this achievable and once I got some basic designs working, the project sprawled from there. ElixiCAD is a web-based CAD application that allows you to sketch a 2D floor plan (or have an AI agent generate one) and turn it into a detailed 3D building model, broken down into individual construction components. From there, you can generate build steps and bills of materials, add electrical and plumbing layouts, take a virtual walkthrough of the building or 3D print the components to assemble a scale model. The application is built in Elixir and uses FreeCAD headlessly through its Python API. A key feature is that all ElixiCAD projects can be exported and opened and enhanced in FreeCAD. You can explore the linked demo without signing up or create your own project with a free acc",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-10T20:54:07.176958+00:00"
+}
