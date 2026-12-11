@@ -1,0 +1,15 @@
+{
+  "id": "cbde062acd31551c",
+  "slug": "show-hn-plug-a-coordination-primitive-for-ai-that-adapts-to-you",
+  "title": "Show HN: Plug – a coordination primitive for AI that adapts to you",
+  "url": "https://github.com/nikhilshinday/plug",
+  "source": "Hacker News",
+  "published_at": "2026-12-11T21:25:31Z",
+  "description": "Hey HN! I&#x27;ve been really plugged into the idea sphere on X and HN (pun intended) around multi-agent coordination systems and agent harnesses for teams. Everybody is building their own opinionated products on what work should look like and how customers should relate to AI systems doing work for them. We should build software that adapts to the ways that users want to interact with them rather than building static interfaces as a payoff of creating generally intelligent systems. Enter Plug: a typed, storage&#x2F;authentication&#x2F;authorization-agnostic typed graph server that allows users to compose standard libraries, custom plugins, and your own ontology into a single server that lets agents, humans, and the work they deliver to form around the needs of a user or organization. Plug has two critical properties: 1. The object and behavior model is compositional: node types can attach traits (in the same way that Rust defines them) that enforce behavior, and plugins into a graph&#x27;s lifecycle enforce business logic, service providers, or behavior that can&#x27;t be expressed by trait-based logic. 2. The graph is designed to be evolvable: as we transition into a technologica",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-11T21:58:16.232923+00:00"
+}

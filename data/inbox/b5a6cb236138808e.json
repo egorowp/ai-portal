@@ -1,0 +1,15 @@
+{
+  "id": "b5a6cb236138808e",
+  "slug": "learning-electron-densities-for-quantum-informed-modeling-of-biologica",
+  "title": "Learning Electron Densities for Quantum-Informed Modeling of Biological Systems",
+  "url": "http://arxiv.org/abs/2612.17340v1",
+  "source": "arXiv",
+  "published_at": "2026-12-10T18:59:51Z",
+  "description": "All ground-state properties of a molecular system are encoded in its electron density. However, accurately predicting these properties requires computationally expensive ab initio methods to calculate the density, restricting simulations to small systems and short timescales. Machine learning offers a faster route to electron densities, but its ability to reproduce experimental observables and generalize to large systems remains largely unexplored. Here we introduce RhoVER (Rho Via Equivariant Representations), a machine-learning framework for accurate and efficient prediction of electron densities of small molecules and proteins directly from atomic coordinates. RhoVER enables rapid prediction of molecular properties with ab initio-level accuracy, quantum-informed experimental structure refinement, and electron-density calculations for systems containing billions of atoms. Single-step electronic-structure energies achieve chemical accuracy for over 99% of equilibrium structures, while an orbital-free approach based on the virial theorem enables linear-scaling, millisecond-scale energy evaluations with approximate pseudopotentials. RhoVER also reproduces the noncovalent interaction",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-11T21:58:16.858982+00:00"
+}

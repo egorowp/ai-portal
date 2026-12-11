@@ -1,0 +1,15 @@
+{
+  "id": "a9b248f4433ad4ef",
+  "slug": "building-the-ffmpeg-for-ai-generated-media",
+  "title": "Building the FFmpeg for AI-generated media",
+  "url": "https://news.ycombinator.com/item?id=50859500",
+  "source": "Hacker News",
+  "published_at": "2026-12-11T21:27:17Z",
+  "description": "Hey HN, I’m Li, founder and dev behind Minicut AI (minicut.ai), We&#x27;re trying to make Minicut the FFmpeg for AI-generated media Here&#x27;s a quick story on my thought process of iterating on a product in this competitive environment. Honestly, lots of emotional ups and downs in this short period of time and maybe there’s something to be taken from my journey. I started building in the AI video space 4 months ago, focused on AI micro-dramas and film Had an infinite canvas app that you could use to make viral videos and short dramas But I quickly realized there were about 100 competitors doing the same thing, ranging from huge startups like HF to small open source projects With all of those options available, it didn’t really make sense for users to pay us or for us to keep iterating on the same thing. My mental health plummeted ATP lmfao 1.5 months ago, we pivoted to a CLI and a local browser app that allows you to “vibe-code” or “vibe-create” AI videos from AI agents like Claude Code and Codex because: 1. People are increasingly wanting to use apps’ functionalities within their AI sessions, rather than clicking around the UI. 2. Fast local performance. 3. It allows for custom ",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-11T21:58:16.232854+00:00"
+}

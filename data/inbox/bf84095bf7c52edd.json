@@ -1,0 +1,15 @@
+{
+  "id": "bf84095bf7c52edd",
+  "slug": "agentic-video-motion-editing-with-point-tracks",
+  "title": "Agentic Video Motion Editing with Point Tracks",
+  "url": "http://arxiv.org/abs/2612.17336v1",
+  "source": "arXiv",
+  "published_at": "2026-12-10T18:59:33Z",
+  "description": "Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet existing instruction-based editors and video generation models struggle with these tasks. We present an agentic framework for text-driven video motion editing. First, a coding agent measures the motion of the source video as point tracks with vision tools and writes code that turns these source tracks into target tracks for the prompt. We then use a track-conditioned video-to-video model to generate the edited video. The target tracks specify where each tracked point moves, so the model follows the edit instead of inferring it from text. The unchanged tracks preserve the rest of the scene. Finally, a fresh session of the agent reviews the result and, if the user approves, revises the tracks. Experiments on edits to actions, interactions, and physical events show that our method improves edit accuracy and preservation compared with open video editors and commercial video generation models. Project page: https://agentic-video-mo",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-11T21:58:16.859015+00:00"
+}

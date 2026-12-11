@@ -1,0 +1,15 @@
+{
+  "id": "8ec20881a2a0f12c",
+  "slug": "xenecode-llm-inference-8gb-gpu",
+  "title": "xenecode/llm-inference-8gb-gpu",
+  "url": "https://huggingface.co/xenecode/llm-inference-8gb-gpu",
+  "source": "Hugging Face",
+  "published_at": "2026-12-11T18:33:51.000Z",
+  "description": "Модель из каталога Hugging Face.",
+  "tags": [
+    "models",
+    "Hugging Face"
+  ],
+  "status": "review",
+  "created_at": "2026-12-11T21:58:17.464236+00:00"
+}
