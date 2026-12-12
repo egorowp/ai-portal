@@ -1,0 +1,15 @@
+{
+  "id": "e06d7f81c3ac57f8",
+  "slug": "show-hn-zerogravity-an-inference-stack-your-agents-can-program-live-in",
+  "title": "Show HN: Zerogravity: An inference stack your agents can program live in Rust",
+  "url": "https://github.com/abird-ai/zerogravity",
+  "source": "Hacker News",
+  "published_at": "2026-12-12T17:01:02Z",
+  "description": "Hi everyone. Sharing an new kind of an inference stack I&#x27;ve been working on the past few months, now usable and ready to share. It&#x27;s built from scratch in Rust - that&#x27;s architectured with a first principles approach to each layer of the stack being live programmable and optimizable by agents during it&#x27;s operation. Building this out in the open - and the goal has been to expose all the layers, including model pipelines and kernels, prefix cache optimization, configurations that can be swapped out live by LLMs based on your usage and runtime metrics. It currently runs Qwen35 models, and it&#x27;s already faster than vLLM across the board typical gaining a much higher lead as context size increases :) - and is currently reasonably optimized for ROCm, with CUDA mostly done and Vulkan on tow. Even at it&#x27;s current stage with plenty of headroom to optimize, Qwen35 2B BF16 for example goes upwards of ~200% of vLLM throughput on ROCm (Strix Halo) - more benchmarks in the repo. 27b has a similar profile, adding Qwen4 the coming week along with other models since most of the kernels are there now. Would love for early testers or feedback as I slowly start to add other",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-12T20:44:37.930003+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "9609fd230bb27d11",
+  "slug": "show-hn-terminal-native-prediction-market-game-written-in-rust-with-ra",
+  "title": "Show HN: Terminal-native prediction-market game, written in Rust with ratatui",
+  "url": "https://gitlab.com/snipedbywifi/trawminal",
+  "source": "Hacker News",
+  "published_at": "2026-12-12T18:03:27Z",
+  "description": "Hey HN readers! I&#x27;m snipedbywifi ( https:&#x2F;&#x2F;gitlab.com&#x2F;snipedbywifi ), and the title may seem familiar to y&#x27;all HN lurkers [0] (Second Show HN now!) DISCLOSURE (AI): AI implementation, AI-drafted and human-edited lore. Anyways, Trawminal is a game where you play as a software engineer that was just laid off. Your &quot;job&quot; is to earn enough money to survive. There&#x27;s 7 scenarios (read more in the README.md; no spoilers there), and certain plot points that switch between scenarios mid-game. After that, you bet on what could happen (or) get a job &#x2F; do courses, depending on what scenario you think you got. I think y&#x27;all would be the perfect audience for the game, and it could keep your mind off the flood of vulnerabilities by pseudo-gamifying them. Please lmk if anything is broken. Something y&#x27;all HN-ers will like: An in-game LLM that is an actual, bonsai 2 2B (or) 4B model that you can download by following the README.md instructions. Hope you enjoy this HN, consider this an early Christmas present! snipedbywifi [0] https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50497132",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-12T20:44:37.929928+00:00"
+}
