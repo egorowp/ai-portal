@@ -1,0 +1,15 @@
+{
+  "id": "82fde05050a47684",
+  "slug": "ask-hn-what-s-going-on-with-chatgpt-mcp-plugins-apps-etc",
+  "title": "Ask HN: What's Going on with ChatGPT MCP, Plugins, Apps, etc.?",
+  "url": "https://news.ycombinator.com/item?id=50869595",
+  "source": "Hacker News",
+  "published_at": "2026-12-12T21:06:02Z",
+  "description": "I wrote a little recipe app for fun. I thought it&#x27;d be nice to have ChatGPT help me upload and organize my recipes. After an hour or two of frustration, I&#x27;ve given up on that. I didn&#x27;t really want to install or run an MCP server - I was hoping it could work without having to install anything. I don&#x27;t really understand why installing an MCP is often a command line step or something buried deep in the desktop app settings. That quickly became a dead end. Apparently ChatGPT doesn&#x27;t have access to my website (? it has to be crawled first?). So I whipped up an MCP. I had to find the MCP setting in the Desktop app which is deeply buried. I had to turn on Plugins first, etc. After getting all that set up, it turns out ChatGPT doesn&#x27;t have access to my MCPs. Huh? Isn&#x27;t this supposed to be, like, one of the main features of AI? Apparently MCP is only enabled for ChatGPT on Business, Enterprise, and Edu plans now? And in debugging all this, I had to make sense of MCP, Plugins, and now Apps: &gt; An app connects ChatGPT to an external service, such as Google Drive or Slack, so it can access information or perform supported actions. A plugin packages capabili",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-13T19:57:01.677112+00:00"
+}

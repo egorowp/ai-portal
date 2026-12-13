@@ -1,0 +1,15 @@
+{
+  "id": "61651cebcaa50e1a",
+  "slug": "show-hn-owl-my-fork-of-proton-s-lumo-code",
+  "title": "Show HN: Owl my fork of Proton's Lumo Code",
+  "url": "https://github.com/NemesisHubris/owl",
+  "source": "Hacker News",
+  "published_at": "2026-12-12T23:46:51Z",
+  "description": "This is my first post on Hacker News, so please excuse any mistakes I make with the form or content. I tried posting on Reddit, where &quot;Reddit&#x27;s filters&quot; automatically removed it, so I decided to come over to the strange-looking, slightly foreign Hacker News site and give it a go. As many of you have seen, Proton recently released Lumo Code, its coding agent for the terminal. It has really made me think about the state of open source CLIs like OpenCode. With OpenCode it has become unclear to me who is subsidizing it, where your data is going and what data they even collect. So I think this is a real opportunity to start fresh. Lumo Code has an excellent base. I like the privacy design, and that we now have a real CLI from a privacy-respecting source like Proton, especially with the recent allegations against Venice AI. But its CLI really disappointed me on release. It missed many safety features and other important features, and it did not even have a sandbox. So I forked it and added them. The result is Owl. It is built on Lumo Code, so plugins and settings keep working. I added features I missed from Claude Code, Codex, OpenCode and Grok CLI, such as a command sandb",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-13T19:57:01.677015+00:00"
+}

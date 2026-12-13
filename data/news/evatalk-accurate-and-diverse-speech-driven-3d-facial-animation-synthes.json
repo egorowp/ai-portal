@@ -1,0 +1,45 @@
+{
+  "id": "06d14270e2fae99e",
+  "slug": "evatalk-accurate-and-diverse-speech-driven-3d-facial-animation-synthes",
+  "title": "EVATalk: Accurate and Diverse Speech-driven 3D Facial Animation Synthesis with Empirical Variational Autoencoders",
+  "url": "http://arxiv.org/abs/2612.11716v1",
+  "source": "arXiv",
+  "published_at": "2026-12-07T18:59:56Z",
+  "description": "Speech-driven 3D facial animation is a one-to-many problem. Speech largely determines the lip motion, whereas upper-face expressions and head pose vary freely. Deterministic methods cannot model this one-to-many mapping. Generative methods can, but they trade lip accuracy against sample diversity, and latency against animation quality. We propose EVATalk, which builds on the Empirical Variational Autoencoder (EVA) and samples continuous motion latents autoregressively from a learned, audio-conditioned prior. We find that a subset of our latents is largely specific to head, upper-face, or lip motion. Sampling these groups at their own temperatures, which we call latent-informed sampling, increases diversity without compromising lip accuracy. Experiments show that EVATalk reduces lip vertex error by 20% over DiffPoseTalk at similar diversity, and by 4% over ARTalk while generating 1.8$\\times$ the expression diversity and 2.7$\\times$ the head-pose diversity. Our streaming variant, EVATalk-RT, reduces latency 12$\\times$ relative to ARTalk at the cost of 5% higher lip vertex error.",
+  "tags": [
+    "3D animation",
+    "speech-driven animation",
+    "facial animation",
+    "EVA",
+    "generative AI",
+    "computer vision"
+  ],
+  "status": "review",
+  "created_at": "2026-12-08T16:43:32.671186+00:00",
+  "summary": "EVATalk — метод синтеза реалистичной 3D-анимации лица и движений головы по речи на базе эмпирического вариационного автоэнкодера (EVA). Раздельное сэмплирование скрытых переменных позволяет повысить выразительность мимики без ущерба для точности артикуляции губ, а потоковая версия EVATalk-RT ускоряет генерацию в 12 раз.",
+  "content": {
+    "kids": "Представь, что ты анимируешь говорящего героя в любимой игре. Когда персонаж произносит слова, его губы должны двигаться строго вовремя, иначе речь будет казаться ненастоящей. Но глаза, брови и наклоны головы могут двигаться свободно — герой может улыбнуться, удивиться или покачать головой. Раньше компьютерам было трудно делать всё сразу: лицо либо выходило застывшим, либо губы начинали двигаться невпопад. Созданная учеными система EVATalk работает как опытный кукловод: она держит отдельные ниточки для губ, глаз и поворотов головы. Поэтому персонаж точно выговаривает звуки и при этом выглядит живым и естественным.",
+    "general": "Синхронизация 3D-анимации лица с речью — это задача со множеством вариантов решения: пока форма губ жестко привязана к звукам, мимика верхней части лица и движения головы могут сильно варьироваться. Генеративные модели часто сталкиваются с компромиссом между точностью артикуляции, богатством мимики и задержкой при обработке. Фреймворк EVATalk преодолевает это ограничение на основе архитектуры Empirical Variational Autoencoder (EVA). Авторы обнаружили, что скрытые параметры модели естественным образом разделяются по зонам: губы, верхняя половина лица и положение головы. Раздельное сэмплирование этих групп позволяет сделать движения более разнообразными и живыми, сохраняя точную синхронизацию губ со звуком. По сравнению с альтернативами EVATalk снижает погрешность движений губ и в разы увеличивает вариативность мимики и поз. Для приложений реального времени предложена версия EVATalk-RT, снижающая задержку в 12 раз.",
+    "pro": "EVATalk решает проблему стохастического синтеза 3D-анимации лица по аудио (one-to-many mapping) на базе Empirical Variational Autoencoder (EVA). Модель авторегрессионно генерирует непрерывные скрытые представления движения из обученного априорного распределения, кондиционированного акустическими признаками речи. Авторы выявили декомпозицию скрытого пространства на подгруппы, отвечающие за движение губ, верхнюю часть лица и позу головы. Подход latent-informed sampling применяет независимые температурные параметры к этим подгруппам, существенно повышая разнообразие невербальных движений без деградации синхронизации губ. В бенчмарках EVATalk уменьшает lip vertex error на 20% относительно DiffPoseTalk при аналогичном уровне разнообразия, и на 4% относительно ARTalk, превосходя ее по метрикам разнообразия мимики в 1.8x, а позы головы — в 2.7x. Потоковая модификация EVATalk-RT обеспечивает 12-кратное снижение задержки инференса по сравнению с ARTalk ценой умеренного увеличения ошибки вершин губ на 5%."
+  },
+  "review": {
+    "assigned_to": null,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "decision": null,
+    "comment": null,
+    "revision": 0,
+    "history": [
+      {
+        "action": "generated",
+        "status": "review",
+        "actor": "ai-agent",
+        "timestamp": "2026-12-13T19:57:21.867858+00:00",
+        "comment": "Generated by gemini (gemini-3.8-flash)"
+      }
+    ]
+  },
+  "ai_provider": "gemini",
+  "ai_model": "gemini-3.8-flash",
+  "generated_at": "2026-12-13T19:57:21.867877+00:00"
+}
