@@ -1,0 +1,15 @@
+{
+  "id": "b576dbd057f9e989",
+  "slug": "show-hn-mict-a-nix-bundle-of-tools-for-code-tracing-and-network-contro",
+  "title": "Show HN: Mict – A Nix bundle of tools for code tracing and network control",
+  "url": "https://github.com/Crux-xurC/mict",
+  "source": "Hacker News",
+  "published_at": "2026-12-14T03:35:34Z",
+  "description": "mict is a Nix package bundle for using repositories that I developed. It lets you track large codebases that are too big to read line by line, and control outbound connections flexibly, and manage workflows across multiple terminals. Before describing the details, I will mention two points. 1.Developing with AI. the repositories were designed by myself,and I wrote and ran many of the tests, but I should mention this beforehand, the majority of mict and included repositories were implemented by vibe coding 2.about me. I have no experience with professional software development. mict is my first project. I live in Japan, and English is not my native language. The available features are as follows by installing via mict. those are designed to be available for use independently,but I recommended to use on tezcatl. reasons why I developed it. 1.To get a development environment equipped with a flexible UI -&gt;tezcatl development environment running in a self-made browser named poca ( https:&#x2F;&#x2F;github.com&#x2F;Crux-xurC&#x2F;poca ) The greatest advantage is the ease of adding features,because JS&#x2F;CSS are loosely coupled to Elixir backends. Details in the reply. 2.I could no l",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-14T22:40:00.993827+00:00"
+}

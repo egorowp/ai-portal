@@ -1,0 +1,15 @@
+{
+  "id": "6c2e4ad3655e2c29",
+  "slug": "show-hn-grad-open-source-post-training-stack-for-developers",
+  "title": "Show HN: Grad – open-source post-training stack for developers",
+  "url": "https://github.com/gradiated/grad",
+  "source": "Hacker News",
+  "published_at": "2026-12-14T17:25:06Z",
+  "description": "for the last six months we&#x27;ve been training small open-weight models on anonymized llm traces from production environments, and they&#x27;ve been beating astra and fable on most narrowly scoped tasks we worked with. we&#x27;d already been reviewing traces every week for the last 2 years to improve ai features that we built, but it felt odd that the models we were using in production weren&#x27;t learning from that experience and the whole process of training them felt awkward. we had the data we needed to train a model, but when we actually tried to do it there were tons of papers we needed to read to get up to speed on post-training and a lot of the papers had great training results, but they just didn&#x27;t work at all on real production data. personally, it also didn&#x27;t feel great that &lt;large model provider&gt; had all our traces, given they like to ship entire vertical products to replace their customers. we also wanted to reduce how much data is getting sent to frontier labs. so we started building something to make that loop easier and our repo, Grad, is what came out of that. the idea is to make it as easy as possible for developers to train your own small model",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-14T22:40:00.993022+00:00"
+}

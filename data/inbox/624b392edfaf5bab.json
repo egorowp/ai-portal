@@ -1,0 +1,15 @@
+{
+  "id": "624b392edfaf5bab",
+  "slug": "show-hn-iq-stream-resumable-llm-token-streams-held-only-in-memory",
+  "title": "Show HN: IQ-Stream – Resumable LLM token streams held only in memory",
+  "url": "https://iq-stream.dev/blog/iq-stream-1-0-release/",
+  "source": "Hacker News",
+  "published_at": "2026-12-14T16:12:13Z",
+  "description": "IQ-Stream is a streaming server built for carrying the AI Agent response from your application backend to your users’ browsers, in real time. I built this server following my experience creating and maintaining Neuron AI, the agentic framework of the PHP ecosystem. As many developers initially do, I started using broadcasting services to transport the agent response to the user browser. Quickly I realized that they are the wrong tool for this problem. They are designed for something like notifications, that means receiving a few small events one at a time, and fan-out to a lot of subscribers. But the agent response is basically the opposite. A dense stream of events sent to one browser. Broadcasting servers also limit the size and the rate of messages that are incompatible with the agent response use case. I also implemented the RedisChannel in Neuron AI, that uses Redis Stream. But Redis gives you the buffer not the delivery to the browser. You still have to write and host the relay, and on long answers (an agent usually runs for a couple of minutes) the relay is the painful part: it forces you to consume the stream on an HTTP request, but it&#x27;s precisely because of its limita",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-14T22:40:00.993313+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "d720e7e52d07b9f6",
+  "slug": "show-hn-rsim-rust-cli-for-simulating-changes-to-agents-quickly-mit",
+  "title": "Show HN: Rsim – Rust CLI for simulating changes to agents quickly (MIT)",
+  "url": "https://github.com/runtypelabs/rsim",
+  "source": "Hacker News",
+  "published_at": "2026-12-14T16:26:53Z",
+  "description": "rsim is built to help you test changes to AI agents by isolating the effect of a particular change in the context window of your LLM calls and then verifying + regression testing it against replayed traces from production. It can also sit between your agent and the LLM provider as a MITM proxy to grab traces from your dev server. It&#x27;s framework-agnostic and open source. It helps you balance statistical significance vs cost, and has lots of little optimizations to avoid doing expensive LLM work when possible, while maximizing KV cache hit rate when you do hit the real model, and making it easy to replay 1000s of scenarios very rapidly (the only bottleneck should be the model provider). It&#x27;s the core of our simulation engine at [Runtype]( https:&#x2F;&#x2F;www.runtype.com&#x2F; ), and we&#x27;ve found it incredibly helpful for common scenarios that teams who have agents in production often face: - Changing models - Adding new constraints or conditions to system prompts (including new features&#x2F;new responsibilities for an agent) - Decomposing prompts into skills - Re-designing tool schemas (w&#x2F; mock or real tools) or changing tool descriptions to improve the performa",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-14T22:40:00.993140+00:00"
+}

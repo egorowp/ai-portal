@@ -1,0 +1,15 @@
+{
+  "id": "d1599c1bc28ca8e8",
+  "slug": "visual-thought-action-model-grounding-video-foundation-models-for-gene",
+  "title": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation",
+  "url": "http://arxiv.org/abs/2612.19032v1",
+  "source": "arXiv",
+  "published_at": "2026-12-11T18:59:17Z",
+  "description": "Powerful general-purpose video foundation models offer a promising source of transferable manipulation knowledge beyond costly robot demonstrations. Yet visual instruction following does not directly translate into effective closed-loop robot control. We introduce Visual Thought Action (VTA), an agentic framework that grounds pretrained video priors in robot manipulation through visual thought, a dense spatiotemporal representation capturing both what to accomplish and how to accomplish it. VTA organizes manipulation into agent-defined semantic subtasks, each imagined as a coherent visual event, preserving the native joint generation paradigm of pretrained video models. An inverse dynamics model compiles each visual plan into compact, action-grounded memory, which a vision-language-action expert reuses for high-frequency feedback control. This design decouples the semantic horizon of visual planning from the frequency of physical execution. With only approximately 20 hours of target-embodiment adaptation data, the MiniMax H3 video expert achieves 88.13% visual instruction following on RoboDojo-Open. VTA achieves 83.8% success on RoboTwin Clean2Random and 81% across five unseen real",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-14T22:40:01.644540+00:00"
+}
