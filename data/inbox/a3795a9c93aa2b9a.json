@@ -1,0 +1,15 @@
+{
+  "id": "a3795a9c93aa2b9a",
+  "slug": "ask-hn-how-do-you-organize-your-monorepo",
+  "title": "Ask HN: How do you organize your monorepo?",
+  "url": "https://news.ycombinator.com/item?id=50913951",
+  "source": "Hacker News",
+  "published_at": "2026-12-16T02:19:42Z",
+  "description": "Thanks to the LLM based AI, recently my codebase gets larger in several magnitude. Although the good collective wisdom of OSS ecosystem let me handles most of those complexities, the thing I am having hard time is the classic naming problem for the source code. Currently it&#x27;s organized in &#x2F;&lt;sub-org&gt;&#x2F;&lt;ou-slug&gt;&#x2F;&lt;package or module&gt;&#x2F;* pattern. and this was one I migrated from the hierarchical one reflecting organizational unit&#x27;s relation because, the reformation of the OU based on business decision was quite painful on source code refactoring and all the build cache miss etc. So I migrated this version so that at least cascading effect could be cut off. but still rename costs. Now the renaming cost of flat organization is somewhat manageable, but the other problem arises. As the codebase and OU get&#x27;s larger, the flat OUs are getting hard to navigate through. Just because of cognitive load. and even it gets worse when there comes another git corktree layer on top of it. Generally there are a couple AI agent or work stream exists per OU, and they usually works on a couple git worktree, it&#x27;s roughly order of O(n^2) to the number of",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T15:58:41.100342+00:00"
+}

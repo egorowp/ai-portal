@@ -1,0 +1,15 @@
+{
+  "id": "e914ce16b4803468",
+  "slug": "resight-agentic-tracking-for-referring-video-object-segmentation",
+  "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
+  "url": "http://arxiv.org/abs/2612.25148v1",
+  "source": "arXiv",
+  "published_at": "2026-12-15T18:59:39Z",
+  "description": "Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken association can persist across many frames. We present a training-free agentic framework that equips a multimodal large language model with tools to look, track, and reconsider. The agent combines visual inspection, point-based mask editing, track propagation, and editable written memory to follow the original referring expression. Current predictions and a short visual history inform its decisions, while its notes record observations, uncertainty, and plans for subsequent checks. It can review a corrected mask, reconsider its target choice, mark the target as absent, and choose when to inspect again. The tracker produces a mask for every frame between inspections. During inference, the agent uses only current and past observations, receives no annotations, and cannot revise predictions already emitted. Unlike approaches that select evidence from the complete video before answering, our framework allows the agent to reconsider its trac",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T15:58:42.986133+00:00"
+}

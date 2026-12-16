@@ -1,0 +1,15 @@
+{
+  "id": "37cf56f751968b50",
+  "slug": "mapsplat-feed-forward-geometry-beyond-visible-surfaces",
+  "title": "MapSplat: Feed-Forward Geometry Beyond Visible Surfaces",
+  "url": "http://arxiv.org/abs/2612.25145v1",
+  "source": "arXiv",
+  "published_at": "2026-12-15T18:59:02Z",
+  "description": "Multi-view feed-forward networks have revolutionized the field of geometric reconstruction, typically by predicting depth (or point) maps and cameras for each of N input views. These methods are inherently 2.5D in that they are trained to predict only visible surfaces in each input view, with no signal to infer occluded geometry. We introduce MapSplat, an approach for extending feed-forward geometry engines to predict partially-occluded surfaces, or \"2.6D\" reconstructions. Our key insight is that instead of supervising individual 3D point predictions, we can instead predict 3D (Gaussian) primitives that can be differentiably rendered into depth maps and supervised with depth map losses beyond the visible extent. Because our 3D primitives are no longer individually supervised via a 1:1 mapping, they can potentially learn to model occluded geometry. To encourage this behavior, we train our models with rendering losses across N input views and K additional nearby views. From this perspective, differentiable rendering can be seen as a mechanism for \"cheaply\" scaling multi-view geometry predictions from N views into as if it were N+K inputs. In practice, we train MapSplat by adding a li",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T15:58:42.986216+00:00"
+}

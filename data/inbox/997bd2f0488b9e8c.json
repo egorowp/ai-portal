@@ -1,0 +1,15 @@
+{
+  "id": "997bd2f0488b9e8c",
+  "slug": "pokebot-physics-ready-digital-twins-from-a-phone-and-a-poke",
+  "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
+  "url": "http://arxiv.org/abs/2612.25144v1",
+  "source": "arXiv",
+  "published_at": "2026-12-15T18:59:02Z",
+  "description": "Visual reconstruction tools for real2sim recover object shapes, but appearance alone does not uniquely determine interaction physics properties like friction or mass distribution. We introduce PokeBot, a cheap and accessible framework which turns human-driven pokes with force reading and single-phone captures into simulator assets rich in interaction physics that are useful for real2sim2real manipulation. PokeBot provides the missing interaction measurements: a person pushing objects with a US$20 force probe and a phone/tablet with LiDAR depth. Our key insight is that foundation vision models can now recover object geometry and motion from a phone's color video and depth, while humans can choose informative pushes from our strong object interaction intuitions. Together, these enable system identification with a single force sensor, without motion capture, multi-axis force/torque sensors or robots. PokeBot scales to complex environments and objects. Paired with recent advances in monocular agentic scene-reconstruction methods, PokeBot identifies and produces entire structured scenes with sliding and articulated objects, such as a kitchen counter or an office desk. Across 404 held-ou",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T15:58:42.986285+00:00"
+}

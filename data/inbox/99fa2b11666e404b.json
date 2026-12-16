@@ -1,0 +1,15 @@
+{
+  "id": "99fa2b11666e404b",
+  "slug": "classical-verification-of-quantum-computation-without-structure",
+  "title": "Classical Verification of Quantum Computation without Structure",
+  "url": "http://arxiv.org/abs/2612.25138v1",
+  "source": "arXiv",
+  "published_at": "2026-12-15T18:58:09Z",
+  "description": "We show that a public random oracle alone suffices for classical verification of quantum computation. An untrusted quantum prover sends a single classical string that anyone can check. To our knowledge, prior single-prover protocols with a classical verifier and no quantum setup rely on structured assumptions such as learning with errors, or primitives such as homomorphic encryption and obfuscation. In the quantum random oracle model, we give publicly verifiable one-message classical protocols for BQP and SampBQP, sound against computationally unbounded quantum provers making up to 2^λqueries for security parameter λ. The verifier's check is deterministic. For SampBQP, the verifier uses fresh public coins to output a sample within any inverse-polynomial trace distance, averaged over oracle and coins, of an ideal sample independent of any external quantum reference. For QMA, we give a publicly verifiable NIZK argument of quantum knowledge with classical proofs, whose honest prover uses polynomially many witness copies. Given one copy of an efficient prover's state and black-box access to its unitaries, inverses, and controlled versions, an expected polynomial-time extractor outputs ",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T15:58:42.986541+00:00"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "007dc463212410f5",
+  "slug": "jacobian-based-versus-unscented-nonlinear-recursive-input-rejection-es",
+  "title": "Jacobian-Based versus Unscented Nonlinear Recursive Input-Rejection Estimation: Joint Identification of Stiffness, Damping, and Bouc-Wen Hysteresis",
+  "url": "http://arxiv.org/abs/2612.22960v1",
+  "source": "arXiv",
+  "published_at": "2026-12-14T18:59:41Z",
+  "description": "Output-only structural state-parameter identification is complicated by unknown excitation. This study develops an unscented realization of the nonlinear recursive input-rejection estimator (NRIRE), replacing first-order Jacobian moment propagation with two unscented transformations while preserving algebraic input rejection. Neither method requires an input evolution model or an explicit input estimate. The gain minimizes the posterior covariance within the retained input-free linear correction subspace under the adopted moment approximation. Numerical verification establishes the affine-limit equivalence and the input-cancellation identities. Two three-story shear-building benchmarks are investigated: a linear mechanical system with unknown stiffness and damping, and a system with first-story Bouc--Wen hysteresis in which the internal state and three shape parameters are additionally estimated. Both algorithms are independently tuned on training records and evaluated on four held-out realizations per damage and noise condition. All 64 held-out runs complete successfully. Stiffness identification is comparable, while the unscented method reduces the mean final joint parameter erro",
+  "tags": [
+    "AI",
+    "NRIRE",
+    "UnscentedTransformation",
+    "Jacobian",
+    "StructuralHealthMonitoring",
+    "BoucWen",
+    "ParameterIdentification"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T01:12:04.546877+00:00",
+  "summary": "В статье сравниваются два подхода к оценке параметров конструкции без знания входных воздействий: метод, использующий якобиан, и метод, основанный на несмещённом преобразовании (unscented). Оба метода позволяют одновременно определять жёсткость, демпфирование и параметры модели Боука‑Вена, не требуя модели входного сигнала. На тестах с трёхэтажными зданиями оба подхода успешно идентифицируют параметры, при этом несмещённый метод даёт более точные результаты.",
+  "content": {
+    "kids": "Учёные придумали два способа «угадать», как сильно и как быстро гнётся здание, даже если они не знают, как на него действуют ветры и землетрясения. Один способ использует обычные формулы, а второй – специальный «трюк», который смотрит на несколько вариантов сразу. Оба способа работают, но второй даёт чуть‑чуть более точные ответы, как если бы ты сравнил два измерения линейки и нашёл, что одно измерение чуть точнее.",
+    "general": "Статья представляет два алгоритма для идентификации параметров строительных конструкций (жёсткость, демпфирование, гистерезис Боука‑Вена) только по измерениям откликов, без информации о внешних нагрузках. Первый алгоритм использует линейную аппроксимацию через якобиан, второй – два несмещённых преобразования (unscented transformations), заменяя первое‑порядковую аппроксимацию более точной. Оба метода сохраняют возможность отменять влияние неизвестного входа и не требуют модели входного сигнала. На двух моделях трёхэтажных зданий они показали одинаковую способность определять жёсткость, а несмещённый метод дал более низкую среднюю ошибку оценки остальных параметров. Это важно для мониторинга состояния зданий и раннего обнаружения повреждений без необходимости измерять внешние нагрузки.",
+    "pro": "The work introduces an unscented realization of the Nonlinear Recursive Input-Rejection Estimator (NRIRE). Instead of first‑order Jacobian moment propagation, two Unscented Transformations (UT) are applied, preserving the algebraic input‑rejection property. The gain matrix is derived by minimizing the posterior covariance within the input‑free linear correction subspace under the adopted moment approximation. Numerical experiments confirm affine‑limit equivalence between the Jacobian‑based and UT‑based formulations and validate input‑cancellation identities. Benchmarks: (1) a linear three‑story shear building with unknown stiffness and damping; (2) a three‑story building with first‑story Bouc‑Wen hysteresis, estimating internal state and three shape parameters. Both algorithms were tuned on separate training records and evaluated on four held‑out realizations per damage and noise condition (64 runs total). All runs converged. Stiffness identification accuracy was comparable across methods; the unscented approach achieved a lower mean final joint parameter error (exact reduction magnitude not specified in the abstract). No input evolution model or explicit input estimate is required, making the methods suitable for output‑only structural health monitoring."
+  },
+  "review": {
+    "assigned_to": null,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "decision": null,
+    "comment": null,
+    "revision": 0,
+    "history": [
+      {
+        "action": "generated",
+        "status": "review",
+        "actor": "ai-agent",
+        "timestamp": "2026-12-16T16:03:23.355350+00:00",
+        "comment": "Generated by groq (openai/gpt-oss-120b)"
+      }
+    ]
+  },
+  "ai_provider": "groq",
+  "ai_model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-16T16:03:23.355364+00:00"
+}
