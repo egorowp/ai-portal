@@ -1,0 +1,15 @@
+{
+  "id": "eef1c8cf368296f2",
+  "slug": "priora-integrating-multimodal-reasoning-and-learned-action-priors-for-",
+  "title": "PRIORA: Integrating Multimodal Reasoning and Learned Action Priors for Generalist Robot Manipulation",
+  "url": "http://arxiv.org/abs/2612.22936v1",
+  "source": "arXiv",
+  "published_at": "2026-12-14T18:57:45Z",
+  "description": "Robot-use-agents (RUAs) built on multimodal large language models (MLLMs) can reason about tasks and generate control programs. However, manipulation tasks often involve complex physical interactions that are difficult to specify explicitly in natural language or code. Action foundation models learn such behaviors from interaction data but may struggle with complex task reasoning and failure recovery. We introduce PRIORA, a RUA harness built around an MLLM. PRIORA integrates multimodal reasoning and learned action priors through a shared action interface. Motion proposals from the action foundation model serve both as executable trajectories and as a basis for the MLLM's own action reasoning and generation. Using multimodal action representations, external tools, and skills, the agent iteratively reasons over candidate motions in the context of the observed environment. It selectively retains, refines, or replaces proposed actions and dynamically adapts language instructions to guide subsequent action generation. With GPT-6.3 Astra and WALL-OSS 1.0 Lite, PRIORA-Full averages 85.28% success across RoboDojo's five capability dimensions and exceeds 80% on 34 of 42 tasks. Across the fo",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T01:12:04.547353+00:00"
+}

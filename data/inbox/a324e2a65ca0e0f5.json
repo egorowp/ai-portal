@@ -1,0 +1,15 @@
+{
+  "id": "a324e2a65ca0e0f5",
+  "slug": "show-hn-next-hmi-open-source-browser-based-hmi-for-plcs-over-opc-ua",
+  "title": "Show HN: NEXT HMI – Open-Source, Browser-Based HMI for PLCs over OPC-UA",
+  "url": "https://github.com/mpnvdlee/next-hmi",
+  "source": "Hacker News",
+  "published_at": "2026-12-15T14:17:31Z",
+  "description": "Hi HN, I&#x27;m Mark. NEXT HMI is an HMI: the touchscreen next to a machine that an operator uses to run it, showing what the PLC is doing. I built it because the HMI software I know makes the job harder than it needs to be. Licences per seat, per tag or per runtime. Editors that get slow as soon as a screen does something non-trivial. Lock-in to one vendor&#x27;s hardware. Project files you can&#x27;t meaningfully put in Git. How it works: one server (Python, FastAPI, asyncua) subscribes to the PLC over OPC-UA and pushes values to the browser over a WebSocket. You build the screens in a browser editor (React) while the live values keep updating, and they run on anything with a browser: a panel PC, a laptop, a tablet. A project is a folder of JSON and CSV files, so a moved button or a changed alarm shows up as a normal diff. It also does alarms, a historian, recipes, users and groups, translations (one CSV with a column per language) and custom widgets through an SDK. There&#x27;s an MCP server built in, so an AI assistant can read and edit a project; writing is off per project until you turn it on. A demo project ships with it, so you don&#x27;t need a PLC to try it: docker run -d",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T01:12:03.992077+00:00"
+}

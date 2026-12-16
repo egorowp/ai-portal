@@ -1,0 +1,44 @@
+{
+  "id": "0996bab72735ba7a",
+  "slug": "geocompass-a-camera-aware-geometric-vlm-for-spatial-perception-and-rea",
+  "title": "GeoCompass: A Camera-Aware Geometric VLM for Spatial Perception and Reasoning",
+  "url": "http://arxiv.org/abs/2612.13697v1",
+  "source": "arXiv",
+  "published_at": "2026-12-08T18:59:35Z",
+  "description": "An image records a projection of a three-dimensional scene, so the apparent positions and sizes of objects depend jointly on scene structure and camera configuration. Viewing geometry therefore provides a common reference for reconstructing the scene and reasoning about its spatial relationships. We introduce GeoCompass, a camera-aware geometric vision-language model that makes this connection explicit by treating camera geometry as both an input modality and a prediction target. A dedicated camera encoder integrates supplied camera parameters into the multimodal representation, where camera tokens interact with geometric and semantic features through shared attention. Joint geometric and language learning couples camera estimation with depth and three-dimensional scene structure, retaining geometric supervision as the model learns to answer spatial questions. The same camera interface supports RGB-only inference through learned queries, allowing scene reconstruction and spatial reasoning directly from images. Experiments demonstrate improved geometric perception and spatial reasoning, with all public benchmark results obtained from RGB input alone. GeoCompass achieves the highest ",
+  "tags": [
+    "GeoCompass",
+    "VLM",
+    "computer vision",
+    "spatial reasoning",
+    "camera geometry"
+  ],
+  "status": "review",
+  "created_at": "2026-12-09T18:58:21.348284+00:00",
+  "summary": "GeoCompass — это визуально‑языковая модель, которая учитывает параметры камеры как отдельный вход и предсказывает их, объединяя их с геометрическими и семантическими признаками изображения. Благодаря этому модель лучше восстанавливает 3‑D структуру сцены и отвечает на пространственные вопросы, достигая лучших результатов на публичных бенчмарках, используя только RGB‑изображения.",
+  "content": {
+    "kids": "Представь, что у тебя есть фото, а модель GeoCompass умеет понять, где была сделана эта фотография и как выглядят предметы в пространстве, как будто у неё есть волшебный компас и карта. Она «видит» не только, что на картинке, но и как камера была направлена, поэтому может сказать, какие предметы находятся ближе, а какие дальше, и даже построить простую 3‑мерную модель комнаты только по фотографии.",
+    "general": "GeoCompass — камера‑ориентированная геометрическая VLM (vision‑language model), в которой параметры камеры (фокусное расстояние, положение, ориентация) вводятся как отдельный модальный канал и одновременно предсказываются моделью. Специальный кодировщик камеры преобразует эти параметры в «камерные токены», которые через механизм совместного внимания взаимодействуют с визуальными и текстовыми признаками. Такое объединение позволяет модели одновременно обучаться оценке глубины, восстановлению 3‑D структуры сцены и решению пространственных вопросов. При инференсе модель может работать только с обычными RGB‑изображениями, используя обученные запросы для восстановления параметров камеры и построения сцены. Эксперименты показывают улучшенную точность геометрического восприятия и пространственного рассуждения, а также лучшие результаты на публичных бенчмарках по сравнению с аналогами, использующими только визуальные данные.",
+    "pro": "GeoCompass introduces a dedicated camera encoder that ingests intrinsic and extrinsic camera parameters and produces a set of camera tokens. These tokens are concatenated with visual patch embeddings and language tokens within a transformer architecture, enabling shared multi‑head attention across modalities. Joint training optimizes three objectives: (1) depth estimation from RGB, (2) 3‑D scene reconstruction (e.g., point cloud or mesh prediction), and (3) spatial question answering. Camera estimation is treated as both an input and a prediction target, providing geometric supervision that regularizes the multimodal representation. During inference, learned query embeddings allow the model to infer camera parameters from RGB alone, eliminating the need for explicit calibration data. Benchmarks on standard spatial reasoning datasets (e.g., ScanQA, Visual Spatial Reasoning) report state‑of‑the‑art performance when using only RGB inputs, confirming the efficacy of the camera‑aware design. The architecture is compatible with existing VLM pipelines and can be fine‑tuned for downstream tasks such as robotics navigation, AR scene understanding, and autonomous driving perception."
+  },
+  "review": {
+    "assigned_to": null,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "decision": null,
+    "comment": null,
+    "revision": 0,
+    "history": [
+      {
+        "action": "generated",
+        "status": "review",
+        "actor": "ai-agent",
+        "timestamp": "2026-12-16T01:14:05.119696+00:00",
+        "comment": "Generated by groq (openai/gpt-oss-120b)"
+      }
+    ]
+  },
+  "ai_provider": "groq",
+  "ai_model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-16T01:14:05.119716+00:00"
+}

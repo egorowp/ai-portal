@@ -1,0 +1,15 @@
+{
+  "id": "37d863bde90f0dd3",
+  "slug": "show-hn-tandem-an-editor-where-claude-code-edits-your-local-files-with",
+  "title": "Show HN: Tandem, an editor where Claude Code edits your local files with you",
+  "url": "https://github.com/bloknayrb/tandem",
+  "source": "Hacker News",
+  "published_at": "2026-12-15T14:30:01Z",
+  "description": "Hi HN. Been a long time since I first posted about this back in April (I think?), and a lot has changed. What once ran only in a browser tab is now a Tauri 2 app that can run a headless Claude Code session or use a local LLM (in addition to working with one or more running sessions of Claude Code). I first started working on Tandem because I was fed up with the copying and pasting back and forth between Claude Code and Obsidian. Even after setting up a permanent &quot;scratchpad&quot; file that I kept open, I still needed to copy and paste text to tell Claude what I wanted changed. The first version only took a couple of days to vibe up, but as soon as I got the core loop working I was hooked on the idea. The past few months have been about making Tandem into a tool that anyone who drafts, reviews, or edits text with LLM assistance would want to (or be able to) use. At its core, Tandem is a markdown and plain-text editor that an LLM client can connect to via MCP. You can open a file in it directly and start chatting with Claude within the app itself, or you can ask Claude to open a file in Tandem, or even to put a draft in a temporary scratchpad in Tandem. Claude can see what text ",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T01:12:03.992001+00:00"
+}

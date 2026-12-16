@@ -1,0 +1,15 @@
+{
+  "id": "70236ebaef0be6ed",
+  "slug": "show-hn-authentic-ambient-local-open-ai-text-detection-in-the-browser",
+  "title": "Show HN: Authentic – Ambient, local, open AI text detection in the browser",
+  "url": "https://github.com/mrgeorge/authentic",
+  "source": "Hacker News",
+  "published_at": "2026-12-15T15:52:50Z",
+  "description": "I often wish I could find the human thoughts amid a stream of AI text in documents from colleagues, PR descriptions, or posts in my Linkedin feed. There are many AI text detectors that require an account, pass your text to remote servers, have usage limits, or use overly-simplistic detection rules. These factors limit their use for flagging AI text when casually browsing feeds or reading docs at work. Typical laptop GPUs in recent years can run modest language models in the browser, making live, local AI text detection more practical. The model accuracy isn&#x27;t perfect, but it provides an ambient signal as text appears to help you direct your attention when you want to focus more on human writing. Authentic is a 2B-parameter LM fine-tuned with LoRA on work-related documents written or edited by humans and AI, quantized and packaged in a Chrome browser extension. It scores text for appearing as AI&#x2F;human&#x2F;unsure and highlights passages that read like AI. In test samples, when the model is calibrated to flag up to 1% of human docs as AI-generated, it catches ~85-95% of AI-generated docs, with higher miss rates for partial AI edits and for shorter text. Open-source (Apache ",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T01:12:03.991619+00:00"
+}

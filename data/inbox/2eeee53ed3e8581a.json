@@ -1,0 +1,15 @@
+{
+  "id": "2eeee53ed3e8581a",
+  "slug": "the-metacognitive-anatomy-of-multi-turn-failures-in-llms",
+  "title": "The Metacognitive Anatomy of Multi-Turn Failures in LLMs",
+  "url": "http://arxiv.org/abs/2612.22939v1",
+  "source": "arXiv",
+  "published_at": "2026-12-14T18:57:58Z",
+  "description": "Multi-turn (MT) interactions are central to real-world LLM deployment, yet leading models continue to exhibit MT failures such as loss of context, self-contradiction, and failure to adapt. Such failures are increasingly linked to _metacognitive_ deficiencies such as poor calibration or faulty self-assessment of reasoning efficacy. However, how well LLMs monitor their own behavior across turns, and how such monitoring relates to the occurrence of MT failures, remains poorly understood. Existing diagnoses primarily rely on anecdotal or text-based analyses, revealing little about when or why such issues emerge. We present the first systematic study of how behavioral and internal signatures of metacognition and MT failures manifest and co-evolve across conversational trajectories. Adapting from established paradigms in psychology, we elicit 8 types of metacognitive judgments from LLMs in MT contexts, and relate these to models' internal representations and to the onset of specific MT failure modes. Across several models and MT tasks spanning 10+ domains, we find that: (a) LLMs' metacognitive judgments are weak and domain-bound from the very first turn, although the outcomes they concer",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T01:12:04.547290+00:00"
+}

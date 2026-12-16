@@ -1,0 +1,15 @@
+{
+  "id": "fd8a81d23331fc93",
+  "slug": "show-hn-srcwranglr-v1-8-reliable-fast-vuln-discovery",
+  "title": "Show HN: SrcWranglr v1.8 – Reliable/Fast Vuln Discovery",
+  "url": "https://github.com/jdefrancesco/SrcWranglr",
+  "source": "Hacker News",
+  "published_at": "2026-12-15T10:57:50Z",
+  "description": "In the age of AI; Finding vulnerabilities and bugs seems to have become much easier, however many findings are relatively minor or rely on ridiculous configurations you would never find in the wild. So, I developed SrcWranglr. It is a Visual C&#x2F;C++ code auditor (for now) that complements agentic bug finding. SrcWranglr itself does a ton of useful stuff: 1. Can generate Fuzz harnesses for functions it deems worthy. A Fuzz campaign that triggers a bug means you found a viable issue. 2. Enumerates attack vectors ie IPC&#x2F;networking etc. 3. It makes use of static analysis tools. Logs the findings for further triage by either agent or manual. It also has minimal emulation to help trace logic within a function. 4. Navigation is simple with modern Ctrl+P commands and so fourth 5. Visualize code and data-structs like SourceTrail or Understand. 6. My AAVR skills help GLM 5.3 work effectively if you choose to use an agent, I recommend that one. and more.. NOTE: I have privately disclosed vulnerabilities to the maintainers of said projects. Please do not ask for the 0day etc. It has successfully found several 0days. One I am willing to mention was found in MiniUpnp (OpenWRT uses it) in",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T01:12:03.992140+00:00"
+}

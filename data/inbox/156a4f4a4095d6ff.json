@@ -1,0 +1,15 @@
+{
+  "id": "156a4f4a4095d6ff",
+  "slug": "show-hn-terno-a-local-email-client-for-mac-windows-and-linux",
+  "title": "Show HN: Terno – a local email client for Mac, Windows and Linux",
+  "url": "https://terno.app/",
+  "source": "Hacker News",
+  "published_at": "2026-12-15T20:20:17Z",
+  "description": "I have 15 email accounts 14 Gmail and 1 IMAP, I&#x27;ve been just using whatever, lately apple mail because it was just simple, I usually get around 90 emails each day, and each day I have to go thru them to find out that only one actually requires my attention at all, so in October I started building my own, and I&#x27;ve used it for all my mail since about 1 month ago. Terno is a (free)desktop email client for macOS, Windows and Linux. It works with Gmail and Google Workspace, it has the CASA security assesment required by Google, Outlook and Microsoft 365, icloud and any IMAP server. There&#x27;s no Terno server in between holding your mail or your logins, all mail and the search index live in SQLite on your machine. The free version has no AI in it, and is a full email client you can replace your existing one with right away at no cost. Search was the first thing I wanted to get right. It searches every account and every folder, archive and trash included, and it works offline, fast as fuck. I have perf tests at 50k that I run before shipping, so it doesn&#x27;t slowly get worse. It&#x27;s Electron, I know it&#x27;s not &quot;ideal&quot; but I wanted a web version and this was ",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T01:12:03.991536+00:00"
+}

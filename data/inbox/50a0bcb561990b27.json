@@ -1,0 +1,15 @@
+{
+  "id": "50a0bcb561990b27",
+  "slug": "insilicogen-gm-llm-kanana-30b-lora",
+  "title": "insilicogen/GM-LLM-Kanana-30B-LoRA",
+  "url": "https://huggingface.co/insilicogen/GM-LLM-Kanana-30B-LoRA",
+  "source": "Hugging Face",
+  "published_at": "2026-12-16T00:02:54.000Z",
+  "description": "Модель из каталога Hugging Face.",
+  "tags": [
+    "models",
+    "Hugging Face"
+  ],
+  "status": "review",
+  "created_at": "2026-12-16T01:12:05.233967+00:00"
+}
