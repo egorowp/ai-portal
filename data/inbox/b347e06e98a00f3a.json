@@ -1,0 +1,15 @@
+{
+  "id": "b347e06e98a00f3a",
+  "slug": "show-hn-my-coding-agents-launch-from-tasks-with-full-context-no-signup",
+  "title": "Show HN: My coding agents launch from tasks with full context (no signup)",
+  "url": "https://karea.app",
+  "source": "Hacker News",
+  "published_at": "2026-12-17T09:59:01Z",
+  "description": "No sign-up, on karea.app I started off setting up a Claude Code plugin that used my Macbook&#x27;s Reminders app as a task manager, but with in-Claude UI. Worked for a few weeks, then I got tired of the bad UI and craved a richer experience that also helped me with my work tasks&#x27; context management. Each new session only had the codebase. I&#x27;d completely forgotten about the decisions from last week or the solutions we started and dropped. Which meant a constant explanation that drained me even with Wispr Flow. That turned into Karea. A suite tailored for developers, maybe developers with a certain workflow but I tried to make it as generic as possible, and still constantly maintaining and improving it for the past year. Now my tasks don&#x27;t just explain the requirement, but actually KNOW stuff. Tasks now hold decisions, my thoughts, the product owners&#x27; feedback, the demo Loom videos, questions I need to ask in the next daily, and most importantly, AI context. Later I found myself constantly switching windows and finding which Claude Code session I was using for each task. So I added Karea Connect, which allows me to spin up a session from the task itself, having ab",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-17T11:40:57.346971+00:00"
+}

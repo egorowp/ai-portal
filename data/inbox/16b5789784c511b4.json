@@ -1,0 +1,15 @@
+{
+  "id": "16b5789784c511b4",
+  "slug": "openvgl-multi-view-pre-training-enables-efficient-visual-geometry-lear",
+  "title": "OpenVGL: Multi-view Pre-training Enables Efficient Visual Geometry Learning",
+  "url": "http://arxiv.org/abs/2612.27228v1",
+  "source": "arXiv",
+  "published_at": "2026-12-16T18:59:37Z",
+  "description": "Feed-forward visual geometry models have steadily improved by training on ever-larger 3D-labeled datasets, with recent systems using millions of annotated sequences. However, such data is costly to obtain, and often proprietary, making these systems difficult to reproduce and study. We hypothesize that generalizable visual geometry prediction need not rely on large-scale 3D supervision, i.e., multi-view representations can be learned from abundant videos without 3D annotations, and then adapted for 3D prediction with a modest amount of labeled data. Specifically, we pre-train a multi-view transformer on millions of clips from existing video datasets using dense correspondence prediction as the sole objective, and find that the learned features match or outperform those from other pre-training objectives across several downstream tasks e.g. scene flow and robot action prediction. We then adapt this backbone using only 50K publicly available 3D-labeled sequences, and the resulting model, OpenVGL, matches or outperforms state-of-the-art models trained on millions of 3D-labeled sequences. OpenVGL thus provides a fully open and efficient recipe for visual geometry learning, which we hop",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-17T11:40:58.014203+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "c6d9923ab0d01221",
+  "slug": "data-free-training-of-neural-network-subgrid-scale-models-via-online-o",
+  "title": "Data-Free Training of Neural Network Subgrid-Scale Models via Online Optimization of the Germano Identity",
+  "url": "http://arxiv.org/abs/2612.27198v1",
+  "source": "arXiv",
+  "published_at": "2026-12-16T18:53:39Z",
+  "description": "This paper works towards addressing two challenges in large-eddy simulation (LES) subgrid-scale (SGS) modeling: (i) how to scale machine learning (ML) SGS models to high Reynolds numbers when generating direct numerical simulation (DNS) training data is computationally intractable, and (ii) how to stabilize dynamic SGS models without \\emph{ad hoc} clipping or averaging. We propose online Germano learning (oGL), a new numerical method for calibrating closure models with a nonlinear dependence on their parameters (including, but not limited to, neural network-based ML-SGS models). For such models, existing dynamic methods cannot easily be used, and exactly minimizing the Germano identity error at every timestep would be computationally expensive. oGL optimizes the model parameters online, taking inexpensive stochastic gradient steps on the instantaneous Germano error as the simulation advances, using only the current resolved velocity field, so that they converge towards a minimizer of the Germano error's time average. The model implicitly averages over its input variables, stabilizing the simulation without \\emph{ad hoc} modifications. In forced homogeneous isotropic turbulence and ",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-17T11:40:58.014563+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "31ad469c3bac0263",
+  "slug": "show-hn-dryscala-compiler-plugin-makes-it-harder-for-ai-to-repeat-itse",
+  "title": "Show HN: DRYScala – compiler plugin makes it harder for AI to repeat itself",
+  "url": "https://github.com/paveljee/dryscala",
+  "source": "Hacker News",
+  "published_at": "2026-12-16T21:17:20Z",
+  "description": "I wanted to see whether a compiler plugin could catch cases where developers or AI coding assistants reimplement something that already exists (Don&#x27;t Repeat Yourself - DRY), so I vibecoded it using Astra 6.3 Pro under my diligent review. I wouldn&#x27;t call it slop, but let me know if you disagree. DryScala compares typed method bodies, detects expressions matching existing helpers, and flags literals matching named constants. The plugin currently targets Scala 3.3.7. I chose Scala because I kind of like where it sits - great ecosystem, strong typing, multiple backends, love the syntax. DryScala also checks for some arithmetic equivalence. For example: ```scala def square(x: Long) = x * x def expanded(n: Long) = n * (n + 1L) - n ``` Astra and I benchmarked DryScala on several Scala libraries and projects with established &quot;starship&quot; whose maintainers explicitly reported substantial AI authorship. The original eight sampled modules produced 66 findings, of which 7 looked worth reviewing. Six additional projects, more explicitly featuring AI-generated code, produced 78 findings, of which 34 looked worth reviewing. One project accounted for 21 of those 34. The results a",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-17T11:40:57.347052+00:00"
+}
