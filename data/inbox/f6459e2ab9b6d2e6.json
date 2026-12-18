@@ -1,0 +1,15 @@
+{
+  "id": "f6459e2ab9b6d2e6",
+  "slug": "keyai-llm-thinkingcap-qwen4-35b-a3b-multilingual-oq6e-mtp",
+  "title": "KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ6e-mtp",
+  "url": "https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ6e-mtp",
+  "source": "Hugging Face",
+  "published_at": "2026-12-12T07:38:41.000Z",
+  "description": "Задача: image-text-to-text. Библиотека: mlx. Статистика Hugging Face: загрузок: 396, лайков: 3. Теги: mlx, safetensors, qwen4_moe, moe, vlm, vision, agentic, code, tool-use, quantized.",
+  "tags": [
+    "models",
+    "Hugging Face"
+  ],
+  "status": "review",
+  "created_at": "2026-12-18T11:19:33.532569+00:00"
+}
