@@ -2,6 +2,8 @@
 
 import os
 import unittest
+
+import httpx
 from unittest.mock import patch
 
 from agent.ai_provider_manager import (
@@ -104,7 +106,10 @@ class AIProviderManagerTests(unittest.TestCase):
 
         class FakeCompletions:
             def create(self, **kwargs):
-                raise APIConnectionError("temporary network failure")
+                raise APIConnectionError(
+                    message="temporary network failure",
+                    request=httpx.Request("POST", "https://example.test"),
+                )
 
         class FakeClient:
             chat = type("Chat", (), {"completions": FakeCompletions()})()

@@ -44,14 +44,54 @@ function filePath(env: Env, filename: string): string {
   return `${env.GITHUB_CONTENT_DIR}/${filename}`;
 }
 
+interface TreeEntry { name: string; type: string; oid: string; object: { text: string | null; isTruncated?: boolean } | null }
+
+/**
+ * Load every article with a single GraphQL request. Fetching each file through
+ * the Contents API costs one subrequest per article, which quickly exceeds the
+ * Workers subrequest limit as the queue grows.
+ */
 export async function listArticles(env: Env): Promise<Array<{ filename: string; article: Article; sha: string }>> {
-  const path = `/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/contents/${env.GITHUB_CONTENT_DIR}?ref=${encodeURIComponent(env.GITHUB_BRANCH)}`;
-  const entries = await github<Array<{ name: string; path: string; sha: string; type: string }>>(env, path);
-  const files = entries.filter(entry => entry.type === 'file' && entry.name.endsWith('.json'));
-  const result = await Promise.all(files.map(async entry => {
-    const file = await getFile(env, entry.name);
-    return { filename: entry.name, article: file.article, sha: file.sha };
-  }));
+  const query = `query($owner: String!, $repo: String!, $expression: String!) {
+    repository(owner: $owner, name: $repo) {
+      object(expression: $expression) {
+        ... on Tree { entries { name type oid object { ... on Blob { text isTruncated } } } }
+      }
+    }
+  }`;
+  const response = await github<{ data?: { repository?: { object?: { entries?: TreeEntry[] } | null } | null }; errors?: Array<{ message: string }> }>(
+    env,
+    '/graphql',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query,
+        variables: {
+          owner: env.GITHUB_OWNER,
+          repo: env.GITHUB_REPO,
+          expression: `${env.GITHUB_BRANCH}:${env.GITHUB_CONTENT_DIR}`
+        }
+      })
+    }
+  );
+  if (response.errors?.length) {
+    throw Object.assign(new Error(`GitHub GraphQL error: ${response.errors[0].message}`), { status: 502 });
+  }
+  const entries = response.data?.repository?.object?.entries || [];
+  const result: Array<{ filename: string; article: Article; sha: string }> = [];
+  for (const entry of entries) {
+    if (entry.type !== 'blob' || !entry.name.endsWith('.json')) continue;
+    let article: Article | null = null;
+    if (entry.object?.text && !entry.object.isTruncated) {
+      try { article = JSON.parse(entry.object.text) as Article; } catch { article = null; }
+    } else {
+      // Very large blobs are not returned inline; fall back to the Contents API.
+      try { article = (await getFile(env, entry.name)).article; } catch { article = null; }
+    }
+    if (!article || typeof article !== 'object' || typeof article.title !== 'string') continue;
+    result.push({ filename: entry.name, article, sha: entry.oid });
+  }
   return result;
 }
 

@@ -3,7 +3,9 @@
   "sources": [
     {
       "id": "hackernews",
-      "enabled": true
+      "enabled": true,
+      "query": "AI OR LLM",
+      "min_points": 20
     },
     {
       "id": "arxiv",
@@ -13,11 +15,14 @@
     {
       "id": "github",
       "enabled": true,
-      "query": "artificial intelligence"
+      "query": "artificial intelligence",
+      "min_stars": 5
     },
     {
       "id": "huggingface",
-      "enabled": true
+      "enabled": true,
+      "query": "llm",
+      "sort": "trendingScore"
     }
   ]
 }
