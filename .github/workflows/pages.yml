@@ -6,6 +6,7 @@ on:
     paths:
       - 'site/**'
       - 'data/news/**'
+      - 'data/library/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 

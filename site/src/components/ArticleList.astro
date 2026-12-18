@@ -1,0 +1,22 @@
+---
+import { excerpt } from '../data/articles';
+interface Props { items: any[]; level?: 'kids' | 'general' | 'pro'; empty?: string }
+const { items, level, empty = 'Пока нет опубликованных материалов.' } = Astro.props;
+const href = (article: any) => `/ai-portal/news/${article.slug}/${level ? `#${level}` : ''}`;
+const text = (article: any) =>
+  excerpt((level && article.content?.[level]) || article.summary || article.description || '');
+---
+{items.length ? (
+  <div class="grid">
+    {items.map((article) => (
+      <article class="card">
+        <p class="tag">{article.source} · {(article.tags || []).slice(0, 4).join(' · ')}</p>
+        <h2><a href={href(article)}>{article.title}</a></h2>
+        <p class="muted">{text(article)}</p>
+        <a href={href(article)}>Читать →</a>
+      </article>
+    ))}
+  </div>
+) : (
+  <div class="card"><h2>{empty}</h2><p class="muted">Материалы появляются здесь после редакционной проверки.</p></div>
+)}

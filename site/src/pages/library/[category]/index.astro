@@ -1,0 +1,27 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LIBRARY_CATEGORIES, excerpt, libraryEntries } from '../../../data/articles';
+export function getStaticPaths() {
+  return Object.keys(LIBRARY_CATEGORIES)
+    .filter((category) => libraryEntries.some((entry) => entry.category === category))
+    .map((category) => ({ params: { category } }));
+}
+const { category } = Astro.params;
+const meta = LIBRARY_CATEGORIES[category!];
+const entries = libraryEntries.filter((entry) => entry.category === category);
+---
+<Base title={`${meta.title} — Библиотека AI Portal`} description={meta.description}>
+  <section class="hero">
+    <p class="tag"><a href="/ai-portal/library/">AI PORTAL / LIBRARY</a></p>
+    <h1>{meta.title}</h1>
+    <p class="muted">{meta.description}</p>
+  </section>
+  <div class="grid">
+    {entries.map((entry) => (
+      <article class="card">
+        <h2><a href={`/ai-portal/library/${category}/${entry.slug}/`}>{entry.title}</a></h2>
+        <p class="muted">{excerpt(entry.summary, 200)}</p>
+      </article>
+    ))}
+  </div>
+</Base>
