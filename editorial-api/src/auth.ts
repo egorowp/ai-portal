@@ -1,8 +1,14 @@
 import type { Env } from './types';
 
 const SESSION_TTL_SECONDS = 8 * 60 * 60;
+const PBKDF2_ITERATIONS = 100_000; // Workers WebCrypto caps PBKDF2 at 100k iterations.
+const LEGACY_LOGIN = 'editor';
 const encoder = new TextEncoder();
 const attempts = new Map<string, { count: number; resetAt: number }>();
+
+export interface Editor { login: string; name: string; email?: string }
+
+interface Account extends Editor { hash?: string; password?: string }
 
 function base64url(bytes: Uint8Array): string {
   let binary = '';
@@ -17,6 +23,14 @@ function fromBase64url(value: string): Uint8Array {
   return Uint8Array.from(binary, char => char.charCodeAt(0));
 }
 
+// TypeScript 5.7+ models Uint8Array<ArrayBufferLike>, while WebCrypto's
+// BufferSource expects an ArrayBuffer-backed view: copy into a fresh buffer.
+function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
+  const buffer = new ArrayBuffer(bytes.byteLength);
+  new Uint8Array(buffer).set(bytes);
+  return buffer;
+}
+
 function equalConstantTime(a: string, b: string): boolean {
   const left = encoder.encode(a);
   const right = encoder.encode(b);
@@ -26,6 +40,71 @@ function equalConstantTime(a: string, b: string): boolean {
     difference |= (left[i] || 0) ^ (right[i] || 0);
   }
   return difference === 0;
+}
+
+const LOGIN_PATTERN = /^[a-z0-9][a-z0-9._-]{0,39}$/;
+
+/**
+ * Editor accounts come from the EDITOR_ACCOUNTS secret:
+ *   {"anna": {"name": "Анна", "email": "...", "hash": "pbkdf2-sha256$100000$<salt>$<hash>"}}
+ * Generate a hash with `npm run hash-password`. Without that secret the Worker
+ * falls back to the single shared EDITORIAL_ADMIN_PASSWORD (login "editor").
+ */
+export function loadAccounts(env: Env): Map<string, Account> {
+  const accounts = new Map<string, Account>();
+  if (env.EDITOR_ACCOUNTS) {
+    let parsed: unknown;
+    try { parsed = JSON.parse(env.EDITOR_ACCOUNTS); } catch {
+      throw Object.assign(new Error('EDITOR_ACCOUNTS is not valid JSON'), { status: 503 });
+    }
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw Object.assign(new Error('EDITOR_ACCOUNTS must be a JSON object keyed by login'), { status: 503 });
+    }
+    for (const [rawLogin, value] of Object.entries(parsed as Record<string, any>)) {
+      const login = rawLogin.trim().toLowerCase();
+      if (!LOGIN_PATTERN.test(login) || !value || typeof value.hash !== 'string') continue;
+      accounts.set(login, {
+        login,
+        name: typeof value.name === 'string' && value.name.trim() ? value.name.trim().slice(0, 80) : login,
+        email: typeof value.email === 'string' && value.email.includes('@') ? value.email.trim() : undefined,
+        hash: value.hash
+      });
+    }
+  } else if (env.EDITORIAL_ADMIN_PASSWORD) {
+    accounts.set(LEGACY_LOGIN, { login: LEGACY_LOGIN, name: 'Editor', password: env.EDITORIAL_ADMIN_PASSWORD });
+  }
+  return accounts;
+}
+
+export function usesPersonalAccounts(env: Env): boolean {
+  return Boolean(env.EDITOR_ACCOUNTS);
+}
+
+async function pbkdf2(password: string, salt: Uint8Array, iterations: number): Promise<Uint8Array> {
+  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: toArrayBuffer(salt), iterations },
+    key,
+    256
+  );
+  return new Uint8Array(bits);
+}
+
+export async function hashPassword(password: string, salt = crypto.getRandomValues(new Uint8Array(16))): Promise<string> {
+  const derived = await pbkdf2(password, salt, PBKDF2_ITERATIONS);
+  return ['pbkdf2-sha256', PBKDF2_ITERATIONS, base64url(salt), base64url(derived)].join('$');
+}
+
+// Used for unknown logins so that response time does not reveal which logins exist.
+const DUMMY_HASH = ['pbkdf2-sha256', PBKDF2_ITERATIONS, 'A'.repeat(22), 'A'.repeat(43)].join('$');
+
+export async function verifyPasswordHash(password: string, stored: string): Promise<boolean> {
+  const parts = stored.split('$');
+  if (parts.length !== 4 || parts[0] !== 'pbkdf2-sha256') return false;
+  const iterations = Number(parts[1]);
+  if (!Number.isInteger(iterations) || iterations < 10_000 || iterations > PBKDF2_ITERATIONS) return false;
+  const derived = await pbkdf2(password, fromBase64url(parts[2]), iterations);
+  return equalConstantTime(base64url(derived), parts[3]);
 }
 
 async function signingKey(secret: string, usages: KeyUsage[]): Promise<CryptoKey> {
@@ -41,64 +120,65 @@ async function signingKey(secret: string, usages: KeyUsage[]): Promise<CryptoKey
   );
 }
 
-export async function createSession(env: Env): Promise<{ token: string; expiresIn: number }> {
-  if (!env.EDITORIAL_ADMIN_PASSWORD || !env.SESSION_SECRET) {
-    throw Object.assign(new Error('Editorial authentication is not configured'), { status: 503 });
-  }
+export async function createSession(env: Env, editor: Editor): Promise<{ token: string; expiresIn: number; editor: Editor }> {
   const payload = {
-    sub: 'editor',
+    sub: editor.login,
     iat: Math.floor(Date.now() / 1000),
     exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS
   };
   const encoded = base64url(encoder.encode(JSON.stringify(payload)));
   const key = await signingKey(env.SESSION_SECRET, ['sign']);
   const signature = await crypto.subtle.sign('HMAC', key, encoder.encode(encoded));
-  return { token: `${encoded}.${base64url(new Uint8Array(signature))}`, expiresIn: SESSION_TTL_SECONDS };
+  return {
+    token: `${encoded}.${base64url(new Uint8Array(signature))}`,
+    expiresIn: SESSION_TTL_SECONDS,
+    editor: { login: editor.login, name: editor.name }
+  };
 }
 
-export async function verifySession(request: Request, env: Env): Promise<boolean> {
+/** Return the signed-in editor, or null. Removing an account revokes its sessions. */
+export async function verifySession(request: Request, env: Env): Promise<Editor | null> {
   const header = request.headers.get('Authorization') || '';
-  if (!header.startsWith('Bearer ')) return false;
+  if (!header.startsWith('Bearer ')) return null;
   const parts = header.slice(7).split('.');
-  if (parts.length !== 2) return false;
+  if (parts.length !== 2) return null;
 
   try {
     const key = await signingKey(env.SESSION_SECRET, ['verify']);
-    // TypeScript 5.7+ models Uint8Array<ArrayBufferLike>, while
-    // WebCrypto's BufferSource expects an ArrayBuffer-backed view.
-    // Copy the decoded signature into a fresh ArrayBuffer for compatibility.
-    const signature = fromBase64url(parts[1]);
-    const signatureBuffer = new ArrayBuffer(signature.byteLength);
-    new Uint8Array(signatureBuffer).set(signature);
-
     const valid = await crypto.subtle.verify(
       'HMAC',
       key,
-      signatureBuffer,
+      toArrayBuffer(fromBase64url(parts[1])),
       encoder.encode(parts[0])
     );
-    if (!valid) return false;
+    if (!valid) return null;
     const payload = JSON.parse(new TextDecoder().decode(fromBase64url(parts[0])));
-    return payload.sub === 'editor' &&
-      Number.isFinite(payload.exp) &&
-      payload.exp > Math.floor(Date.now() / 1000);
+    if (!Number.isFinite(payload.exp) || payload.exp <= Math.floor(Date.now() / 1000)) return null;
+    const account = loadAccounts(env).get(String(payload.sub));
+    return account ? { login: account.login, name: account.name, email: account.email } : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
-export async function requireEditor(request: Request, env: Env): Promise<string> {
-  if (!await verifySession(request, env)) {
+export async function requireEditor(request: Request, env: Env): Promise<Editor> {
+  const editor = await verifySession(request, env);
+  if (!editor) {
     throw Object.assign(new Error('Unauthorized. Please sign in again.'), { status: 401 });
   }
-  return 'editor';
+  return editor;
 }
 
 export async function authenticatePassword(
+  login: string,
   password: string,
   request: Request,
   env: Env
-): Promise<{ token: string; expiresIn: number }> {
+): Promise<{ token: string; expiresIn: number; editor: Editor }> {
+  const accounts = loadAccounts(env);
+  if (!accounts.size || !env.SESSION_SECRET) {
+    throw Object.assign(new Error('Editorial authentication is not configured'), { status: 503 });
+  }
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   const now = Date.now();
   let state = attempts.get(ip);
@@ -110,12 +190,20 @@ export async function authenticatePassword(
     throw Object.assign(new Error('Too many login attempts. Try again in 15 minutes.'), { status: 429 });
   }
 
-  if (!equalConstantTime(password, env.EDITORIAL_ADMIN_PASSWORD || '')) {
+  // With the legacy shared password the login field may be left empty.
+  const normalized = login.trim().toLowerCase() || (usesPersonalAccounts(env) ? '' : LEGACY_LOGIN);
+  const account = accounts.get(normalized);
+  let valid: boolean;
+  if (account?.hash) valid = await verifyPasswordHash(password, account.hash);
+  else if (account?.password) valid = equalConstantTime(password, account.password);
+  else { await verifyPasswordHash(password, DUMMY_HASH); valid = false; }
+
+  if (!valid || !account) {
     state.count += 1;
     attempts.set(ip, state);
-    throw Object.assign(new Error('Invalid credentials'), { status: 401 });
+    throw Object.assign(new Error('Invalid login or password'), { status: 401 });
   }
 
   attempts.delete(ip);
-  return createSession(env);
+  return createSession(env, account);
 }

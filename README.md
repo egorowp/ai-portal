@@ -115,6 +115,7 @@ npm run build
 
 - `agent.yml` — ежедневно собирает новые материалы и коммитит результат.
 - `pages.yml` — собирает Astro и публикует сайт в GitHub Pages.
+- `ci.yml` — на каждый PR и push в `main` запускает тесты агента, проверку типов Editorial API и сборку сайта.
 
 В настройках репозитория: `Settings → Pages → Build and deployment → Source: GitHub Actions`.
 
@@ -145,7 +146,7 @@ agent/                 Python-агент
 config/                настройки источников
 data/inbox/            собранные исходные карточки
 data/news/             подготовленные публикации
-data/library/          база знаний
+data/library/          база знаний: <категория>/<slug>.json со status, summary и content.kids/general/pro
 site/                  Astro frontend
 .github/workflows/     автоматизация GitHub Actions
 ```
@@ -166,16 +167,15 @@ site/                  Astro frontend
 
 ### Настройка Editorial API
 
-Полная инструкция по Worker, Cloudflare Access, GitHub token и переменной `PUBLIC_EDITORIAL_API_URL` находится в [`editorial-api/README.md`](editorial-api/README.md).
+Полная инструкция по Worker, учётным записям редакторов, GitHub token и переменной `PUBLIC_EDITORIAL_API_URL` находится в [`editorial-api/README.md`](editorial-api/README.md).
 
 Коротко:
 
-1. Разверните Worker на custom domain в Cloudflare.
-2. Защитите домен Worker приложением Cloudflare Access и добавьте разрешённые email редакторов.
-3. Передайте Worker secret `GITHUB_TOKEN` (fine-grained token только для этого репозитория, Contents read/write).
-4. Укажите `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`, `ALLOWED_ORIGIN` и `EDITOR_EMAILS` в `editorial-api/wrangler.toml`.
-5. В GitHub Actions Variables добавьте `PUBLIC_EDITORIAL_API_URL` с адресом Worker.
-6. Запустите Pages workflow повторно, чтобы собрать интерфейс с правильным API URL.
+1. Разверните Worker (`npx wrangler deploy` в `editorial-api/`).
+2. Передайте Worker secret `GITHUB_TOKEN` (fine-grained token только для этого репозитория, Contents read/write) и `SESSION_SECRET` (не короче 32 символов).
+3. Для каждого редактора выполните `npm run hash-password -- <логин> "<Имя>"` и сохраните объединённый JSON как secret `EDITOR_ACCOUNTS`.
+4. В GitHub Actions Variables добавьте `PUBLIC_EDITORIAL_API_URL` с адресом Worker.
+5. Запустите Pages workflow повторно, чтобы собрать интерфейс с правильным API URL.
 
 **Не добавляйте GitHub token в `site/`, `PUBLIC_*` variables, исходники браузера или репозиторий.** Он должен существовать только как Cloudflare Worker Secret.
 
@@ -204,10 +204,10 @@ site/                  Astro frontend
 
 `https://egorowp.github.io/ai-portal/editorial/`
 
-Она использует отдельный Cloudflare Worker из каталога `editorial-api/`. Worker хранит GitHub token только на сервере и предоставляет редактору вход по паролю, подписанную сессию на 8 часов, редактирование Kids / General / Pro, редакционные решения, историю, сравнение и восстановление версий.
+Она использует отдельный Cloudflare Worker из каталога `editorial-api/`. Worker хранит GitHub token только на сервере и предоставляет каждому редактору личный вход (логин и пароль), подписанную сессию на 8 часов, редактирование Kids / General / Pro, редакционные решения, историю, сравнение и восстановление версий.
 
 Перед публикацией сайта задайте GitHub Actions Variable:
 
 `PUBLIC_EDITORIAL_API_URL=https://ai-portal-editorial-api.ip-anna-fomenko.workers.dev`
 
-Для обновления Worker откройте `editorial-api/README.md`. Не добавляйте `GITHUB_TOKEN`, `EDITORIAL_ADMIN_PASSWORD` или `SESSION_SECRET` в репозиторий.
+Для обновления Worker откройте `editorial-api/README.md`. Не добавляйте `GITHUB_TOKEN`, `EDITOR_ACCOUNTS` или `SESSION_SECRET` в репозиторий.

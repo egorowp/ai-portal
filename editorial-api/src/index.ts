@@ -1,4 +1,4 @@
-import { authenticatePassword, requireEditor, verifySession } from './auth';
+import { authenticatePassword, loadAccounts, requireEditor, usesPersonalAccounts, verifySession } from './auth';
 import { getCommitHistory, getFile, getFileAtCommit, listArticles, saveFile } from './github';
 import { addEvent, applyEditableFields, ensureReview } from './review';
 import type { Article, Env } from './types';
@@ -51,7 +51,8 @@ async function handle(request: Request, env: Env): Promise<Response> {
       status: 'ok',
       service: 'ai-portal-editorial-api',
       githubConfigured: Boolean(env.GITHUB_TOKEN && env.GITHUB_OWNER && env.GITHUB_REPO),
-      authConfigured: Boolean(env.EDITORIAL_ADMIN_PASSWORD && env.SESSION_SECRET),
+      authConfigured: Boolean(env.SESSION_SECRET) && loadAccounts(env).size > 0,
+      personalAccounts: usesPersonalAccounts(env),
       timestamp: new Date().toISOString()
     }, 200, env.ALLOWED_ORIGIN);
   }
@@ -59,17 +60,22 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (request.method === 'POST' && url.pathname === '/api/login') {
     const length = Number(request.headers.get('Content-Length') || 0);
     if (length > 4096) return json({ error: 'Request body is too large' }, 413, env.ALLOWED_ORIGIN);
-    const body = await request.json().catch(() => ({})) as { password?: unknown };
+    const body = await request.json().catch(() => ({})) as { login?: unknown; password?: unknown };
+    const login = typeof body.login === 'string' ? body.login.slice(0, 40) : '';
     if (typeof body.password !== 'string' || body.password.length > 1024) {
       return json({ error: 'Password is required' }, 400, env.ALLOWED_ORIGIN);
     }
-    const session = await authenticatePassword(body.password, request, env);
+    const session = await authenticatePassword(login, body.password, request, env);
     return json({ success: true, ...session }, 200, env.ALLOWED_ORIGIN);
   }
 
   if (request.method === 'GET' && url.pathname === '/api/session') {
-    const authenticated = await verifySession(request, env);
-    return json({ authenticated }, authenticated ? 200 : 401, env.ALLOWED_ORIGIN);
+    const editor = await verifySession(request, env);
+    return json(
+      { authenticated: Boolean(editor), editor: editor ? { login: editor.login, name: editor.name } : null, personalAccounts: usesPersonalAccounts(env) },
+      editor ? 200 : 401,
+      env.ALLOWED_ORIGIN
+    );
   }
 
   const actor = await requireEditor(request, env);
@@ -117,7 +123,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
       if (!['review', 'revision'].includes(article.status)) return json({ error: 'Only review/revision articles can be edited.' }, 409, env.ALLOWED_ORIGIN);
       applyEditableFields(article, body.article);
       addEvent(article, 'edited', article.status, actor, safeComment(body.comment || 'Editorial draft saved'));
-      const saved = await saveFile(env, filename, article, file.sha, `editorial: save ${article.slug} by ${actor}`);
+      const saved = await saveFile(env, filename, article, file.sha, `editorial: save ${article.slug} by ${actor.login}`, actor);
       return json({ ok: true, status: article.status, commit: saved.commit, sha: saved.sha }, 200, env.ALLOWED_ORIGIN);
     }
 
@@ -132,7 +138,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
       if ((action === 'reject' || action === 'revision') && !comment) return json({ error: 'A comment is required for rejection or revision.' }, 422, env.ALLOWED_ORIGIN);
       const nextStatus = action === 'approve' ? 'approved' : action === 'revision' ? 'revision' : 'rejected';
       addEvent(article, action!, nextStatus, actor, comment);
-      const saved = await saveFile(env, filename, article, file.sha, `editorial: ${action} ${article.slug} by ${actor}`);
+      const saved = await saveFile(env, filename, article, file.sha, `editorial: ${action} ${article.slug} by ${actor.login}`, actor);
       return json({ ok: true, status: nextStatus, commit: saved.commit, sha: saved.sha }, 200, env.ALLOWED_ORIGIN);
     }
 
@@ -148,7 +154,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
       ensureReview(restored);
       if (!['review', 'revision'].includes(restored.status)) restored.status = 'review';
       addEvent(restored, 'restored', restored.status, actor, `Restored content from commit ${targetCommit.slice(0, 7)}`);
-      const saved = await saveFile(env, filename, restored, current.sha, `editorial: restore ${restored.slug} from ${targetCommit.slice(0, 7)}`);
+      const saved = await saveFile(env, filename, restored, current.sha, `editorial: restore ${restored.slug} from ${targetCommit.slice(0, 7)} by ${actor.login}`, actor);
       return json({ ok: true, status: restored.status, commit: saved.commit, sha: saved.sha }, 200, env.ALLOWED_ORIGIN);
     }
   }
