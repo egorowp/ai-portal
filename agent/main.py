@@ -79,8 +79,57 @@ def item(title, url, source, description="", published_at=None, tags=None):
     }
 
 
-def collect_hn(limit):
-    data = get_json(f"https://hn.algolia.com/api/v1/search_by_date?query=AI%20OR%20LLM&tags=story&hitsPerPage={limit}")
+# Placeholder descriptions written by older collector versions carry no
+# information for the model and produce empty articles.
+LOW_INFORMATION_DESCRIPTIONS = {"модель из каталога hugging face."}
+# Hacker News link posts usually have no text; their quality signal is the
+# points threshold applied at collection time instead.
+DESCRIPTION_OPTIONAL_SOURCES = {"Hacker News"}
+
+
+def is_low_information(entry: dict) -> bool:
+    """Return True when a card has too little source text to write about."""
+    if entry.get("source") in DESCRIPTION_OPTIONAL_SOURCES:
+        return False
+    description = clean_text(entry.get("description") or "")
+    if description.lower() in LOW_INFORMATION_DESCRIPTIONS:
+        return True
+    return len(description) < env_int("INBOX_MIN_DESCRIPTION_CHARS", 60)
+
+
+def parse_timestamp(value) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+def freshness(entry: dict) -> datetime | None:
+    """Best known date of the source material itself."""
+    return parse_timestamp(entry.get("published_at")) or parse_timestamp(entry.get("created_at"))
+
+
+def is_stale(entry: dict, now: datetime) -> bool:
+    max_age_days = env_int("INBOX_MAX_AGE_DAYS", 14, minimum=1)
+    moment = freshness(entry)
+    return moment is not None and (now - moment).total_seconds() > max_age_days * 86400
+
+
+def newest_first(entries: list[dict]) -> list[dict]:
+    oldest = datetime.min.replace(tzinfo=timezone.utc)
+    return sorted(entries, key=lambda entry: freshness(entry) or oldest, reverse=True)
+
+
+def collect_hn(limit, source_cfg):
+    query = quote(source_cfg.get("query") or "AI OR LLM")
+    min_points = env_int("HN_MIN_POINTS", int(source_cfg.get("min_points", 20)))
+    data = get_json(
+        "https://hn.algolia.com/api/v1/search_by_date"
+        f"?query={query}&tags=story&numericFilters=points%3E%3D{min_points}&hitsPerPage={limit}"
+    )
     out = []
     for hit in data.get("hits", []):
         url = hit.get("url") or f"https://news.ycombinator.com/item?id={hit.get('objectID')}"
@@ -90,8 +139,8 @@ def collect_hn(limit):
     return out
 
 
-def collect_arxiv(limit):
-    query = quote(CONFIG.get("sources", [{}])[1].get("query", "artificial intelligence"))
+def collect_arxiv(limit, source_cfg):
+    query = quote(source_cfg.get("query") or "artificial intelligence")
     xml = get_text(f"https://export.arxiv.org/api/query?search_query=all:{query}&start=0&max_results={limit}&sortBy=submittedDate&sortOrder=descending")
     import xml.etree.ElementTree as ET
     ns = {"a": "http://www.w3.org/2005/Atom"}
@@ -107,8 +156,9 @@ def collect_arxiv(limit):
     return out
 
 
-def collect_github(limit):
-    query = quote("artificial intelligence")
+def collect_github(limit, source_cfg):
+    min_stars = env_int("GITHUB_MIN_STARS", int(source_cfg.get("min_stars", 5)))
+    query = quote(f"{source_cfg.get('query') or 'artificial intelligence'} stars:>={min_stars}")
     data = get_json(f"https://api.github.com/search/repositories?q={query}&sort=updated&order=desc&per_page={limit}")
     out = []
     for repo in data.get("items", []):
@@ -119,14 +169,36 @@ def collect_github(limit):
     return out
 
 
-def collect_huggingface(limit):
-    data = get_json(f"https://huggingface.co/api/models?search=llm&sort=lastModified&direction=-1&limit={limit}")
+def describe_hf_model(model: dict) -> str:
+    """Build a factual description from catalogue metadata only."""
+    parts = []
+    if model.get("pipeline_tag"):
+        parts.append(f"Задача: {model['pipeline_tag']}.")
+    if model.get("library_name"):
+        parts.append(f"Библиотека: {model['library_name']}.")
+    stats = []
+    if isinstance(model.get("downloads"), int):
+        stats.append(f"загрузок: {model['downloads']}")
+    if isinstance(model.get("likes"), int):
+        stats.append(f"лайков: {model['likes']}")
+    if stats:
+        parts.append("Статистика Hugging Face: " + ", ".join(stats) + ".")
+    tags = [tag for tag in model.get("tags") or [] if isinstance(tag, str) and ":" not in tag][:10]
+    if tags:
+        parts.append("Теги: " + ", ".join(tags) + ".")
+    return " ".join(parts)
+
+
+def collect_huggingface(limit, source_cfg):
+    query = quote(source_cfg.get("query") or "llm")
+    sort = quote(source_cfg.get("sort") or "trendingScore")
+    data = get_json(f"https://huggingface.co/api/models?search={query}&sort={sort}&direction=-1&limit={limit}")
     out = []
     for model in data:
         model_id = model.get("modelId") or model.get("id")
         if not model_id: continue
         obj = item(model_id, f"https://huggingface.co/{model_id}", "Hugging Face",
-                   "Модель из каталога Hugging Face.", model.get("lastModified"),
+                   describe_hf_model(model), model.get("lastModified") or model.get("createdAt"),
                    ["models", "Hugging Face"])
         if obj: out.append(obj)
     return out
@@ -295,11 +367,16 @@ def load_inbox_items(existing_urls: set[str]) -> tuple[list[dict], set[str]]:
     The second value deliberately includes entries whose retry time is in the
     future or whose retry budget is exhausted. They must not be re-added as new
     items by source collectors.
+
+    Entries that are older than INBOX_MAX_AGE_DAYS, have too little source text
+    or are already in data/news are deleted: they would never be worth
+    generating and only make the queue grow.
     """
     pending = []
     queued_urls: set[str] = set()
     now = datetime.now(timezone.utc)
     max_attempts = env_int("INBOX_MAX_ATTEMPTS", 8)
+    pruned = 0
     if not INBOX.exists():
         return pending, queued_urls
 
@@ -308,9 +385,11 @@ def load_inbox_items(existing_urls: set[str]) -> tuple[list[dict], set[str]]:
             entry = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(entry, dict) or not isinstance(entry.get("url"), str):
                 continue
-            queued_urls.add(entry["url"])
-            if entry["url"] in existing_urls:
+            if entry["url"] in existing_urls or is_stale(entry, now) or is_low_information(entry):
+                path.unlink()
+                pruned += 1
                 continue
+            queued_urls.add(entry["url"])
             attempts = env_int_value(entry.get("generation_attempts", 0), 0)
             if attempts >= max_attempts:
                 continue
@@ -327,7 +406,9 @@ def load_inbox_items(existing_urls: set[str]) -> tuple[list[dict], set[str]]:
             pending.append(entry)
         except (OSError, ValueError, TypeError) as exc:
             print(f"[WARN] inbox item {path.name}: cannot read: {exc}")
-    return pending, queued_urls
+    if pruned:
+        print(f"[INFO] inbox: removed {pruned} stale, low-information or already generated items")
+    return newest_first(pending), queued_urls
 
 
 def env_int_value(value, default: int) -> int:
@@ -379,7 +460,7 @@ def main():
         if not source_cfg.get("enabled", False):
             continue
         try:
-            results = collector(limit)
+            results = collector(limit, source_cfg)
             print(f"[OK] {source_id}: {len(results)} items")
             collected.extend(results)
         except (HTTPError, URLError, TimeoutError, ValueError, KeyError) as exc:
@@ -390,8 +471,13 @@ def main():
     inbox_items, queued_urls = load_inbox_items(existing_urls)
     new_items = []
     seen_urls = set(existing_urls) | set(queued_urls)
+    now = datetime.now(timezone.utc)
+    skipped = 0
     for entry in collected:
         if entry["url"] in seen_urls:
+            continue
+        if is_stale(entry, now) or is_low_information(entry):
+            skipped += 1
             continue
         new_items.append(entry)
         seen_urls.add(entry["url"])
@@ -401,7 +487,12 @@ def main():
     for source_item in new_items:
         save_json(INBOX, source_item["id"], source_item)
 
-    work_items = inbox_items + new_items
+    if skipped:
+        print(f"[INFO] skipped {skipped} new items: too old or too little source text")
+
+    # Freshest material first: the daily generation budget is much smaller than
+    # the number of collected items, so order decides what gets published.
+    work_items = newest_first(inbox_items + new_items)
     manager = AIProviderManager()
     print(
         f"Collected {len(collected)}; retryable inbox {len(inbox_items)}; "

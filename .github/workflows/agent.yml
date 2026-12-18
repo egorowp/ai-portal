@@ -39,6 +39,10 @@ jobs:
           AI_TIMEOUT_SECONDS: ${{ vars.AI_TIMEOUT_SECONDS }}
           AI_CIRCUIT_BREAKER_THRESHOLD: ${{ vars.AI_CIRCUIT_BREAKER_THRESHOLD }}
           AI_MAX_TOKENS: ${{ vars.AI_MAX_TOKENS }}
+          INBOX_MAX_AGE_DAYS: ${{ vars.INBOX_MAX_AGE_DAYS }}
+          INBOX_MIN_DESCRIPTION_CHARS: ${{ vars.INBOX_MIN_DESCRIPTION_CHARS }}
+          HN_MIN_POINTS: ${{ vars.HN_MIN_POINTS }}
+          GITHUB_MIN_STARS: ${{ vars.GITHUB_MIN_STARS }}
           LOG_LEVEL: INFO
         run: python -m agent.main
       - name: Commit generated content and inbox updates
@@ -50,5 +54,16 @@ jobs:
             echo "No content changes to commit"
           else
             git commit -m "chore: collect AI sources"
-            git push origin main
+            # An editor may have committed through the Editorial API while the
+            # agent was running. Rebase onto it instead of losing this run.
+            for attempt in 1 2 3 4; do
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Push rejected (attempt $attempt); rebasing onto origin/main"
+              git pull --rebase origin main
+              sleep $((attempt * 5))
+            done
+            echo "Could not push generated content after 4 attempts" >&2
+            exit 1
           fi

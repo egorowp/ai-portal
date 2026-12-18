@@ -52,14 +52,34 @@ jobs:
         uses: actions/github-script@v7
         with:
           script: |
+            // Only articles that were approved in the checked-out commit went into
+            // this build. Anything approved while the build was running is left as
+            // "approved" and will be published by the deployment it triggers.
+            const fs = require('fs');
+            const path = require('path');
             const owner = context.repo.owner;
             const repo = context.repo.repo;
+            const branch = context.ref.replace('refs/heads/', '');
             const directory = 'data/news';
-            const listing = await github.rest.repos.getContent({ owner, repo, path: directory, ref: context.ref.replace('refs/heads/', '') });
-            for (const file of (Array.isArray(listing.data) ? listing.data : []).filter(item => item.type === 'file' && item.name.endsWith('.json'))) {
-              const current = await github.rest.repos.getContent({ owner, repo, path: file.path, ref: context.ref.replace('refs/heads/', '') });
+            const built = fs.readdirSync(directory)
+              .filter(name => name.endsWith('.json'))
+              .filter(name => {
+                try {
+                  return JSON.parse(fs.readFileSync(path.join(directory, name), 'utf8')).status === 'approved';
+                } catch (error) {
+                  core.warning(`Cannot read ${name}: ${error.message}`);
+                  return false;
+                }
+              });
+            core.info(`Approved articles included in this build: ${built.length}`);
+            for (const name of built) {
+              const filePath = `${directory}/${name}`;
+              const current = await github.rest.repos.getContent({ owner, repo, path: filePath, ref: branch });
               const article = JSON.parse(Buffer.from(current.data.content, 'base64').toString('utf8'));
-              if (article.status !== 'approved') continue;
+              if (article.status !== 'approved') {
+                core.info(`Skipping ${name}: status changed to ${article.status} after the build started`);
+                continue;
+              }
               article.status = 'published';
               article.site_published_at = new Date().toISOString();
               if (!article.review || typeof article.review !== 'object') article.review = {};
@@ -72,8 +92,8 @@ jobs:
               article.review.history = article.review.history.slice(-100);
               const content = Buffer.from(JSON.stringify(article, null, 2) + '\n').toString('base64');
               await github.rest.repos.createOrUpdateFileContents({
-                owner, repo, path: file.path, sha: current.data.sha, branch: context.ref.replace('refs/heads/', ''), content,
-                message: `chore(editorial): mark ${article.slug || file.name} as published [skip ci]`
+                owner, repo, path: filePath, sha: current.data.sha, branch, content,
+                message: `chore(editorial): mark ${article.slug || name} as published [skip ci]`
               });
-              core.info(`Marked ${file.name} as published after successful Pages deployment`);
+              core.info(`Marked ${name} as published after successful Pages deployment`);
             }
