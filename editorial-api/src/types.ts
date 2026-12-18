@@ -7,7 +7,6 @@ export interface Env {
   EDITORIAL_ADMIN_PASSWORD: string;
   SESSION_SECRET: string;
   ALLOWED_ORIGIN: string;
-  EDITOR_EMAILS: string;
 }
 
 export interface Article {
