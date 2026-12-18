@@ -110,7 +110,14 @@ export async function getFile(env: Env, filename: string): Promise<{ article: Ar
   return { article, sha: result.sha, path: result.path };
 }
 
-export async function saveFile(env: Env, filename: string, article: Article, sha: string, message: string): Promise<{ commit: string; sha: string }> {
+export async function saveFile(
+  env: Env,
+  filename: string,
+  article: Article,
+  sha: string,
+  message: string,
+  author?: { name: string; email?: string }
+): Promise<{ commit: string; sha: string }> {
   const path = filePath(env, filename);
   const content = encodeBase64Utf8(`${JSON.stringify(article, null, 2)}\n`);
   const result = await github<{ content: { sha: string }; commit: { sha: string } }>(
@@ -119,7 +126,14 @@ export async function saveFile(env: Env, filename: string, article: Article, sha
     {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, content, sha, branch: env.GITHUB_BRANCH })
+      body: JSON.stringify({
+        message,
+        content,
+        sha,
+        branch: env.GITHUB_BRANCH,
+        // The commit author shows the editor in Git history when an email is configured.
+        ...(author?.email ? { author: { name: author.name, email: author.email } } : {})
+      })
     }
   );
   return { commit: result.commit.sha, sha: result.content.sha };

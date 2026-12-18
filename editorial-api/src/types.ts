@@ -4,7 +4,10 @@ export interface Env {
   GITHUB_REPO: string;
   GITHUB_BRANCH: string;
   GITHUB_CONTENT_DIR: string;
-  EDITORIAL_ADMIN_PASSWORD: string;
+  /** JSON object of personal editor accounts; see auth.ts. */
+  EDITOR_ACCOUNTS?: string;
+  /** Legacy single shared password, used only when EDITOR_ACCOUNTS is not set. */
+  EDITORIAL_ADMIN_PASSWORD?: string;
   SESSION_SECRET: string;
   ALLOWED_ORIGIN: string;
 }
@@ -37,6 +40,7 @@ export interface ReviewEvent {
   action: string;
   status: string;
   actor: string;
+  actor_name?: string;
   timestamp: string;
   comment: string;
   commit?: string;

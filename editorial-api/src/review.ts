@@ -35,13 +35,13 @@ export function applyEditableFields(article: Article, input: any): Article {
   return article;
 }
 
-export function addEvent(article: Article, action: string, status: string, actor: string, comment = ''): void {
+export function addEvent(article: Article, action: string, status: string, actor: { login: string; name: string }, comment = ''): void {
   ensureReview(article);
-  const event: ReviewEvent = { action, status, actor, timestamp: new Date().toISOString(), comment: comment.slice(0, 2000) };
+  const event: ReviewEvent = { action, status, actor: actor.login, actor_name: actor.name, timestamp: new Date().toISOString(), comment: comment.slice(0, 2000) };
   article.review!.history!.push(event);
   article.review!.history = article.review!.history!.slice(-100);
   if (['approve', 'revision', 'reject'].includes(action)) {
-    article.review!.reviewed_by = actor;
+    article.review!.reviewed_by = actor.login;
     article.review!.reviewed_at = event.timestamp;
     article.review!.decision = action;
   }

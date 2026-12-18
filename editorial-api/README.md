@@ -2,7 +2,7 @@
 
 Cloudflare Worker for the editorial dashboard at `https://egorowp.github.io/ai-portal/editorial/`.
 
-The Worker uses password login and short-lived HMAC-signed bearer sessions. It stores article JSON in the GitHub repository and uses the GitHub Contents API for edits. The GitHub token is never exposed to the browser.
+The Worker uses personal editor logins and short-lived HMAC-signed bearer sessions. It stores article JSON in the GitHub repository and uses the GitHub Contents API for edits. The GitHub token is never exposed to the browser.
 
 ## Cloudflare configuration
 
@@ -25,8 +25,35 @@ The following non-secret variables are configured in `wrangler.toml`:
 Configure these in Cloudflare Workers & Pages → `ai-portal-editorial-api` → Settings → Variables and Secrets:
 
 - `GITHUB_TOKEN` — GitHub fine-grained token limited to this repository with Contents read/write.
-- `EDITORIAL_ADMIN_PASSWORD` — editor login password.
+- `EDITOR_ACCOUNTS` — personal editor accounts (JSON, see below).
 - `SESSION_SECRET` — random signing secret, at least 32 characters.
+- `EDITORIAL_ADMIN_PASSWORD` — legacy shared password. Used only while `EDITOR_ACCOUNTS` is not set; delete it after switching to personal accounts.
+
+### Editor accounts
+
+Every editor signs in with their own login. Their login and name are written to `review.history` (`actor`, `actor_name`) and to the Git commit message; if an `email` is set, it also becomes the Git commit author.
+
+Create an entry for each editor (the password is typed without echo and never stored in plain text):
+
+```powershell
+cd editorial-api
+npm run hash-password -- anna "Анна" anna@example.com
+```
+
+Combine the entries into one JSON object and store it as a secret:
+
+```json
+{
+  "anna":  { "name": "Анна",  "email": "anna@example.com", "hash": "pbkdf2-sha256$100000$..." },
+  "ivan":  { "name": "Иван",  "hash": "pbkdf2-sha256$100000$..." }
+}
+```
+
+```powershell
+npx wrangler secret put EDITOR_ACCOUNTS
+```
+
+To remove an editor, delete their entry and update the secret: their open sessions stop working immediately. To change a password, generate a new hash for the same login.
 
 Do not put secret values in Git, Astro variables, or browser code.
 
@@ -55,10 +82,10 @@ The Pages workflow passes this variable to Astro during build. After pushing cha
 
 ## Login and session
 
-- `POST /api/login` accepts `{ "password": "..." }`.
+- `POST /api/login` accepts `{ "login": "...", "password": "..." }` (with the legacy shared password, `login` may be omitted).
 - Successful login returns a signed bearer token valid for 8 hours.
 - The frontend keeps the token in `sessionStorage` and sends it as `Authorization: Bearer ...`.
-- `GET /api/session` checks the current token.
+- `GET /api/session` checks the current token and returns the signed-in editor.
 - `GET /health` reports Worker and configuration status.
 
 The current login attempt counter is in-memory per Worker isolate and is only a basic mitigation. For production use, also configure Cloudflare Rate Limiting for `POST /api/login` (for example, limit repeated requests per IP). Do not rely on CORS as authentication; all protected API routes verify the signed session.
