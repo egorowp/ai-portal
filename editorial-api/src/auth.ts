@@ -43,6 +43,35 @@ function equalConstantTime(a: string, b: string): boolean {
 }
 
 const LOGIN_PATTERN = /^[a-z0-9][a-z0-9._-]{0,39}$/;
+const HASH_PATTERN = /^pbkdf2-sha256\$\d+\$[A-Za-z0-9_-]+\$[A-Za-z0-9_-]+$/;
+
+/**
+ * A Worker configuration problem (a missing or malformed secret). The API answers
+ * 503 with `publicMessage`; `message` holds the details for `wrangler tail` and
+ * never contains secret values.
+ */
+export class ConfigError extends Error {
+  readonly status = 503;
+  constructor(message: string, readonly publicMessage = 'Editorial sign-in is temporarily unavailable: the server configuration is invalid.') {
+    super(message);
+    this.name = 'ConfigError';
+  }
+}
+
+const ACCOUNTS_PUBLIC_MESSAGE = 'Editorial sign-in is temporarily unavailable: the editor accounts configuration (EDITOR_ACCOUNTS) is invalid.';
+
+// Warn about skipped entries once per secret value, not on every request.
+let lastWarnedAccounts: string | undefined;
+
+function describeJsonFailure(raw: string): string {
+  const trimmed = raw.trim();
+  const hints: string[] = [`${raw.length} characters`];
+  if (!trimmed) hints.push('the value is empty');
+  else if (!trimmed.startsWith('{')) hints.push('it does not start with "{"');
+  else if (!trimmed.endsWith('}')) hints.push('it does not end with "}" and looks truncated: upload it from a file with `Get-Content file -Raw | npx wrangler secret put EDITOR_ACCOUNTS` instead of pasting it at the prompt');
+  // The parser's own message is left out on purpose: it can quote part of the secret.
+  return `EDITOR_ACCOUNTS is not valid JSON (${hints.join('; ')}).`;
+}
 
 /**
  * Editor accounts come from the EDITOR_ACCOUNTS secret:
@@ -55,20 +84,34 @@ export function loadAccounts(env: Env): Map<string, Account> {
   if (env.EDITOR_ACCOUNTS) {
     let parsed: unknown;
     try { parsed = JSON.parse(env.EDITOR_ACCOUNTS); } catch {
-      throw Object.assign(new Error('EDITOR_ACCOUNTS is not valid JSON'), { status: 503 });
+      throw new ConfigError(describeJsonFailure(env.EDITOR_ACCOUNTS), ACCOUNTS_PUBLIC_MESSAGE);
     }
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      throw Object.assign(new Error('EDITOR_ACCOUNTS must be a JSON object keyed by login'), { status: 503 });
+      const kind = Array.isArray(parsed) ? 'an array' : parsed === null ? 'null' : typeof parsed;
+      throw new ConfigError(`EDITOR_ACCOUNTS must be a JSON object keyed by login, got ${kind}.`, ACCOUNTS_PUBLIC_MESSAGE);
     }
+    const skipped: string[] = [];
     for (const [rawLogin, value] of Object.entries(parsed as Record<string, any>)) {
       const login = rawLogin.trim().toLowerCase();
-      if (!LOGIN_PATTERN.test(login) || !value || typeof value.hash !== 'string') continue;
+      const label = JSON.stringify(rawLogin.slice(0, 40));
+      if (!LOGIN_PATTERN.test(login)) { skipped.push(`${label}: login must be 1-40 characters a-z, 0-9, ".", "_" or "-"`); continue; }
+      if (!value || typeof value !== 'object') { skipped.push(`${label}: entry must be an object`); continue; }
+      if (typeof value.hash !== 'string') { skipped.push(`${label}: "hash" is missing`); continue; }
+      if (!HASH_PATTERN.test(value.hash)) { skipped.push(`${label}: "hash" is not in pbkdf2-sha256$<iterations>$<salt>$<hash> format (run npm run hash-password)`); continue; }
       accounts.set(login, {
         login,
         name: typeof value.name === 'string' && value.name.trim() ? value.name.trim().slice(0, 80) : login,
         email: typeof value.email === 'string' && value.email.includes('@') ? value.email.trim() : undefined,
         hash: value.hash
       });
+    }
+    if (!accounts.size) {
+      const reason = skipped.length ? `every entry is invalid: ${skipped.join('; ')}` : 'the object is empty';
+      throw new ConfigError(`EDITOR_ACCOUNTS has no usable accounts, ${reason}.`, ACCOUNTS_PUBLIC_MESSAGE);
+    }
+    if (skipped.length && lastWarnedAccounts !== env.EDITOR_ACCOUNTS) {
+      lastWarnedAccounts = env.EDITOR_ACCOUNTS;
+      console.warn(`[editorial-api] EDITOR_ACCOUNTS: skipped ${skipped.length} invalid entr${skipped.length === 1 ? 'y' : 'ies'}: ${skipped.join('; ')}`);
     }
   } else if (env.EDITORIAL_ADMIN_PASSWORD) {
     accounts.set(LEGACY_LOGIN, { login: LEGACY_LOGIN, name: 'Editor', password: env.EDITORIAL_ADMIN_PASSWORD });
@@ -109,7 +152,7 @@ export async function verifyPasswordHash(password: string, stored: string): Prom
 
 async function signingKey(secret: string, usages: KeyUsage[]): Promise<CryptoKey> {
   if (!secret || secret.length < 32) {
-    throw Object.assign(new Error('SESSION_SECRET must contain at least 32 characters'), { status: 503 });
+    throw new ConfigError(secret ? `SESSION_SECRET is too short (${secret.length} characters, at least 32 required).` : 'SESSION_SECRET is not set.');
   }
   return crypto.subtle.importKey(
     'raw',
@@ -156,7 +199,9 @@ export async function verifySession(request: Request, env: Env): Promise<Editor 
     if (!Number.isFinite(payload.exp) || payload.exp <= Math.floor(Date.now() / 1000)) return null;
     const account = loadAccounts(env).get(String(payload.sub));
     return account ? { login: account.login, name: account.name, email: account.email } : null;
-  } catch {
+  } catch (error) {
+    // A broken secret must surface as 503, not as "please sign in again".
+    if (error instanceof ConfigError) throw error;
     return null;
   }
 }
@@ -176,8 +221,11 @@ export async function authenticatePassword(
   env: Env
 ): Promise<{ token: string; expiresIn: number; editor: Editor }> {
   const accounts = loadAccounts(env);
-  if (!accounts.size || !env.SESSION_SECRET) {
-    throw Object.assign(new Error('Editorial authentication is not configured'), { status: 503 });
+  if (!accounts.size) {
+    throw new ConfigError('No editor accounts: set the EDITOR_ACCOUNTS secret (or the legacy EDITORIAL_ADMIN_PASSWORD).', 'Editorial authentication is not configured.');
+  }
+  if (!env.SESSION_SECRET) {
+    throw new ConfigError('SESSION_SECRET is not set.', 'Editorial authentication is not configured.');
   }
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
   const now = Date.now();

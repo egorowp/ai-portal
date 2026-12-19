@@ -1,4 +1,4 @@
-import { authenticatePassword, loadAccounts, requireEditor, usesPersonalAccounts, verifySession } from './auth';
+import { authenticatePassword, ConfigError, loadAccounts, requireEditor, usesPersonalAccounts, verifySession } from './auth';
 import { getCommitHistory, getFile, getFileAtCommit, listArticles, saveFile } from './github';
 import { addEvent, applyEditableFields, ensureReview } from './review';
 import type { Article, Env } from './types';
@@ -47,11 +47,22 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
 
   if (request.method === 'GET' && url.pathname === '/health') {
+    let authConfigured = Boolean(env.SESSION_SECRET);
+    let authError: string | undefined;
+    try {
+      authConfigured = authConfigured && loadAccounts(env).size > 0;
+    } catch (error) {
+      if (!(error instanceof ConfigError)) throw error;
+      console.error(`[editorial-api] GET /health: ${error.message}`);
+      authConfigured = false;
+      authError = error.publicMessage;
+    }
     return json({
       status: 'ok',
       service: 'ai-portal-editorial-api',
       githubConfigured: Boolean(env.GITHUB_TOKEN && env.GITHUB_OWNER && env.GITHUB_REPO),
-      authConfigured: Boolean(env.SESSION_SECRET) && loadAccounts(env).size > 0,
+      authConfigured,
+      authError,
       personalAccounts: usesPersonalAccounts(env),
       timestamp: new Date().toISOString()
     }, 200, env.ALLOWED_ORIGIN);
@@ -167,6 +178,14 @@ export default {
       return await handle(request, env);
     } catch (error) {
       const status = Number((error as any)?.status) || 500;
+      const where = `${request.method} ${new URL(request.url).pathname}`;
+      if (error instanceof ConfigError) {
+        console.error(`[editorial-api] ${where} -> ${status} configuration error: ${error.message}`);
+        return json({ error: `${error.publicMessage} Details are in the Worker logs.` }, status, env.ALLOWED_ORIGIN || '*');
+      }
+      if (status >= 500) {
+        console.error(`[editorial-api] ${where} -> ${status}:`, error instanceof Error ? (error.stack || error.message) : error);
+      }
       const message = status >= 500 ? 'Editorial API request failed. Check Worker logs.' : (error as Error).message;
       return json({ error: message }, status, env.ALLOWED_ORIGIN || '*');
     }
