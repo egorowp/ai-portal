@@ -13,7 +13,7 @@
     "GitHub",
     "Образование"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-19T10:47:13.001394+00:00",
   "summary": "AI-ML-Core-Foundations — это открытый образовательный репозиторий на GitHub, созданный для изучения основ искусственного интеллекта и машинного обучения. Проект охватывает базовые алгоритмы, математические основы и практические реализации, помогая перейти от теории к реальным задачам.",
   "content": {
@@ -43,10 +43,18 @@
         "actor_name": "Val",
         "timestamp": "2026-12-19T12:54:53.701Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-19T12:55:33.290Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "gemini",
   "ai_model": "gemini-3.8-flash",
-  "generated_at": "2026-12-19T10:47:25.802517+00:00"
+  "generated_at": "2026-12-19T10:47:25.802517+00:00",
+  "site_published_at": "2026-12-19T12:55:33.290Z"
 }
