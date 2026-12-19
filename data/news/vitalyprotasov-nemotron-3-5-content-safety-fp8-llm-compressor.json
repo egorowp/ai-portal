@@ -14,7 +14,7 @@
     "Compression",
     "Nemotron"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-10T20:54:08.374475+00:00",
   "summary": "Nemotron‑3.5‑Content‑Safety‑FP8‑LLM‑Compressor — компрессированная версия модели Nemotron‑3.5, оптимизированная для обеспечения безопасности контента и использующая 8‑битную (FP8) квантовку для уменьшения размера и ускорения вывода.",
   "content": {
@@ -44,10 +44,18 @@
         "actor_name": "Val",
         "timestamp": "2026-12-19T12:55:55.251Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-19T12:56:46.007Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",
-  "generated_at": "2026-12-17T11:42:48.601546+00:00"
+  "generated_at": "2026-12-17T11:42:48.601546+00:00",
+  "site_published_at": "2026-12-19T12:56:46.007Z"
 }
