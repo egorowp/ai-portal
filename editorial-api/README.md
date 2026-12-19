@@ -49,9 +49,14 @@ Combine the entries into one JSON object and store it as a secret:
 }
 ```
 
+Save the JSON to a file and upload it from that file, then delete the file. Do not paste multi-line JSON at the wrangler prompt: it is cut at the first line break.
+
 ```powershell
-npx wrangler secret put EDITOR_ACCOUNTS
+Get-Content accounts.json -Raw | npx wrangler secret put EDITOR_ACCOUNTS
+Remove-Item accounts.json
 ```
+
+If the secret is malformed, sign-in answers 503 "the editor accounts configuration (EDITOR_ACCOUNTS) is invalid", and `/health` reports `authConfigured: false` with `authError`. The exact reason (invalid JSON, truncated value, a bad login or hash) is written to the Worker log; watch it with `npx wrangler tail`. Entries that are invalid are skipped with a warning in the same log.
 
 To remove an editor, delete their entry and update the secret: their open sessions stop working immediately. To change a password, generate a new hash for the same login.
 
