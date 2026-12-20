@@ -1,0 +1,20 @@
+{
+  "id": "d743533157786d00",
+  "slug": "nexu-io-opentv",
+  "title": "nexu-io/opentv",
+  "url": "https://github.com/nexu-io/opentv",
+  "source": "GitHub",
+  "published_at": "2026-12-14T16:35:31Z",
+  "description": "🎬 Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows. 🤖 Built for 20+ coding agents (Claude Code, Codex, DeepSeek) with $0 local & 1/10-cost models. 🌍 Ship 1M-view & $100K dramas on ReelShort, DramaBox, ShortMax, PineDrama, 红果 & TikTok. Темы: agent-skills, ai-agents, ai-video, claude-code, codex, deepseek, deepseek-harness, dramabox. Язык: TypeScript.",
+  "tags": [
+    "open-source",
+    "GitHub",
+    "AI"
+  ],
+  "status": "review",
+  "created_at": "2026-12-20T10:50:31.985328+00:00",
+  "signals": {
+    "stars": 1676,
+    "forks": 355
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "7c5ebfb95ca27fab",
+  "slug": "erkamyaman-sleepytoken",
+  "title": "erkamyaman/sleepytoken",
+  "url": "https://github.com/erkamyaman/sleepytoken",
+  "source": "GitHub",
+  "published_at": "2026-12-08T11:07:44Z",
+  "description": "Spends your leftover AI tokens while you sleep, turning the ideas in your notes into projects. Темы: ai, ai-agents, automation, claude-code, cli, codex, coding-agents, gemini-cli. Язык: Rust.",
+  "tags": [
+    "open-source",
+    "GitHub",
+    "AI"
+  ],
+  "status": "review",
+  "created_at": "2026-12-20T10:50:31.985275+00:00",
+  "signals": {
+    "stars": 2297,
+    "forks": 217
+  }
+}

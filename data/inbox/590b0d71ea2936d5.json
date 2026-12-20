@@ -1,0 +1,15 @@
+{
+  "id": "590b0d71ea2936d5",
+  "slug": "on-post-hoc-dimensionality-reduction-of-text-embeddings",
+  "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
+  "url": "http://arxiv.org/abs/2612.29450v1",
+  "source": "arXiv",
+  "published_at": "2026-12-17T18:59:59Z",
+  "description": "Text embeddings are a core representation in modern NLP, supporting tasks such as retrieval, clustering, classification, and semantic search. However, embeddings often have hundreds or thousands of dimensions, creating substantial storage and efficiency challenges at scale. In this work, we present a systematic study of post-hoc dimensionality reduction methods across multiple modern embedding backbones, compression ratios, and downstream tasks. As an additional contribution, we introduce GeoPres, a simple and flexible dimensionality reduction method that explicitly preserves spatial geometry in the form of a linear map directly trained to preserve pairwise distances. Our experiments yield both coarse and fine-grained empirical profiles of different post-hoc dimensionality reductions, highlighting their tradeoffs, and shedding light on which tasks are overall more favorable to compressed embeddings. Specifically, we find that our simple method statistically significantly outperforms the others, on average, including in comparisons against more costly and complex non-post-hoc methods. Overall, our study allows to derive practical recommendations for selecting efficient post-hoc dime",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-20T10:50:30.559623+00:00"
+}

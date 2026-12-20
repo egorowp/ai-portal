@@ -1,0 +1,19 @@
+{
+  "id": "65688dee35e81288",
+  "slug": "loyalai-loyal-6gb",
+  "title": "LoyalAI/loyal-6gb",
+  "url": "https://huggingface.co/LoyalAI/loyal-6gb",
+  "source": "Hugging Face",
+  "published_at": "2026-12-16T02:51:33.000Z",
+  "description": "Задача: text-generation. Библиотека: gguf. Статистика Hugging Face: загрузок: 265439, лайков: 589. Теги: gguf, loyal, ternary, conversational, tool-use, reasoning, text-generation, endpoints_compatible.",
+  "tags": [
+    "models",
+    "Hugging Face"
+  ],
+  "status": "review",
+  "created_at": "2026-12-20T10:50:32.049881+00:00",
+  "signals": {
+    "likes": 589,
+    "downloads": 265439
+  }
+}
