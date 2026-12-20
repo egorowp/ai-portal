@@ -70,3 +70,17 @@ jobs:
             echo "Could not push generated content after 4 attempts" >&2
             exit 1
           fi
+      - name: Notify editors
+        if: success()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_NOTIFY_ALWAYS: ${{ vars.TELEGRAM_NOTIFY_ALWAYS }}
+        run: python -m agent.report
+      - name: Notify editors about a failed run
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python -m agent.report --failed

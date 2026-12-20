@@ -1,6 +1,6 @@
 import { authenticatePassword, ConfigError, loadAccounts, requireEditor, usesPersonalAccounts, verifySession } from './auth';
 import { getCommitHistory, getFile, getFileAtCommit, listArticles, saveFile } from './github';
-import { addEvent, applyEditableFields, ensureReview } from './review';
+import { addEvent, applyEditableFields, ensureReview, rejectReason } from './review';
 import type { Article, Env } from './types';
 
 function json(data: unknown, status = 200, origin = '*'): Response {
@@ -146,9 +146,10 @@ async function handle(request: Request, env: Env): Promise<Response> {
       if (!['review', 'revision'].includes(article.status)) return json({ error: `Cannot ${action} an article with status ${article.status}.` }, 409, env.ALLOWED_ORIGIN);
       if (body.article) applyEditableFields(article, body.article);
       const comment = safeComment(body.comment || '');
-      if ((action === 'reject' || action === 'revision') && !comment) return json({ error: 'A comment is required for rejection or revision.' }, 422, env.ALLOWED_ORIGIN);
+      if (action === 'revision' && !comment) return json({ error: 'A comment is required for revision.' }, 422, env.ALLOWED_ORIGIN);
+      const reason = action === 'reject' ? rejectReason(body.reason, comment) : undefined;
       const nextStatus = action === 'approve' ? 'approved' : action === 'revision' ? 'revision' : 'rejected';
-      addEvent(article, action!, nextStatus, actor, comment);
+      addEvent(article, action!, nextStatus, actor, comment, reason);
       const saved = await saveFile(env, filename, article, file.sha, `editorial: ${action} ${article.slug} by ${actor.login}`, actor);
       return json({ ok: true, status: nextStatus, commit: saved.commit, sha: saved.sha }, 200, env.ALLOWED_ORIGIN);
     }
