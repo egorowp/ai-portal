@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import hashlib
 import time
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -61,11 +62,11 @@ def stable_id(url: str) -> str:
     return hashlib.sha256(url.strip().lower().encode()).hexdigest()[:16]
 
 
-def item(title, url, source, description="", published_at=None, tags=None):
+def item(title, url, source, description="", published_at=None, tags=None, signals=None):
     url = (url or "").strip()
     if not url:
         return None
-    return {
+    entry = {
         "id": stable_id(url),
         "slug": re.sub(r"[^a-z0-9-]+", "-", (title or "item").lower()).strip("-")[:70] or stable_id(url),
         "title": clean_text(title, 240) or "Без названия",
@@ -77,6 +78,11 @@ def item(title, url, source, description="", published_at=None, tags=None):
         "status": "review",
         "created_at": datetime.now(timezone.utc).isoformat()
     }
+    clean_signals = {key: value for key, value in (signals or {}).items()
+                     if isinstance(value, int) and not isinstance(value, bool)}
+    if clean_signals:
+        entry["signals"] = clean_signals
+    return entry
 
 
 # Placeholder descriptions written by older collector versions carry no
@@ -95,6 +101,83 @@ def is_low_information(entry: dict) -> bool:
     if description.lower() in LOW_INFORMATION_DESCRIPTIONS:
         return True
     return len(description) < env_int("INBOX_MIN_DESCRIPTION_CHARS", 60)
+
+
+# Signs of personal, coursework or pirated repositories and models. Editors
+# rejected these as "personal, not interesting"; they never make good news.
+# Word boundaries treat "_" as a separator, so "AI_For_Business_Portfolio" matches.
+_B, _E = r"(?<![a-z0-9])", r"(?![a-z0-9])"
+JUNK_PATTERNS = [re.compile(pattern.replace("<", _B).replace(">", _E), re.IGNORECASE) for pattern in (
+    r"<portfolio>",
+    r"<home ?works?>", r"<hw\d*>", r"<assignments?>", r"<coursework>",
+    r"<lab (?:tasks?|works?|assignments?)>", r"<practicum>", r"<final project>",
+    r"<(?:for|of|in) (?:our|the|my|a)? ?[\w&'’ ]{0,60}(?:course|class)>", r"<class [xvi]+>",
+    r"<mata kuliah>", r"<unidade curricular>",
+    r"<my (?:bs |learning |ai |ml |programming )?journey>", r"<learning journey>",
+    r"<about me>", r"<hi,? i'?m>", r"<profile readme>", r"<github profile>", r"<intro readme>",
+    r"<personal (?:website|projects?)>",
+    r"<(?:undergraduate|graduate|cse|cs|it)? ?student>", r"<b\.?tech>", r"<semester>",
+    r"<class for the>", r"<taught by>", r"<thesis>",
+    r"<crack(?:ed)?>", r"<keygen>", r"<activator>", r"<license key>", r"<free download>",
+)]
+# University course codes such as CSA1702, CS3703, IST 343. Case-sensitive;
+# years and hardware or standard names (RTX 4090, ISO 9001) are not codes.
+COURSE_CODE = re.compile(
+    r"(?<![A-Za-z0-9])(?!(?:RTX|GTX|ISO|RFC|CVE|IEEE|GPT|MI|RX)[- ]?\d)[A-Z]{2,4}[- ]?"
+    r"(?!(?:19|20)\d\d(?!\d))\d{3,4}(?![A-Za-z0-9])"
+)
+JUNK_CHECKED_SOURCES = {"GitHub", "Hugging Face"}
+# Profile README repositories are named after their owner; popular projects
+# such as org/org are kept.
+PROFILE_REPO_MAX_STARS = 200
+
+
+def is_junk(entry: dict) -> bool:
+    """Return True for personal, coursework or pirated repositories and models."""
+    if entry.get("source") not in JUNK_CHECKED_SOURCES:
+        return False
+    title = entry.get("title") or ""
+    owner, _, name = title.partition("/")
+    if entry.get("source") == "GitHub":
+        lowered = name.lower()
+        stars = (entry.get("signals") or {}).get("stars") or 0
+        if lowered and lowered == owner.lower() and stars < PROFILE_REPO_MAX_STARS:
+            return True
+        if lowered.endswith(".github.io") or re.search(r"(?:^|[-_])free(?:[-_]20\d\d)?$", lowered):
+            return True
+    text = f"{name or title} {entry.get('description') or ''}"
+    return bool(COURSE_CODE.search(text)) or any(pattern.search(text) for pattern in JUNK_PATTERNS)
+
+
+# The Hacker News search also returns stories that are not about AI, so their
+# title or text must mention it. arXiv is collected by AI categories instead.
+AI_KEYWORDS = re.compile(
+    r"(?<![a-z0-9])(?:ai|a\.i\.|agi|llms?|gpts?|chatgpt|claude|gemini|openai|anthropic|deepmind|mistral|"
+    r"llama|qwen|deepseek|copilot|agents?|agentic|mcp|rag|neural|nnue|machine learning|deep learning|"
+    r"reinforcement learning|transformers?|diffusion|inference|embeddings?|fine-?tun\w*|"
+    r"prompts?|pytorch|tensorflow|language models?|vision models?|foundation models?|"
+    r"multimodal|computer vision|nlp|generative|artificial intelligence|tokens?)(?![a-z0-9])",
+    re.IGNORECASE,
+)
+RELEVANCE_CHECKED_SOURCES = {"Hacker News"}
+
+
+def is_off_topic(entry: dict) -> bool:
+    """Return True when a Hacker News story is not about AI."""
+    if entry.get("source") not in RELEVANCE_CHECKED_SOURCES:
+        return False
+    text = f"{entry.get('title') or ''} {entry.get('description') or ''}"
+    return not AI_KEYWORDS.search(text)
+
+
+# Sources whose collectors record a popularity signal. Cards from these sources
+# without "signals" were collected by the old collectors (any repository with
+# 5 stars, Hugging Face name search) and are almost all personal projects.
+SIGNAL_REQUIRED_SOURCES = {"GitHub", "Hugging Face"}
+
+
+def is_legacy_card(entry: dict) -> bool:
+    return entry.get("source") in SIGNAL_REQUIRED_SOURCES and not entry.get("signals")
 
 
 def parse_timestamp(value) -> datetime | None:
@@ -123,6 +206,57 @@ def newest_first(entries: list[dict]) -> list[dict]:
     return sorted(entries, key=lambda entry: freshness(entry) or oldest, reverse=True)
 
 
+# Popularity signal per source and the value that counts as "very popular".
+POPULARITY_SIGNALS = {
+    "Hacker News": ("points", 500),
+    "GitHub": ("stars", 5000),
+    "Hugging Face": ("likes", 500),
+}
+# Used when a source has no popularity signal (arXiv) or an old card lacks it.
+DEFAULT_POPULARITY = 0.3
+
+
+def popularity(entry: dict) -> float:
+    """Return 0..1 on a log scale from the source's own popularity signal."""
+    key, very_popular = POPULARITY_SIGNALS.get(entry.get("source"), (None, 0))
+    value = (entry.get("signals") or {}).get(key) if key else None
+    if not isinstance(value, int) or value < 0:
+        return DEFAULT_POPULARITY
+    return min(1.0, math.log10(value + 1) / math.log10(very_popular + 1))
+
+
+def priority(entry: dict, now: datetime) -> float:
+    """Score a queued item: half freshness, half popularity."""
+    half_life_hours = env_float("INBOX_FRESHNESS_HALF_LIFE_HOURS", 48.0, minimum=1.0)
+    moment = freshness(entry)
+    if moment is None:
+        fresh = 0.0
+    else:
+        age_hours = max(0.0, (now - moment).total_seconds() / 3600)
+        fresh = 0.5 ** (age_hours / half_life_hours)
+    return 0.5 * fresh + 0.5 * popularity(entry)
+
+
+def rank_queue(entries: list[dict], now: datetime | None = None) -> list[dict]:
+    """Order the queue by priority while alternating sources.
+
+    Each source is sorted by priority, then sources take turns, the source
+    with the best item going first. The daily generation budget is small, so
+    without the turns a single busy source (arXiv, GitHub) would take it all.
+    """
+    now = now or datetime.now(timezone.utc)
+    by_source: dict[str, list[dict]] = {}
+    for entry in entries:
+        by_source.setdefault(entry.get("source") or "", []).append(entry)
+    groups = [sorted(group, key=lambda entry: priority(entry, now), reverse=True)
+              for group in by_source.values()]
+    groups.sort(key=lambda group: priority(group[0], now), reverse=True)
+    ranked = []
+    for index in range(max((len(group) for group in groups), default=0)):
+        ranked.extend(group[index] for group in groups if index < len(group))
+    return ranked
+
+
 def collect_hn(limit, source_cfg):
     query = quote(source_cfg.get("query") or "AI OR LLM")
     min_points = env_int("HN_MIN_POINTS", int(source_cfg.get("min_points", 20)))
@@ -134,14 +268,21 @@ def collect_hn(limit, source_cfg):
     for hit in data.get("hits", []):
         url = hit.get("url") or f"https://news.ycombinator.com/item?id={hit.get('objectID')}"
         obj = item(hit.get("title"), url, "Hacker News", hit.get("story_text") or "",
-                   hit.get("created_at"), ["AI", "Hacker News"])
+                   hit.get("created_at"), ["AI", "Hacker News"],
+                   {"points": hit.get("points"), "comments": hit.get("num_comments")})
         if obj: out.append(obj)
     return out
 
 
+DEFAULT_ARXIV_CATEGORIES = ["cs.AI", "cs.CL", "cs.LG", "cs.CV"]
+
+
 def collect_arxiv(limit, source_cfg):
-    query = quote(source_cfg.get("query") or "artificial intelligence")
-    xml = get_text(f"https://export.arxiv.org/api/query?search_query=all:{query}&start=0&max_results={limit}&sortBy=submittedDate&sortOrder=descending")
+    # A free-text "all:" search matched any paper mentioning machine learning,
+    # astronomy included; arXiv categories are precise.
+    categories = source_cfg.get("categories") or DEFAULT_ARXIV_CATEGORIES
+    query = quote(" OR ".join(f"cat:{category}" for category in categories))
+    xml = get_text(f"https://export.arxiv.org/api/query?search_query={query}&start=0&max_results={limit}&sortBy=submittedDate&sortOrder=descending")
     import xml.etree.ElementTree as ET
     ns = {"a": "http://www.w3.org/2005/Atom"}
     root = ET.fromstring(xml)
@@ -156,15 +297,45 @@ def collect_arxiv(limit, source_cfg):
     return out
 
 
+DEFAULT_GITHUB_TOPICS = ["llm", "ai-agents", "machine-learning", "generative-ai"]
+
+
 def collect_github(limit, source_cfg):
-    min_stars = env_int("GITHUB_MIN_STARS", int(source_cfg.get("min_stars", 5)))
-    query = quote(f"{source_cfg.get('query') or 'artificial intelligence'} stars:>={min_stars}")
-    data = get_json(f"https://api.github.com/search/repositories?q={query}&sort=updated&order=desc&per_page={limit}")
+    """Collect new repositories that quickly gained stars in AI topics.
+
+    GitHub search cannot OR topic qualifiers, so each topic is one request.
+    Repositories are ranked by stars across topics.
+    """
+    min_stars = env_int("GITHUB_MIN_STARS", int(source_cfg.get("min_stars", 50)))
+    days = env_int("GITHUB_CREATED_WITHIN_DAYS", int(source_cfg.get("created_within_days", 14)), minimum=1)
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).date().isoformat()
+    topics = source_cfg.get("topics") or DEFAULT_GITHUB_TOPICS
+    repos: dict[str, dict] = {}
+    errors = []
+    for topic in topics:
+        query = quote(f"topic:{topic} stars:>={min_stars} created:>={since}")
+        try:
+            data = get_json(f"https://api.github.com/search/repositories?q={query}&sort=stars&order=desc&per_page={limit}")
+        except (HTTPError, URLError, TimeoutError, ValueError) as exc:
+            errors.append(exc)
+            continue
+        for repo in data.get("items", []):
+            if repo.get("html_url") and not repo.get("fork") and not repo.get("archived"):
+                repos[repo["html_url"]] = repo
+    if errors and not repos:
+        raise errors[0]
+    top = sorted(repos.values(), key=lambda repo: repo.get("stargazers_count") or 0, reverse=True)[:limit]
     out = []
-    for repo in data.get("items", []):
+    for repo in top:
+        description = repo.get("description") or ""
+        if repo.get("topics"):
+            description = f"{description} Темы: {', '.join(repo['topics'][:8])}."
+        if repo.get("language"):
+            description = f"{description} Язык: {repo['language']}."
         obj = item(repo.get("full_name"), repo.get("html_url"), "GitHub",
-                   repo.get("description") or "", repo.get("updated_at"),
-                   ["open-source", "GitHub", "AI"])
+                   description.strip(), repo.get("created_at"),
+                   ["open-source", "GitHub", "AI"],
+                   {"stars": repo.get("stargazers_count"), "forks": repo.get("forks_count")})
         if obj: out.append(obj)
     return out
 
@@ -190,17 +361,33 @@ def describe_hf_model(model: dict) -> str:
 
 
 def collect_huggingface(limit, source_cfg):
-    query = quote(source_cfg.get("query") or "llm")
-    sort = quote(source_cfg.get("sort") or "trendingScore")
-    data = get_json(f"https://huggingface.co/api/models?search={query}&sort={sort}&direction=-1&limit={limit}")
+    """Collect trending models with enough community interest.
+
+    A name search such as "llm" mostly returns personal fine-tunes, so by
+    default the whole trending list is used and filtered by likes.
+    """
+    params = [f"sort={quote(source_cfg.get('sort') or 'trendingScore')}", "direction=-1",
+              f"limit={max(limit * 3, limit)}"]
+    if source_cfg.get("query"):
+        params.append(f"search={quote(source_cfg['query'])}")
+    if source_cfg.get("pipeline_tag"):
+        params.append(f"pipeline_tag={quote(source_cfg['pipeline_tag'])}")
+    min_likes = env_int("HF_MIN_LIKES", int(source_cfg.get("min_likes", 20)))
+    data = get_json("https://huggingface.co/api/models?" + "&".join(params))
     out = []
     for model in data:
         model_id = model.get("modelId") or model.get("id")
         if not model_id: continue
+        likes = model.get("likes")
+        if not isinstance(likes, int) or likes < min_likes:
+            continue
         obj = item(model_id, f"https://huggingface.co/{model_id}", "Hugging Face",
-                   describe_hf_model(model), model.get("lastModified") or model.get("createdAt"),
-                   ["models", "Hugging Face"])
+                   describe_hf_model(model), model.get("createdAt") or model.get("lastModified"),
+                   ["models", "Hugging Face"],
+                   {"likes": likes, "downloads": model.get("downloads")})
         if obj: out.append(obj)
+        if len(out) >= limit:
+            break
     return out
 
 
@@ -269,9 +456,33 @@ def validate_generated_content(raw: str):
             "AI response field 'tags' must be a list of non-empty strings"
         )
 
+    fact_check = generated.get("fact_check", [])
+    if not isinstance(fact_check, list) or not all(
+        isinstance(claim, str) and claim.strip() for claim in fact_check
+    ):
+        raise ValueError(
+            "AI response field 'fact_check' must be a list of non-empty strings"
+        )
+    generated["fact_check"] = [claim.strip() for claim in fact_check]
+
+    worth = generated.get("worth_publishing", True)
+    if not isinstance(worth, bool):
+        raise ValueError("AI response field 'worth_publishing' must be true or false")
+    generated["worth_publishing"] = worth
+    skip_reason = generated.get("skip_reason") or ""
+    generated["skip_reason"] = skip_reason.strip() if isinstance(skip_reason, str) else ""
+
     return generated
 
 
+
+
+PROMPT_SOURCE_FIELDS = ("title", "url", "source", "published_at", "description", "signals")
+
+
+def source_for_prompt(source_item: dict) -> dict:
+    """Only the source material itself: no queue or retry bookkeeping."""
+    return {key: source_item[key] for key in PROMPT_SOURCE_FIELDS if source_item.get(key)}
 
 
 def generate_content(manager: AIProviderManager, source_item):
@@ -297,9 +508,24 @@ def generate_content(manager: AIProviderManager, source_item):
    - практическое применение;
    - отделяй подтверждённые факты от предположений.
 5. tags — массив коротких тематических тегов на русском или английском языке.
+6. fact_check — массив утверждений из твоего текста, которые редактор должен
+   проверить по первоисточнику перед публикацией: цифры, сравнения с другими
+   моделями и продуктами, заявления о первенстве или качестве, названия
+   организаций. Каждое утверждение — одна короткая строка. Если проверять
+   нечего, верни пустой массив.
+7. worth_publishing — true или false. Верни false, если материал не интересен
+   читателям портала: личный или учебный проект, портфолио, домашнее задание,
+   копия чужой модели без изменений, реклама, пиратское ПО, или если в
+   источнике нет содержательной информации.
+8. skip_reason — если worth_publishing = false, коротко объясни почему
+   на русском языке; иначе пустая строка.
 
 ТРЕБОВАНИЯ К ДОСТОВЕРНОСТИ:
 
+- Опирайся только на title и description первоисточника ниже.
+  Всё, чего там нет, считается неподтверждённым.
+- Объём материала соответствует объёму источника: если описание
+  короткое, версии тоже короткие. Не растягивай текст общими словами.
 - Не добавляй неподтверждённые факты.
 - Не выдумывай цитаты, результаты исследований и характеристики.
 - Если данных недостаточно, прямо укажи это.
@@ -319,7 +545,10 @@ def generate_content(manager: AIProviderManager, source_item):
   "kids": "Материал для школьников",
   "general": "Материал для широкой аудитории",
   "pro": "Технический материал",
-  "tags": ["AI", "LLM"]
+  "tags": ["AI", "LLM"],
+  "fact_check": ["Утверждение для проверки"],
+  "worth_publishing": true,
+  "skip_reason": ""
 }}
 
 ОГРАНИЧЕНИЯ:
@@ -329,7 +558,7 @@ def generate_content(manager: AIProviderManager, source_item):
 - Не используй блоки ```json.
 - Не добавляй пояснения до или после JSON.
 - Не возвращай несколько JSON-объектов.
-- Все пять обязательных ключей должны присутствовать.
+- Все восемь ключей должны присутствовать.
 - Все текстовые значения должны быть строками.
 - tags должен быть массивом строк.
 - Используй двойные кавычки.
@@ -337,7 +566,7 @@ def generate_content(manager: AIProviderManager, source_item):
 
 Метаданные первоисточника:
 
-{json.dumps(source_item, ensure_ascii=False)}
+{json.dumps(source_for_prompt(source_item), ensure_ascii=False)}
 """
 
     result = manager.generate(
@@ -385,7 +614,9 @@ def load_inbox_items(existing_urls: set[str]) -> tuple[list[dict], set[str]]:
             entry = json.loads(path.read_text(encoding="utf-8"))
             if not isinstance(entry, dict) or not isinstance(entry.get("url"), str):
                 continue
-            if entry["url"] in existing_urls or is_stale(entry, now) or is_low_information(entry):
+            if (entry["url"] in existing_urls or is_stale(entry, now)
+                    or is_low_information(entry) or is_junk(entry) or is_legacy_card(entry)
+                    or is_off_topic(entry)):
                 path.unlink()
                 pruned += 1
                 continue
@@ -407,8 +638,8 @@ def load_inbox_items(existing_urls: set[str]) -> tuple[list[dict], set[str]]:
         except (OSError, ValueError, TypeError) as exc:
             print(f"[WARN] inbox item {path.name}: cannot read: {exc}")
     if pruned:
-        print(f"[INFO] inbox: removed {pruned} stale, low-information or already generated items")
-    return newest_first(pending), queued_urls
+        print(f"[INFO] inbox: removed {pruned} stale, low-information, junk, legacy, off-topic or already generated items")
+    return rank_queue(pending, now), queued_urls
 
 
 def env_int_value(value, default: int) -> int:
@@ -476,7 +707,7 @@ def main():
     for entry in collected:
         if entry["url"] in seen_urls:
             continue
-        if is_stale(entry, now) or is_low_information(entry):
+        if is_stale(entry, now) or is_low_information(entry) or is_junk(entry) or is_off_topic(entry):
             skipped += 1
             continue
         new_items.append(entry)
@@ -488,11 +719,12 @@ def main():
         save_json(INBOX, source_item["id"], source_item)
 
     if skipped:
-        print(f"[INFO] skipped {skipped} new items: too old or too little source text")
+        print(f"[INFO] skipped {skipped} new items: too old, too little source text, junk or off-topic")
 
-    # Freshest material first: the daily generation budget is much smaller than
-    # the number of collected items, so order decides what gets published.
-    work_items = newest_first(inbox_items + new_items)
+    # The daily generation budget is much smaller than the number of collected
+    # items, so the order decides what gets written: fresh and popular first,
+    # sources taking turns.
+    work_items = rank_queue(inbox_items + new_items, now)
     manager = AIProviderManager()
     print(
         f"Collected {len(collected)}; retryable inbox {len(inbox_items)}; "
@@ -500,6 +732,7 @@ def main():
     )
 
     generated_count = 0
+    skipped_by_model = 0
     try:
         if not manager.providers:
             print("[INFO] no AI providers configured; collected items were saved to data/inbox")
@@ -510,6 +743,20 @@ def main():
 
             try:
                 generated, result = generate_content(manager, source_item)
+                generated_count += 1
+                if not generated["worth_publishing"]:
+                    # The model judged the source not worth an article. Drop it
+                    # from the queue instead of sending editors an empty piece.
+                    inbox_path = INBOX / f"{source_item['id']}.json"
+                    if inbox_path.exists():
+                        inbox_path.unlink()
+                    skipped_by_model += 1
+                    print(
+                        f"[SKIP] {source_item['id']}: model judged it not worth publishing: "
+                        f"{generated['skip_reason'] or 'no reason given'}"
+                    )
+                    time.sleep(DELAY_BETWEEN)
+                    continue
                 source_item["summary"] = generated["summary"]
                 source_item["content"] = {
                     "kids": generated["kids"],
@@ -517,6 +764,7 @@ def main():
                     "pro": generated["pro"],
                 }
                 source_item["tags"] = generated["tags"] or source_item.get("tags", [])
+                source_item["fact_check"] = generated["fact_check"]
                 source_item["status"] = "review"
                 source_item["review"] = {
                     "assigned_to": None,
@@ -548,7 +796,6 @@ def main():
                 inbox_path = INBOX / f"{source_item['id']}.json"
                 if inbox_path.exists():
                     inbox_path.unlink()
-                generated_count += 1
                 print(
                     f"[OK] generation {source_item['id']}: provider={result.provider} "
                     f"model={result.model} saved to news ({generated_count}/{manager.max_generations})"
@@ -570,7 +817,8 @@ def main():
         manager.close()
 
     print(
-        f"Agent run complete. Generated {generated_count} items this run. "
+        f"Agent run complete. Generated {generated_count - skipped_by_model} items this run, "
+        f"{skipped_by_model} judged not worth publishing. "
         "Items remain in review until editorial approval."
     )
 

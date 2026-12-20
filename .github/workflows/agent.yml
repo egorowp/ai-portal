@@ -43,6 +43,9 @@ jobs:
           INBOX_MIN_DESCRIPTION_CHARS: ${{ vars.INBOX_MIN_DESCRIPTION_CHARS }}
           HN_MIN_POINTS: ${{ vars.HN_MIN_POINTS }}
           GITHUB_MIN_STARS: ${{ vars.GITHUB_MIN_STARS }}
+          GITHUB_CREATED_WITHIN_DAYS: ${{ vars.GITHUB_CREATED_WITHIN_DAYS }}
+          HF_MIN_LIKES: ${{ vars.HF_MIN_LIKES }}
+          INBOX_FRESHNESS_HALF_LIFE_HOURS: ${{ vars.INBOX_FRESHNESS_HALF_LIFE_HOURS }}
           LOG_LEVEL: INFO
         run: python -m agent.main
       - name: Commit generated content and inbox updates
