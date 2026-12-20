@@ -188,6 +188,18 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
     } catch (error) { showNotice((error as Error).message); }
   }
 
+  // Keys must match REJECT_REASONS in editorial-api/src/review.ts.
+  const REJECT_REASONS: Record<string, string> = {
+    personal: 'Личный или учебный проект',
+    empty: 'Нет содержания',
+    off_topic: 'Не про ИИ',
+    not_interesting: 'Неинтересно читателям',
+    duplicate: 'Дубль',
+    factual: 'Фактические ошибки',
+    spam: 'Реклама или пиратство',
+    other: 'Другое',
+  };
+
   function factCheckBlock(a: Article) {
     const claims = Array.isArray(a.fact_check) ? a.fact_check.filter(claim => typeof claim === 'string' && claim.trim()) : [];
     if (!claims.length) return '';
@@ -209,6 +221,7 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
       <div class="tab-panel active" data-panel="kids"><div class="field"><label for="content-kids">Версия для школьников</label><textarea id="content-kids">${escapeHtml(a.content?.kids || '')}</textarea></div></div>
       <div class="tab-panel" data-panel="general"><div class="field"><label for="content-general">Версия для широкой аудитории</label><textarea id="content-general">${escapeHtml(a.content?.general || '')}</textarea></div></div>
       <div class="tab-panel" data-panel="pro"><div class="field"><label for="content-pro">Техническая версия</label><textarea id="content-pro">${escapeHtml(a.content?.pro || '')}</textarea></div></div>
+      <div class="field"><label for="reject-reason">Причина отклонения</label><select id="reject-reason"><option value="">— выберите при отклонении —</option>${Object.entries(REJECT_REASONS).map(([key, label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select></div>
       <div class="field"><label for="review-comment">Комментарий редактора</label><textarea id="review-comment" class="comment" placeholder="Причина отклонения, замечания или комментарий к решению…"></textarea></div>
       <div class="actions"><button class="primary" id="save-draft">Сохранить</button><button class="success" id="approve">Одобрить</button><button class="warning" id="request-revision">На доработку</button><button class="danger" id="reject">Отклонить</button></div>
       <section class="history"><h3>История редакционных действий и Git-коммитов</h3><div id="history-list"><p class="muted">Загрузка истории…</p></div><div id="version-diff"></div></section>`;
@@ -250,11 +263,14 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
   async function decide(action: 'approve'|'revision'|'reject') {
     if (!selected) return;
     const comment = (document.querySelector<HTMLTextAreaElement>('#review-comment')!).value.trim();
-    if (action !== 'approve' && !comment) { showNotice('Для доработки или отклонения укажите комментарий.'); return; }
+    const reason = (document.querySelector<HTMLSelectElement>('#reject-reason')!).value;
+    if (action === 'revision' && !comment) { showNotice('Для доработки укажите комментарий.'); return; }
+    if (action === 'reject' && !reason) { showNotice('Выберите причину отклонения.'); return; }
+    if (action === 'reject' && reason === 'other' && !comment) { showNotice('Для причины «Другое» опишите её в комментарии.'); return; }
     const labels = { approve: 'Одобрить статью?', revision: 'Отправить статью на доработку?', reject: 'Отклонить статью?' };
     if (!window.confirm(labels[action])) return;
     try {
-      const data = await api(`/api/articles/${encodeURIComponent(selected.filename)}/${action}`, { method: 'POST', body: JSON.stringify({ sha: selected.sha, comment, article: collectArticle() }) });
+      const data = await api(`/api/articles/${encodeURIComponent(selected.filename)}/${action}`, { method: 'POST', body: JSON.stringify({ sha: selected.sha, comment, reason: action === 'reject' ? reason : undefined, article: collectArticle() }) });
       showNotice(`Решение сохранено: ${data.status}. Commit ${data.commit.slice(0,7)}`);
       selected = null; editorPanel.innerHTML = '<div class="empty-state"><h2>Решение сохранено</h2><p class="muted">Выберите следующий материал.</p></div>';
       await loadQueue();
@@ -269,7 +285,7 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
       const commits = data.commits || [];
       const node = editorPanel.querySelector<HTMLElement>('#history-list');
       if (!node) return;
-      const eventHtml = events.map((event: any) => `<div class="history-item"><strong>${escapeHtml(event.action)} → ${escapeHtml(event.status)}</strong><small>${escapeHtml(event.actor_name || event.actor)} · ${escapeHtml(date(event.timestamp))}</small><div>${escapeHtml(event.comment || '')}</div></div>`).join('');
+      const eventHtml = events.map((event: any) => `<div class="history-item"><strong>${escapeHtml(event.action)} → ${escapeHtml(event.status)}</strong><small>${escapeHtml(event.actor_name || event.actor)} · ${escapeHtml(date(event.timestamp))}</small>${event.reason ? `<div>Причина: ${escapeHtml(REJECT_REASONS[event.reason] || event.reason)}</div>` : ''}<div>${escapeHtml(event.comment || '')}</div></div>`).join('');
       const commitHtml = commits.map((commit: any) => `<div class="history-item"><strong>${escapeHtml(commit.message.split('\n')[0])}</strong><small>${escapeHtml(commit.author)} · ${escapeHtml(date(commit.date))} · ${escapeHtml(commit.sha.slice(0,7))}</small><a href="${escapeHtml(commit.url)}" target="_blank" rel="noopener noreferrer">Открыть commit ↗</a> <button data-diff="${escapeHtml(commit.sha)}">Сравнить с текущей</button> <button data-restore="${escapeHtml(commit.sha)}">Восстановить эту версию</button></div>`).join('');
       node.innerHTML = `${eventHtml || '<p class="muted">Редакционных решений пока нет.</p>'}<h3>Git history</h3>${commitHtml || '<p class="muted">Коммиты не найдены.</p>'}`;
       node.querySelectorAll<HTMLButtonElement>('[data-restore]').forEach(button => button.addEventListener('click', () => restoreVersion(button.dataset.restore!)));

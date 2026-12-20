@@ -32,6 +32,7 @@ export interface Article {
     comment?: string | null;
     revision?: number;
     history?: ReviewEvent[];
+    reject_reason?: string | null;
   };
   [key: string]: unknown;
 }
@@ -43,5 +44,7 @@ export interface ReviewEvent {
   actor_name?: string;
   timestamp: string;
   comment: string;
+  /** Rejection category, one of REJECT_REASONS in review.ts. */
+  reason?: string;
   commit?: string;
 }

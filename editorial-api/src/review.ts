@@ -1,5 +1,35 @@
 import type { Article, ReviewEvent } from './types';
 
+/**
+ * Rejection categories. The agent reads them from data/news to tune source
+ * filters, so keep the keys stable; labels are for people.
+ */
+export const REJECT_REASONS: Record<string, string> = {
+  personal: 'Личный или учебный проект',
+  empty: 'Нет содержания',
+  off_topic: 'Не про ИИ',
+  not_interesting: 'Неинтересно читателям',
+  duplicate: 'Дубль',
+  factual: 'Фактические ошибки',
+  spam: 'Реклама или пиратство',
+  other: 'Другое',
+};
+
+/** Validate a rejection reason; "other" and a missing reason need a comment. */
+export function rejectReason(value: unknown, comment: string): string | undefined {
+  if (value === undefined || value === null || value === '') {
+    if (!comment) throw Object.assign(new Error('Choose a rejection reason or write a comment.'), { status: 422 });
+    return undefined;
+  }
+  if (typeof value !== 'string' || !(value in REJECT_REASONS)) {
+    throw Object.assign(new Error('Unknown rejection reason'), { status: 422 });
+  }
+  if (value === 'other' && !comment) {
+    throw Object.assign(new Error('Describe the reason in the comment when choosing "other".'), { status: 422 });
+  }
+  return value;
+}
+
 const statuses = new Set(['review', 'revision', 'approved', 'rejected', 'published']);
 
 export function ensureReview(article: Article): Article {
@@ -35,9 +65,10 @@ export function applyEditableFields(article: Article, input: any): Article {
   return article;
 }
 
-export function addEvent(article: Article, action: string, status: string, actor: { login: string; name: string }, comment = ''): void {
+export function addEvent(article: Article, action: string, status: string, actor: { login: string; name: string }, comment = '', reason?: string): void {
   ensureReview(article);
   const event: ReviewEvent = { action, status, actor: actor.login, actor_name: actor.name, timestamp: new Date().toISOString(), comment: comment.slice(0, 2000) };
+  if (reason) event.reason = reason;
   article.review!.history!.push(event);
   article.review!.history = article.review!.history!.slice(-100);
   if (['approve', 'revision', 'reject'].includes(action)) {
@@ -46,6 +77,7 @@ export function addEvent(article: Article, action: string, status: string, actor
     article.review!.decision = action;
   }
   article.review!.comment = event.comment;
+  if (action === 'reject') article.review!.reject_reason = reason ?? null;
   article.review!.revision = (article.review!.revision || 0) + 1;
   article.status = status as Article['status'];
 }
