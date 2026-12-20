@@ -10,19 +10,30 @@
     {
       "id": "arxiv",
       "enabled": true,
-      "query": "artificial intelligence OR machine learning"
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG",
+        "cs.CV"
+      ]
     },
     {
       "id": "github",
       "enabled": true,
-      "query": "artificial intelligence",
-      "min_stars": 5
+      "min_stars": 50,
+      "topics": [
+        "llm",
+        "ai-agents",
+        "machine-learning",
+        "generative-ai"
+      ],
+      "created_within_days": 14
     },
     {
       "id": "huggingface",
       "enabled": true,
-      "query": "llm",
-      "sort": "trendingScore"
+      "sort": "trendingScore",
+      "min_likes": 20
     }
   ]
 }

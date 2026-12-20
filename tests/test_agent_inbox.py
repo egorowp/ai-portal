@@ -75,7 +75,7 @@ class InboxTests(unittest.TestCase):
             self.write(inbox, "empty", url="https://example.com/empty", source="GitHub",
                        description="", published_at=now.isoformat())
             self.write(inbox, "hn", url="https://example.com/hn", source="Hacker News",
-                       description="", published_at=now.isoformat())
+                       title="Show HN: an open-source AI agent", description="", published_at=now.isoformat())
             with patch.object(agent_main, "INBOX", inbox), patch.dict(
                 os.environ, {"INBOX_MAX_AGE_DAYS": "14"}, clear=False
             ):
