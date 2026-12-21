@@ -1,0 +1,15 @@
+{
+  "id": "522c825f2f7fc626",
+  "slug": "spatial-intelligence-foundations-architectures-methodologies-applicati",
+  "title": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
+  "url": "http://arxiv.org/abs/2612.31362v1",
+  "source": "arXiv",
+  "published_at": "2026-12-18T18:59:52Z",
+  "description": "The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex environments, is a foundational pillar on the path toward Artificial General Intelligence (AGI). From embodied perception to multimodal understanding and interactive world modeling, spatial intelligence spans a broad range of research domains and applications. This handbook offers a systematic and forward-looking overview of spatial intelligence, bridging insights across computer vision, natural language processing, 3D/4D modeling, robotics, and cognitive reasoning. We organize it into five parts. Part I motivates why spatial intelligence matters now, traces how the representation of space has evolved, and gives a working definition. Part II lays the groundwork in Spatially Aware Representation, where we study representations across single modalities (2D, 3D, 4D, language, audio, etc.) and their cross-modal alignment. Part III follows the full pipeline from Perception to Generation, including perception (e.g., detection, segmentation), reasoning (e.g., symbolic, geometric, LLM-driven), and generation (e.g., scene, video, world synthesis). Part IV turns to Applicat",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-21T12:59:05.811996+00:00"
+}

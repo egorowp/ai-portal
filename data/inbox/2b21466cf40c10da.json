@@ -1,0 +1,20 @@
+{
+  "id": "2b21466cf40c10da",
+  "slug": "o2eg-prompt-and-agent-engineering",
+  "title": "O2eg/prompt-and-agent-engineering",
+  "url": "https://github.com/O2eg/prompt-and-agent-engineering",
+  "source": "GitHub",
+  "published_at": "2026-12-10T21:52:25Z",
+  "description": "A practical guide to prompt engineering and agentic software development, from writing and evaluating prompts to guiding coding agents with specs, project instructions, and code review. Темы: agent-skills, agentic-coding, ai-agents, code-review, context-engineering, large-language-models, llm-evaluation, prompt-engineering. Язык: Python.",
+  "tags": [
+    "open-source",
+    "GitHub",
+    "AI"
+  ],
+  "status": "review",
+  "created_at": "2026-12-21T12:59:07.502638+00:00",
+  "signals": {
+    "stars": 1241,
+    "forks": 14
+  }
+}
