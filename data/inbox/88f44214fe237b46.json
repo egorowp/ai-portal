@@ -1,0 +1,15 @@
+{
+  "id": "88f44214fe237b46",
+  "slug": "omegaloop-towards-scalable-deep-looping-in-language-models",
+  "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
+  "url": "http://arxiv.org/abs/2612.35519v1",
+  "source": "arXiv",
+  "published_at": "2026-12-21T18:59:27Z",
+  "description": "Looped Transformers increase the effective depth of large language models (LLMs) without adding parameters. Although prior work has shown promising results, loop depth (i.e., the number of iterations) has not yet proven to be a reliable and efficient scaling axis for LLMs. Controlled studies show that gains from additional loops diminish rapidly, whereas decoding latency grows roughly linearly with loop depth. For looping to scale efficiently, each additional loop should reliably improve accuracy without incurring excessive latency. To address these challenges, we introduce OmegaLoop, a unified recipe for training looped LLMs. OmegaLoop is built on the insight that intermediate states across loops can not only lay the foundation for progressively accurate predictions, but also be reused to accelerate decoding. To support incremental refinement across loops while keeping cross-loop transitions lightweight for decoding acceleration, we propose Cross-Loop Residual (CLR) updates, which extend standard pre-norm residuals across loops via an identity residual stream. We complement CLR with a Stochastic Loop Training strategy that distributes supervision across all loop depths within each",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-22T12:42:22.562682+00:00"
+}

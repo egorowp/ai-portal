@@ -1,0 +1,15 @@
+{
+  "id": "7a7e612b5e544481",
+  "slug": "states-before-pixels-large-scale-text-to-video-generation-in-represent",
+  "title": "States Before Pixels: Large-scale Text-to-Video Generation in Representation Space",
+  "url": "http://arxiv.org/abs/2612.35523v1",
+  "source": "arXiv",
+  "published_at": "2026-12-21T18:59:51Z",
+  "description": "Video representations learned by vision foundation models encode scene semantics and dynamics as spatiotemporal world states beyond pixel appearance. While representation autoencoders have shown promise for image generation, representation-space video generation remains largely underexplored, with the higher dimensionality of video representations posing additional challenges. In this paper, we demonstrate that native video representations can serve as effective modeling targets for large-scale, open-domain text-to-video generation. Our approach, WorldFlow, separates world-state modeling from visual rendering: a text-conditioned flow model first generates latent world states directly in native V-JEPA space, and a second-stage flow model then renders these states into high-quality videos in VAE space. This design retains the learned semantic structure of pretrained video representations as the basis for generation, while allowing fine visual details to be synthesized in a space designed for reconstruction. To enable effective diffusion-transformer denoising in this high-dimensional representation space, we systematically study its geometry and prediction parameterization. We find th",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-22T12:42:22.562640+00:00"
+}

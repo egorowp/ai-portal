@@ -1,0 +1,15 @@
+{
+  "id": "7a268c080d89408a",
+  "slug": "tracer-temporal-response-aware-calibration-for-error-reduction-in-quan",
+  "title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
+  "url": "http://arxiv.org/abs/2612.35525v1",
+  "source": "arXiv",
+  "published_at": "2026-12-21T18:59:53Z",
+  "description": "Causal world models enable interactive video generation under camera and action control, yet their Diffusion Transformer (DiT) backbones incur prohibitive memory footprints and strict latency bottlenecks. While weight-activation quantization effectively alleviates both costs in bi-directional video diffusion models, directly applying it to causal world models causes severe visual degradation over long-horizon rollouts. We trace this temporal drift to causal context propagation: key/value (K/V) projections commit each video chunk into the KV cache once, which is then repeatedly queried by subsequent chunks across multiple denoising steps while continuous latent rollouts progressively compound errors forward. Relying on local, chunk-independent reconstruction objectives, standard quantizers and uniform low-rank compensation overlook this cross-chunk propagation structure, reconstructing all channels equally. To address this, we propose TRACER (Temporal Response-Aware Calibration for Error Reduction), a post-quantization K/V calibration method guided by causal attention sensitivity. Specifically, TRACER quantifies how strongly future chunks' attention outputs respond to perturbations ",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-22T12:42:22.562564+00:00"
+}
