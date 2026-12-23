@@ -1,0 +1,15 @@
+{
+  "id": "f6bc087c4b1646c8",
+  "slug": "nested-moe-learning-a-model-family-across-memory-budgets-from-one-pret",
+  "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+  "url": "http://arxiv.org/abs/2612.37744v1",
+  "source": "arXiv",
+  "published_at": "2026-12-22T18:59:11Z",
+  "description": "Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets. Training separate checkpoints per tier multiplies storage, whereas width-sliced supernets distort pretrained projections, one-shot pruners break reasoning closure, and conventional joint distillation can disrupt correct predictions at smaller budgets. We present Nested-MoE, a lightweight two-stage framework that adapts one pretrained MoE into a strictly nested family of intact-expert sub-models across memory budgets. First, recalibrated backward expert ordering removes intact experts across memory boundaries using signed cross-expert interactions, refreshed layer inputs, and ending-position retention to preserve reasoning closure. Second, verifier-protected joint distillation trains pairs of sub-models on the same offline teacher responses. When the smaller sub-model passes verification, we block the larger sub-model's direct weight gradients on their overlapping routed experts for that prompt. Across seven multimodal MoE backbones (Qwen, GLM, and DeepSeek) and nine benchmarks, Nested-MoE achieves higher average accuracy ",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-23T12:19:28.147728+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "b13d256f403efc88",
+  "slug": "rustyardorg-rustyard",
+  "title": "rustyardorg/rustyard",
+  "url": "https://github.com/rustyardorg/rustyard",
+  "source": "GitHub",
+  "published_at": "2026-12-14T13:17:13Z",
+  "description": "Free, open-source app store and package manager for Rust apps. Includes an MCP server for AI agents, a REST API and an open registry. Темы: ai-agents, app-store, cli, cross-platform, desktop-app, developer-tools, iced, linux. Язык: Rust.",
+  "tags": [
+    "open-source",
+    "GitHub",
+    "AI"
+  ],
+  "status": "review",
+  "created_at": "2026-12-23T12:19:29.935488+00:00",
+  "signals": {
+    "stars": 1280,
+    "forks": 115
+  }
+}
