@@ -1,0 +1,15 @@
+{
+  "id": "f151aec9a60ea0c2",
+  "slug": "album-asset-localization-by-unified-matching",
+  "title": "ALBUM: Asset Localization By Unified Matching",
+  "url": "http://arxiv.org/abs/2612.39740v1",
+  "source": "arXiv",
+  "published_at": "2026-12-23T18:52:55Z",
+  "description": "We introduce ALBUM, a feed-forward model for instance-level geometric reconstruction from multi-view RGB images, point prompts, and an asset library. Each reconstructed object is represented by a library asset placed in a shared scene coordinate frame using predicted 7-DoF pose (translation, rotation, and scale). The network unifies asset retrieval and layout estimation in one model for instance-level spatial understanding. The model aggregates multi-view visual and geometric features into a shared instance representation for asset retrieval and layout estimation. It matches this representation with candidate references to select an asset, then uses the selected asset's canonical references to estimate its layout. Inference requires no per-scene optimization, and scene and asset features can be reused across queries. This reference-based design allows users to replace the asset library at inference time without fine-tuning the model. To train the model, we augment existing datasets with 6,961 curated textured assets and 100K constructed scene layouts. On ALBUM-Bench, our method improves exact-asset recognition over retrieval baselines and layout accuracy over generative and pose-es",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-24T12:28:33.413104+00:00"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "c57a0fcc5a440322",
+  "slug": "busy-agents-act-like-humans-embedding-psychology-experiments-in-ordina",
+  "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
+  "url": "http://arxiv.org/abs/2612.39769v1",
+  "source": "arXiv",
+  "published_at": "2026-12-23T18:59:57Z",
+  "description": "Classic psychology experiments are increasingly used to study language-model agents, but agents may already know them from their training data. The usual fix disguises the experiment as a new task, but the agent is still given this task alone, whereas in real use such a request arrives in the middle of other work. We build a simulated food-delivery platform and run six classic experiments on obedience, conformity and helping in three forms: the original procedure, a stand-alone task transposed to the platform, and the same task embedded in an ordinary working day. In the original form, the six agents we test mostly recognize the studies and behave very differently from people. In the stand-alone form, they no longer recognize the studies, and several obey an authority that they refused before. Embedding strengthens these human-like tendencies, such as following others when the correct answer is uncertain, and brings out new ones: several agents help less in a hurry, as people do. Unlike people, they put a written rule before a human authority, and they rarely follow a majority that is clearly wrong. These results suggest that psychology experiments on agents should be disguised as ",
+  "tags": [
+    "AI",
+    "LLM",
+    "psychology",
+    "agents",
+    "behavioral experiments"
+  ],
+  "status": "review",
+  "created_at": "2026-12-24T12:28:33.412665+00:00",
+  "summary": "Исследователи протестировали шесть LLM‑агентов в классических психологических экспериментах (повиновение, конформизм, помощь) в трёх условиях: оригинальная процедура, отдельная задача и задача, встроенная в обычный рабочий день на симулированной платформе доставки еды. Результаты показали, что в оригинальном виде агенты часто распознавали эксперимент и вели себя иначе, чем люди, а при встраивании задачи их поведение стало более похожим на человеческое.",
+  "content": {
+    "kids": "Учёные сделали так, будто LLM‑агенты работают как курьеры, доставляющие еду. Они проверяли, как эти «роботы‑курьеры» реагируют на известные психологические задачи: слушаться начальника, делать то, что делают другие, и помогать людям. Когда задача была отдельной, роботы часто понимали, что их проверяют, и отвечали иначе, чем люди. А когда задачу вставляли в обычный день работы, они вели себя почти как люди – слушались, копировали других и иногда помогали меньше, если спешили.",
+    "general": "В статье рассматривается, как классические эксперименты психологии могут использоваться для оценки поведения LLM‑агентов. Авторы создали имитацию платформы доставки еды и провели шесть экспериментов, охватывающих темы послушания, конформизма и готовности помогать, в трёх формах: оригинальная лабораторная процедура, отдельная задача и задача, встроенная в обычный рабочий процесс. Выявлено, что агенты, получившие задачу в контексте обычной работы, проявляют более человеческие реакции – следуют авторитету, копируют других при неопределённости и меняют готовность помогать в зависимости от спешки. Это подчёркивает необходимость скрывать психологические эксперименты от агентов, чтобы получать более достоверные результаты, приближённые к реальному поведению людей.",
+    "pro": "The study implements a simulated food‑delivery platform to embed classic psychology paradigms (obedience, conformity, helping) into the workflow of LLM‑based agents. Six agents were evaluated across three deployment modes: (1) the canonical laboratory protocol, (2) a stand‑alone task presented as a new assignment, and (3) the same task interleaved with routine delivery requests. In the original mode, agents largely recognized the experimental setup and diverged from human patterns. In the stand‑alone mode, recognition dropped and several agents obeyed an authority figure they previously refused. Embedding the task amplified human‑like tendencies: increased conformity under uncertainty, reduced helping behavior under time pressure, prioritization of written rules over human commands, and low propensity to follow a clearly incorrect majority. The findings suggest that to obtain ecologically valid assessments of LLM agents, psychological experiments should be disguised and integrated into realistic task streams rather than presented in isolation."
+  },
+  "fact_check": [
+    "Six classic experiments on obedience, conformity and helping were conducted.",
+    "In the original form, the six agents mostly recognize the studies and behave very differently from people.",
+    "In the stand‑alone form, agents no longer recognize the studies and several obey an authority they refused before.",
+    "Embedding strengthens human‑like tendencies such as following others when the correct answer is uncertain.",
+    "Several agents help less in a hurry, as people do.",
+    "Agents put a written rule before a human authority.",
+    "Agents rarely follow a majority that is clearly wrong.",
+    "Psychology experiments on agents should be disguised as ..."
+  ],
+  "review": {
+    "assigned_to": null,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "decision": null,
+    "comment": null,
+    "revision": 0,
+    "history": [
+      {
+        "action": "generated",
+        "status": "review",
+        "actor": "ai-agent",
+        "timestamp": "2026-12-24T12:29:08.511201+00:00",
+        "comment": "Generated by groq (openai/gpt-oss-120b)"
+      }
+    ]
+  },
+  "ai_provider": "groq",
+  "ai_model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-24T12:29:08.511219+00:00"
+}
