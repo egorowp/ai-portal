@@ -37,11 +37,21 @@ async function github<T>(env: Env, path: string, init: RequestInit = {}): Promis
   return parsed as T;
 }
 
+export const LIBRARY_CATEGORIES = ['terms', 'models', 'tools', 'guides', 'cases'];
+export type Collection = 'news' | 'library';
+
+const libraryDir = (env: Env) => env.GITHUB_LIBRARY_DIR || 'data/library';
+
+/**
+ * News files are addressed by name ("slug.json"); library files by
+ * "library/<category>/slug.json", which the client sends URL-encoded as one
+ * path segment.
+ */
 function filePath(env: Env, filename: string): string {
-  if (!/^[a-z0-9][a-z0-9-]{0,119}\.json$/i.test(filename)) {
-    throw Object.assign(new Error('Invalid article filename'), { status: 400 });
-  }
-  return `${env.GITHUB_CONTENT_DIR}/${filename}`;
+  if (/^[a-z0-9][a-z0-9-]{0,119}\.json$/i.test(filename)) return `${env.GITHUB_CONTENT_DIR}/${filename}`;
+  const library = filename.match(/^library\/([a-z]+)\/([a-z0-9][a-z0-9-]{0,119}\.json)$/i);
+  if (library && LIBRARY_CATEGORIES.includes(library[1])) return `${libraryDir(env)}/${library[1]}/${library[2]}`;
+  throw Object.assign(new Error('Invalid article filename'), { status: 400 });
 }
 
 interface TreeEntry { name: string; type: string; oid: string; object: { text: string | null; isTruncated?: boolean } | null }
@@ -51,7 +61,8 @@ interface TreeEntry { name: string; type: string; oid: string; object: { text: s
  * the Contents API costs one subrequest per article, which quickly exceeds the
  * Workers subrequest limit as the queue grows.
  */
-export async function listArticles(env: Env): Promise<Array<{ filename: string; article: Article; sha: string }>> {
+export async function listArticles(env: Env, collection: Collection = 'news'): Promise<Array<{ filename: string; article: Article; sha: string }>> {
+  if (collection === 'library') return listLibrary(env);
   const query = `query($owner: String!, $repo: String!, $expression: String!) {
     repository(owner: $owner, name: $repo) {
       object(expression: $expression) {
@@ -91,6 +102,51 @@ export async function listArticles(env: Env): Promise<Array<{ filename: string; 
     }
     if (!article || typeof article !== 'object' || typeof article.title !== 'string') continue;
     result.push({ filename: entry.name, article, sha: entry.oid });
+  }
+  return result;
+}
+
+interface LibraryTreeEntry { name: string; type: string; object: { entries?: TreeEntry[] } | null }
+
+/** Every library entry of every category, in one GraphQL request. */
+async function listLibrary(env: Env): Promise<Array<{ filename: string; article: Article; sha: string }>> {
+  const query = `query($owner: String!, $repo: String!, $expression: String!) {
+    repository(owner: $owner, name: $repo) {
+      object(expression: $expression) {
+        ... on Tree { entries { name type object { ... on Tree { entries { name type oid object { ... on Blob { text isTruncated } } } } } } }
+      }
+    }
+  }`;
+  const response = await github<{ data?: { repository?: { object?: { entries?: LibraryTreeEntry[] } | null } | null }; errors?: Array<{ message: string }> }>(
+    env,
+    '/graphql',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query,
+        variables: { owner: env.GITHUB_OWNER, repo: env.GITHUB_REPO, expression: `${env.GITHUB_BRANCH}:${libraryDir(env)}` }
+      })
+    }
+  );
+  if (response.errors?.length) {
+    throw Object.assign(new Error(`GitHub GraphQL error: ${response.errors[0].message}`), { status: 502 });
+  }
+  const result: Array<{ filename: string; article: Article; sha: string }> = [];
+  for (const folder of response.data?.repository?.object?.entries || []) {
+    if (folder.type !== 'tree' || !LIBRARY_CATEGORIES.includes(folder.name)) continue;
+    for (const entry of folder.object?.entries || []) {
+      if (entry.type !== 'blob' || !entry.name.endsWith('.json')) continue;
+      const filename = `library/${folder.name}/${entry.name}`;
+      let article: Article | null = null;
+      if (entry.object?.text && !entry.object.isTruncated) {
+        try { article = JSON.parse(entry.object.text) as Article; } catch { article = null; }
+      } else {
+        try { article = (await getFile(env, filename)).article; } catch { article = null; }
+      }
+      if (!article || typeof article !== 'object' || typeof article.title !== 'string') continue;
+      result.push({ filename, article: { ...article, category: folder.name }, sha: entry.oid });
+    }
   }
   return result;
 }
