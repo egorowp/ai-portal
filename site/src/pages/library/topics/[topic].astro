@@ -7,7 +7,7 @@ export function getStaticPaths() {
 }
 const { topic } = Astro.props;
 ---
-<Base title={`${topic.label} — AI Portal`}>
+<Base title={`${topic.label} — AI Portal`} description={`Материалы AI Portal по теме «${topic.label}».`}>
   <section class="hero">
     <p class="tag"><a href="/ai-portal/library/">AI PORTAL / LIBRARY</a> / ТЕМЫ</p>
     <h1>{topic.label}</h1>

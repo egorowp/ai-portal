@@ -5,8 +5,20 @@ export function getStaticPaths() {
   return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
 }
 const { article } = Astro.props;
+const published = article.site_published_at || article.published_at || article.created_at;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: article.title,
+  description: article.summary || article.description || '',
+  datePublished: published,
+  inLanguage: 'ru',
+  keywords: (article.tags || []).join(', '),
+  isBasedOn: article.url,
+  publisher: { '@type': 'Organization', name: 'AI Portal' },
+};
 ---
-<Base title={`${article.title} — AI Portal`}>
+<Base title={`${article.title} — AI Portal`} description={article.summary || article.description} type="article" published={published} jsonLd={jsonLd}>
   <p class="tag">{article.source} · {(article.tags || []).join(' · ')}</p>
   <h1>{article.title}</h1>
   <p class="muted">{article.summary || article.description}</p>

@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { articles } from '../../data/articles';
 ---
-<Base title="Новости и практика — AI Portal">
+<Base title="Новости и практика — AI Portal" description="Главные новости, исследования и инструменты искусственного интеллекта, пересказанные на трёх уровнях: для школьников, широкой аудитории и специалистов.">
   <section class="hero"><p class="tag">AI PORTAL / NEWS</p><h1>Новости и практика</h1><p class="muted">Материалы публикуются после редакционной проверки.</p></section>
   {articles.length ? <div class="grid">{articles.map((article) => <article class="card"><p class="tag">{article.source} · {(article.tags || []).join(' · ')}</p><h2><a href={`/ai-portal/news/${article.slug}/`}>{article.title}</a></h2><p class="muted">{article.summary || article.description || ''}</p><a href={`/ai-portal/news/${article.slug}/`}>Читать →</a></article>)}</div> : <div class="card"><h2>Пока нет опубликованных материалов</h2><p class="muted">Агент собирает материалы в очередь проверки. После редакционного одобрения они появятся здесь.</p></div>}
 </Base>
