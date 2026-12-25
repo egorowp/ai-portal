@@ -1,0 +1,11 @@
+---
+import { excerpt } from '../data/articles';
+/** All three versions of a text; CSS shows the one the reader has chosen. */
+interface Props { content?: Record<string, string>; fallback?: string; limit?: number }
+const { content = {}, fallback = '', limit } = Astro.props;
+const text = (key: string) => {
+  const value = content?.[key] || fallback;
+  return limit ? excerpt(value, limit) : value;
+};
+---
+{['kids', 'general', 'pro'].map((key) => <p class="lv prose" data-lv={key}>{text(key)}</p>)}

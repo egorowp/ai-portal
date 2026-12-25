@@ -1,32 +1,35 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { LIBRARY_CATEGORIES, libraryEntries, topics } from '../../data/articles';
+import TermList from '../../components/TermList.astro';
+import { LIBRARY_CATEGORIES, libraryEntries, startPath, topics } from '../../data/articles';
 const categories = Object.entries(LIBRARY_CATEGORIES)
-  .map(([key, meta]) => ({ key, ...meta, count: libraryEntries.filter((entry) => entry.category === key).length }))
-  .filter((category) => category.count > 0);
+  .map(([key, meta]) => ({ key, ...meta, items: libraryEntries.filter((entry) => entry.category === key && !startPath.includes(entry)) }))
+  .filter((category) => category.items.length > 0);
 const topicList = topics(2);
 ---
-<Base title="Библиотека знаний — AI Portal" description="Вечнозелёная база знаний об искусственном интеллекте.">
-  <section class="hero">
-    <p class="tag">AI PORTAL / LIBRARY</p>
+<Base section="library" title="Библиотека знаний — AI Portal" description="Вечнозелёная база знаний об искусственном интеллекте.">
+  <section class="panel blue">
     <h1>Библиотека знаний</h1>
-    <p class="muted">Понятия, модели и инструменты искусственного интеллекта, а также подборки материалов по темам.</p>
-  </section>
-  {categories.length > 0 && (
-    <section class="grid">
-      {categories.map((category) => (
-        <article class="card">
-          <h2><a href={`/ai-portal/library/${category.key}/`}>{category.title}</a></h2>
-          <p class="muted">{category.description}</p>
-          <p class="tag">Статей: {category.count}</p>
-        </article>
+    <p class="intro">Если вы только знакомитесь с ИИ, идите по порядку: от общего понятия к языковым моделям.</p>
+    <ol class="steps">
+      {startPath.map((entry, index) => (
+        <li><a href={`/ai-portal/library/${entry.category}/${entry.slug}/`}>
+          <span class="num" aria-hidden="true">{index + 1}</span>
+          <span><strong>{entry.title}</strong><small>{entry.summary}</small></span>
+        </a></li>
       ))}
+    </ol>
+  </section>
+  {categories.map((category) => (
+    <section class="section columns">
+      <h2>{category.key === 'terms' && startPath.length > 0 ? 'Ещё термины' : category.title}</h2>
+      <TermList items={category.items} />
     </section>
-  )}
+  ))}
   <section class="section">
-    <h2>Темы</h2>
+    <h2>Новости по темам</h2>
     {topicList.length ? (
-      <nav class="chips">{topicList.map((topic) => <a href={`/ai-portal/library/topics/${topic.slug}/`}>{topic.label} ({topic.items.length})</a>)}</nav>
+      <nav class="chips" aria-label="Темы">{topicList.map((topic) => <a href={`/ai-portal/library/topics/${topic.slug}/`}>{topic.label}<span>{topic.items.length}</span></a>)}</nav>
     ) : <p class="muted">Темы появятся, когда наберётся несколько опубликованных материалов с общими тегами.</p>}
   </section>
 </Base>

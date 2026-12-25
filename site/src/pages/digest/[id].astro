@@ -1,37 +1,38 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { LIBRARY_CATEGORIES, digests } from '../../data/articles';
+import TermList from '../../components/TermList.astro';
+import { digests, plural } from '../../data/articles';
 export function getStaticPaths() {
   return digests.map((digest) => ({ params: { id: digest.id }, props: { digest } }));
 }
 const { digest } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base title={`${digest.title} — AI Portal`} description={`Главное за неделю: ${digest.items.slice(0, 3).map((item: any) => item.title).join('; ')}.`} type="article" published={digest.created_at}>
-  <p class="tag"><a href={`${base}/digest/`}>Дайджест</a></p>
-  <h1>{digest.title}</h1>
-  <ol class="digest-list">
-    {digest.items.map((item: any) => (
-      <li class="card">
-        <p class="tag">{item.source}</p>
-        <h2><a href={`${base}/news/${item.slug}/`}>{item.title}</a></h2>
-        <p class="muted">{item.summary}</p>
+<Base section="digest" title={`${digest.title} — AI Portal`} description={`Главное за неделю: ${digest.items.slice(0, 3).map((item: any) => item.title).join('; ')}.`} type="article" published={digest.created_at}>
+  <section class="panel yellow issue-head">
+    <div>
+      <p><a href={`${base}/digest/`}>Дайджест за неделю</a></p>
+      <h1>{digest.title.replace(/^Дайджест AI Portal: /, '')}</h1>
+      <p>{digest.items.length} {plural(digest.items.length, 'материал', 'материала', 'материалов')}. Новый выпуск выходит по понедельникам.</p>
+    </div>
+    <a class="button" href={`${base}/digest/rss.xml`}>Подписаться по RSS</a>
+  </section>
+  <ol class="issue">
+    {digest.items.map((item: any, index: number) => (
+      <li>
+        <span class="num" aria-hidden="true">{index + 1}</span>
+        <div>
+          <h2><a href={`${base}/news/${item.slug}/`}>{item.title}</a></h2>
+          <p>{item.summary}</p>
+          <p class="meta">{item.source}</p>
+        </div>
       </li>
     ))}
   </ol>
   {digest.library?.length > 0 && (
-    <section class="section">
+    <section class="section columns">
       <h2>Новое в библиотеке</h2>
-      <div class="grid">
-        {digest.library.map((item: any) => (
-          <article class="card">
-            <p class="tag">{LIBRARY_CATEGORIES[item.category]?.title || item.category}</p>
-            <h2><a href={`${base}/library/${item.category}/${item.slug}/`}>{item.title}</a></h2>
-            <p class="muted">{item.summary}</p>
-          </article>
-        ))}
-      </div>
+      <TermList items={digest.library} />
     </section>
   )}
-  <style>.digest-list{display:grid;gap:12px;padding-left:0;list-style:none}.digest-list h2{font-size:19px;margin:4px 0 8px}</style>
 </Base>

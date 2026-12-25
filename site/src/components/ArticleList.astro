@@ -1,22 +1,24 @@
 ---
-import { excerpt } from '../data/articles';
-interface Props { items: any[]; level?: 'kids' | 'general' | 'pro'; empty?: string }
-const { items, level, empty = 'Пока нет опубликованных материалов.' } = Astro.props;
+import LevelText from './LevelText.astro';
+import { dayLabel, excerpt, publicDate } from '../data/articles';
+interface Props { items: any[]; level?: 'kids' | 'general' | 'pro'; empty?: string; heading?: 'h2' | 'h3' }
+const { items, level, empty = 'Пока нет опубликованных материалов.', heading: Heading = 'h2' } = Astro.props;
 const href = (article: any) => `/ai-portal/news/${article.slug}/${level ? `#${level}` : ''}`;
-const text = (article: any) =>
-  excerpt((level && article.content?.[level]) || article.summary || article.description || '');
+const meta = (article: any) => [dayLabel(publicDate(article)), article.source].filter(Boolean).join(' · ');
+const LIMIT = 170;
 ---
 {items.length ? (
-  <div class="grid">
+  <div class="feed">
     {items.map((article) => (
-      <article class="card">
-        <p class="tag">{article.source} · {(article.tags || []).slice(0, 4).join(' · ')}</p>
-        <h2><a href={href(article)}>{article.title}</a></h2>
-        <p class="muted">{text(article)}</p>
-        <a href={href(article)}>Читать →</a>
+      <article>
+        <p class="meta">{meta(article)}</p>
+        <Heading><a href={href(article)}>{article.title}</a></Heading>
+        {level
+          ? <p>{excerpt(article.content?.[level] || article.summary || article.description, LIMIT)}</p>
+          : <LevelText content={article.content} fallback={article.summary || article.description} limit={LIMIT} />}
       </article>
     ))}
   </div>
 ) : (
-  <div class="card"><h2>{empty}</h2><p class="muted">Материалы появляются здесь после редакционной проверки.</p></div>
+  <div class="note"><h2>{empty}</h2><p>Материалы появляются здесь после редакционной проверки.</p></div>
 )}

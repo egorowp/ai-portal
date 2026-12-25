@@ -1,5 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import LevelArt from '../../../components/LevelArt.astro';
+import LevelSwitch from '../../../components/LevelSwitch.astro';
+import LevelText from '../../../components/LevelText.astro';
+import TermList from '../../../components/TermList.astro';
 import { LIBRARY_CATEGORIES, libraryEntries } from '../../../data/articles';
 export function getStaticPaths() {
   return libraryEntries.map((entry) => ({ params: { category: entry.category, slug: entry.slug }, props: { entry } }));
@@ -9,13 +13,8 @@ const meta = LIBRARY_CATEGORIES[entry.category];
 const related = (entry.related || [])
   .map((title: string) => libraryEntries.find((item) => item.title === title || item.title.startsWith(`${title} `)))
   .filter(Boolean);
-const levels = [
-  ['kids', 'Для школьников'],
-  ['general', 'Для широкой аудитории'],
-  ['pro', 'Для специалистов'],
-] as const;
 ---
-<Base title={`${entry.title} — AI Portal`} description={entry.summary} type="article" published={entry.site_published_at || entry.created_at} jsonLd={{
+<Base section="library" title={`${entry.title} — AI Portal`} description={entry.summary} type="article" published={entry.site_published_at || entry.created_at} jsonLd={{
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: entry.title,
@@ -24,11 +23,17 @@ const levels = [
   articleSection: meta.title,
   publisher: { '@type': 'Organization', name: 'AI Portal' },
 }}>
-  <p class="tag"><a href="/ai-portal/library/">Библиотека</a> · <a href={`/ai-portal/library/${entry.category}/`}>{meta.title}</a></p>
-  <h1>{entry.title}</h1>
-  <p class="muted">{entry.summary}</p>
-  {levels.filter(([key]) => entry.content?.[key]).map(([key, label]) => (
-    <div class="card" id={key}><h2>{label}</h2><p class="prose">{entry.content[key]}</p></div>
-  ))}
-  {related.length > 0 && <p class="tag">См. также: {related.map((item, index) => <>{index > 0 && ', '}<a href={`/ai-portal/library/${item.category}/${item.slug}/`}>{item.title}</a></>)}</p>}
+  <div class="article-head">
+    <p class="meta"><a href="/ai-portal/library/">Библиотека</a> · <a href={`/ai-portal/library/${entry.category}/`}>{meta.title}</a></p>
+    <h1>{entry.title}</h1>
+    <p class="lead">{entry.summary}</p>
+  </div>
+  <div class="article-body">
+    <div class="panel reader">
+      <LevelSwitch />
+      <LevelText content={entry.content} fallback="Эта версия ещё не подготовлена." />
+      <LevelArt />
+    </div>
+    {related.length > 0 && <aside class="aside"><div><h2>Связанные понятия</h2><TermList items={related} /></div></aside>}
+  </div>
 </Base>

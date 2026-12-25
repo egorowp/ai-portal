@@ -1,11 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { articles } from '../../data/articles';
+import ArticleList from '../../components/ArticleList.astro';
+import LevelArt from '../../components/LevelArt.astro';
+import LevelSwitch from '../../components/LevelSwitch.astro';
+import LevelText from '../../components/LevelText.astro';
+import TermList from '../../components/TermList.astro';
+import { articles, dayLabel, publicDate, termsIn } from '../../data/articles';
 export function getStaticPaths() {
   return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
 }
 const { article } = Astro.props;
 const published = article.site_published_at || article.published_at || article.created_at;
+const terms = termsIn(article);
+const position = articles.indexOf(article);
+const more = [...articles.slice(position + 1), ...articles.slice(0, position)].slice(0, 3);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'NewsArticle',
@@ -18,13 +26,30 @@ const jsonLd = {
   publisher: { '@type': 'Organization', name: 'AI Portal' },
 };
 ---
-<Base title={`${article.title} — AI Portal`} description={article.summary || article.description} type="article" published={published} jsonLd={jsonLd}>
-  <p class="tag">{article.source} · {(article.tags || []).join(' · ')}</p>
-  <h1>{article.title}</h1>
-  <p class="muted">{article.summary || article.description}</p>
-  <div class="card" id="kids"><h2>Для школьников</h2><p class="prose">{article.content?.kids || 'Версия для школьников ещё не подготовлена.'}</p></div>
-  <div class="card" id="general"><h2>Для широкой аудитории</h2><p class="prose">{article.content?.general || 'Общая версия ещё не подготовлена.'}</p></div>
-  <div class="card" id="pro"><h2>Техническая версия</h2><p class="prose">{article.content?.pro || 'Техническая версия ещё не подготовлена.'}</p></div>
-  <p><a href={article.url} target="_blank" rel="noopener noreferrer">Открыть первоисточник →</a></p>
-  <p><a href="/ai-portal/news/">← Все новости</a></p>
+<Base section="news" title={`${article.title} — AI Portal`} description={article.summary || article.description} type="article" published={published} jsonLd={jsonLd}>
+  <div class="article-head">
+    <p class="meta">{[dayLabel(publicDate(article)), article.source, 'Проверено редактором'].filter(Boolean).join(' · ')}</p>
+    <h1>{article.title}</h1>
+    <p class="lead">{article.summary || article.description}</p>
+  </div>
+  <div class="article-body">
+    <div class="panel reader">
+      <LevelSwitch />
+      <LevelText content={article.content} fallback="Эта версия ещё не подготовлена." />
+      <LevelArt />
+    </div>
+    <aside class="aside">
+      <div>
+        <h2>Первоисточник</h2>
+        <a class="button" href={article.url} target="_blank" rel="noopener noreferrer">Открыть оригинал</a>
+      </div>
+      {terms.length > 0 && <div><h2>Понятия из новости</h2><TermList items={terms} /></div>}
+    </aside>
+  </div>
+  {more.length > 0 && (
+    <section class="section">
+      <h2>Читайте дальше</h2>
+      <ArticleList items={more} heading="h3" />
+    </section>
+  )}
 </Base>

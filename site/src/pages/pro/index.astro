@@ -1,22 +1,22 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ArticleList from '../../components/ArticleList.astro';
-import { articles } from '../../data/articles';
+import { articles, tagSlug } from '../../data/articles';
 const items = articles.filter((article) => article.content?.pro);
 const sources = [...new Set(items.map((article) => article.source).filter(Boolean))];
+const anchor = (source: string) => `source-${tagSlug(source)}`;
 const filters = sources.map((source) => ({ source, items: items.filter((article) => article.source === source) }));
 ---
-<Base title="AI Pro — AI Portal" description="Технические материалы для разработчиков и ML-инженеров.">
-  <section class="hero">
-    <p class="tag">AI PORTAL / PRO</p>
-    <h1>AI Pro</h1>
-    <p class="muted">Технические разборы исследований, моделей и open-source проектов для разработчиков и ML-инженеров.</p>
-    <nav class="chips">{filters.map((group) => <a href={`#source-${group.source.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{group.source} ({group.items.length})</a>)}</nav>
+<Base level="pro" title="ИИ для специалистов — AI Portal" description="Технические материалы для разработчиков и ML-инженеров.">
+  <section class="panel ink">
+    <h1>Для специалистов</h1>
+    <p class="intro">Технические разборы исследований, моделей и open-source проектов для разработчиков и ML-инженеров.</p>
+    <nav class="chips" aria-label="Источники">{filters.map((group) => <a href={`#${anchor(group.source)}`}>{group.source}<span>{group.items.length}</span></a>)}</nav>
   </section>
   {filters.length ? filters.map((group) => (
-    <section class="section" id={`source-${group.source.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+    <section class="section" id={anchor(group.source)}>
       <h2>{group.source}</h2>
-      <ArticleList items={group.items} level="pro" />
+      <ArticleList items={group.items} level="pro" heading="h3" />
     </section>
   )) : <ArticleList items={[]} empty="Технических материалов пока нет" />}
 </Base>
