@@ -1,0 +1,15 @@
+{
+  "id": "8cd26eb1879feaf3",
+  "slug": "rgbx-sr-rgb-guided-intrinsic-super-resolution",
+  "title": "RGBX-SR: RGB-Guided Intrinsic Super-Resolution",
+  "url": "http://arxiv.org/abs/2612.41449v1",
+  "source": "arXiv",
+  "published_at": "2026-12-24T18:59:34Z",
+  "description": "Intrinsic properties such as depth, surface normals, albedo, and irradiance support a range of vision and graphics tasks, yet existing prediction models often produce low-resolution outputs. We address the problem of upsampling and restoring low-resolution intrinsic maps using high-resolution RGB images as guidance. A key challenge is that boundaries in RGB images do not necessarily correspond to those in intrinsic maps, as different intrinsic properties exhibit distinct geometric, material, and illumination discontinuities. This makes it difficult to selectively transfer high-frequency details from RGB images. To address this challenge, we propose RGBX-SR, a unified intrinsic super-resolution framework trained across multiple modalities to leverage shared scene information while accounting for their distinct relationships with RGB guidance. We further introduce multi-task boundary supervision to distinguish intrinsic-specific discontinuities and support structural reconstruction. Building on a pretrained flow-based image prior, we adopt two-stage training to first adapt the model to intrinsic reconstruction through conditional flow matching, then specialize it for deterministic, s",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-25T12:14:15.096173+00:00"
+}

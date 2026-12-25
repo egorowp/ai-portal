@@ -1,0 +1,18 @@
+{
+  "id": "4fab33da78714cc2",
+  "slug": "a-sonnet-for-another-machine",
+  "title": "A Sonnet for Another Machine",
+  "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+  "source": "OpenAI",
+  "published_at": "2026-12-23T00:00:00+00:00",
+  "description": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+  "tags": [
+    "OpenAI"
+  ],
+  "status": "review",
+  "created_at": "2026-12-25T12:14:17.007887+00:00",
+  "signals": {
+    "priority": 85
+  },
+  "language": "en"
+}

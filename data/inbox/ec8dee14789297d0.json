@@ -1,0 +1,15 @@
+{
+  "id": "ec8dee14789297d0",
+  "slug": "worldshop-training-free-scene-editing-for-interactive-world-models",
+  "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+  "url": "http://arxiv.org/abs/2612.41455v1",
+  "source": "arXiv",
+  "published_at": "2026-12-24T18:59:54Z",
+  "description": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches either require specialized training or rely on offline editing pipelines that disrupt interactive generation. We introduce WorldShop, a training-free framework for in-rollout world editing, enabling persistent modifications to previously generated content during ongoing exploration. Our key insight is to treat the model's context memory as the editing interface. WorldShop projects overlapping memory observations into a unified panorama, applies the requested edit, and synchronizes the changes across the stored latent history. The updated memory then guides subsequent generations through the model's existing autoregressive retrieval mechanism, allowing edits to persist across camera motion and revisits. Without requiring additional training or architectural modifications, WorldShop supports object replacement, insertion, removal, and restyling guided by text or referen",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-25T12:14:15.095956+00:00"
+}

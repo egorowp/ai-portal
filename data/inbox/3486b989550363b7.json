@@ -1,0 +1,18 @@
+{
+  "id": "3486b989550363b7",
+  "slug": "learning-continually-from-inference-compute",
+  "title": "Learning Continually from Inference Compute",
+  "url": "https://bair.berkeley.edu/blog/2026/12/21/population-serving/",
+  "source": "BAIR",
+  "published_at": "2026-12-21T20:54:00+00:00",
+  "description": "Figure 1. Population serving. Left: today, every user is served the exact same model, and the compute spent serving it is not reused. Right: we propose population serving, where (1) we add a small amount of Gaussian noise to a common source model \\(\\theta_t\\) to create a population of \\(N\\) perturbations and serve users a population of models instead of a single model, (2) each perturbation serves its own users and is scored on the traffic it receives, and (3) the perturbations are periodically merged into a new source model \\(\\theta_{t+1}\\), from which a fresh population is drawn and served in the next serving window. TL;DR A deployed model can continually learn from the inference compute it already uses. We present a new inference paradigm called population serving : instead of serving every user the exact same weights, serve a population of \\(N\\) perturbations of a common model, score each perturbation on the real traffic it receives, and periodically merge the perturbations together to enable learning continually during inference, using only inference compute used to serve the model. Deployed models interact with millions of users every day, generating vast amounts of data and",
+  "tags": [
+    "research"
+  ],
+  "status": "review",
+  "created_at": "2026-12-25T12:14:18.289771+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "en"
+}

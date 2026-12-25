@@ -1,0 +1,15 @@
+{
+  "id": "61ca8fbc86869455",
+  "slug": "pixrenderer-vae-free-streaming-generative-reference-rendering",
+  "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+  "url": "http://arxiv.org/abs/2612.41443v1",
+  "source": "arXiv",
+  "published_at": "2026-12-24T18:59:08Z",
+  "description": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRende",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-25T12:14:15.096270+00:00"
+}

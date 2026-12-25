@@ -1,0 +1,18 @@
+{
+  "id": "bb9242e96a16ca91",
+  "slug": "bair-at-cdc-2026",
+  "title": "BAIR at CDC 2026",
+  "url": "https://bair.berkeley.edu/blog/2026/12/14/bair-at-cdc-2026/",
+  "source": "BAIR",
+  "published_at": "2026-12-14T09:00:00+00:00",
+  "description": "The 65th IEEE Conference on Decision and Control (CDC) takes place December 15–18, 2026, at the Hilton Hawaiian Village in Honolulu, Hawaiʻi, preceded by workshops on December 14. Berkeley researchers are presenting 30 papers on topics including safe learning, predictive control, robotics, and multi-agent systems. Browse the day-by-day schedule below for papers with Berkeley-affiliated authors, along with workshop participation and session-chair roles listed in the official program. .cdc { font-size: 0.95rem; text-align: left; } .cdc [hidden] { display: none !important; } .cdc p, .cdc ul, .cdc li { text-align: left; } .cdc a { word-break: break-word; } .cdc-sans, .cdc-meta, .cdc-stat, .cdc-nav, .cdc-tools, .cdc-time, .cdc-tag, .cdc-board, .cdc-day-sub, .cdc-venue, .cdc-chair, .cdc-also, .cdc-sources, .cdc-program { font-family: 'Lato', 'Helvetica Neue', Helvetica, sans-serif; } .cdc-meta { color: #555; margin: 0 0 1.2em; } .cdc-meta span + span::before { content: \"·\"; margin: 0 0.5em; color: #aaa; } .cdc-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin: 0 0 1.4em; } .cdc-stat { border: 1px solid #e3e3e3; border-radius: 6px; padding: 0.7rem 0.8rem; l",
+  "tags": [
+    "research"
+  ],
+  "status": "review",
+  "created_at": "2026-12-25T12:14:18.289815+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "en"
+}

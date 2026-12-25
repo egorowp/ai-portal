@@ -1,0 +1,18 @@
+{
+  "id": "b525f0f8cc38feb0",
+  "slug": "hardening-neural-networks-for-space",
+  "title": "Hardening Neural Networks for Space",
+  "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/",
+  "source": "BAIR",
+  "published_at": "2026-12-21T21:30:00+00:00",
+  "description": "With recent excitement on deploying new computing platforms to space, it is clear that future deep learning models will increasingly be run in extremely hostile environments—places where the hardware itself is hard to protect, like spacecraft, particle detectors, and reactors. A model’s weights, stored in memory, remain susceptible to degradation from a high-energy particle that can flip bits and silently change the model’s performance. We introduce Projection Healing , a runtime defense that detects this damage and repairs both the weights and activations at inference time, without keeping extra copies of the network. On commodity hardware, it gives roughly a 2× increase in survivability. This post is based on the paper A Radiation-Hardened, Fault-Aware Quantized Neural Network That Self-Heals . Where these failures show up. High-radiation settings such as particle accelerators at CERN (left), a nuclear reactor core (center), and the James Webb Space Telescope (right). Instruments and flight software in these settings are already radiation-hardened. A deployed model usually is not. Image generated with Gemini. Our problem: even a single particle can be catastrophic Typical model w",
+  "tags": [
+    "research"
+  ],
+  "status": "review",
+  "created_at": "2026-12-25T12:14:18.289715+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "en"
+}

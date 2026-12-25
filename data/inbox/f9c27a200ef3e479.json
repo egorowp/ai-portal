@@ -1,0 +1,20 @@
+{
+  "id": "f9c27a200ef3e479",
+  "slug": "a7s-ai-a7s-builder",
+  "title": "A7s-AI/a7s-builder",
+  "url": "https://github.com/A7s-AI/a7s-builder",
+  "source": "GitHub",
+  "published_at": "2026-12-14T15:33:41Z",
+  "description": "Wish-driven coding for production-grade products — Agent-native full-stack builder for Cloudflare Workers, D1, R2, payments & A7s Analytics. (MIT) Темы: ai-agents, claude-code, cloudflare-d1, cloudflare-workers, codex, mcp, saas-starter, tanstack-start. Язык: TypeScript.",
+  "tags": [
+    "open-source",
+    "GitHub",
+    "AI"
+  ],
+  "status": "review",
+  "created_at": "2026-12-25T12:14:16.731777+00:00",
+  "signals": {
+    "stars": 877,
+    "forks": 386
+  }
+}

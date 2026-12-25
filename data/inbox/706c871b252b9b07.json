@@ -1,0 +1,20 @@
+{
+  "id": "706c871b252b9b07",
+  "slug": "ds-kimi-keytremor",
+  "title": "ds-kimi/keytremor",
+  "url": "https://github.com/ds-kimi/keytremor",
+  "source": "GitHub",
+  "published_at": "2026-12-14T05:09:41Z",
+  "description": "Your MacBook can feel what you type: reads keystrokes from the built-in motion sensor (accelerometer + gyroscope). A browser game, the full evaluation, and defenses. Темы: accelerometer, apple-silicon, gyroscope, keystroke-inference, macbook, machine-learning, macos, privacy. Язык: Python.",
+  "tags": [
+    "open-source",
+    "GitHub",
+    "AI"
+  ],
+  "status": "review",
+  "created_at": "2026-12-25T12:14:16.731817+00:00",
+  "signals": {
+    "stars": 813,
+    "forks": 70
+  }
+}
