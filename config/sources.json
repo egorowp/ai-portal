@@ -34,6 +34,86 @@
       "enabled": true,
       "sort": "trendingScore",
       "min_likes": 20
+    },
+    {
+      "id": "feeds",
+      "enabled": true,
+      "feeds": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/news/rss.xml",
+          "priority": 85,
+          "tags": [
+            "OpenAI"
+          ],
+          "max_items": 5
+        },
+        {
+          "name": "Google DeepMind",
+          "url": "https://deepmind.google/blog/feed",
+          "priority": 85,
+          "tags": [
+            "Google DeepMind"
+          ],
+          "max_items": 5
+        },
+        {
+          "name": "Google Research",
+          "url": "https://research.google/blog/rss/",
+          "priority": 70,
+          "tags": [
+            "Google Research"
+          ],
+          "max_items": 5
+        },
+        {
+          "name": "Hugging Face Blog",
+          "url": "https://huggingface.co/blog/feed.xml",
+          "priority": 65,
+          "tags": [
+            "Hugging Face"
+          ],
+          "max_items": 5
+        },
+        {
+          "name": "Mistral AI",
+          "url": "https://mistral.ai/news/rss",
+          "priority": 75,
+          "tags": [
+            "Mistral"
+          ],
+          "max_items": 5
+        },
+        {
+          "name": "BAIR",
+          "url": "https://bair.berkeley.edu/blog/feed.xml",
+          "priority": 60,
+          "tags": [
+            "research"
+          ],
+          "max_items": 3
+        },
+        {
+          "name": "Хабр: ИИ",
+          "url": "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/?fl=ru",
+          "priority": 60,
+          "tags": [
+            "Хабр"
+          ],
+          "language": "ru",
+          "max_items": 10
+        },
+        {
+          "name": "Хабр: машинное обучение",
+          "url": "https://habr.com/ru/rss/hubs/machine_learning/articles/?fl=ru",
+          "priority": 55,
+          "tags": [
+            "Хабр"
+          ],
+          "language": "ru",
+          "max_items": 10
+        }
+      ]
     }
   ]
 }

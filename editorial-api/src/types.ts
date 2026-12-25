@@ -4,6 +4,8 @@ export interface Env {
   GITHUB_REPO: string;
   GITHUB_BRANCH: string;
   GITHUB_CONTENT_DIR: string;
+  /** Library root with one folder per category; defaults to data/library. */
+  GITHUB_LIBRARY_DIR?: string;
   /** JSON object of personal editor accounts; see auth.ts. */
   EDITOR_ACCOUNTS?: string;
   /** Legacy single shared password, used only when EDITOR_ACCOUNTS is not set. */

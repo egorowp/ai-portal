@@ -20,6 +20,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 NEWS = ROOT / "data/news"
+LIBRARY = ROOT / "data/library"
 DEFAULT_EDITORIAL_URL = "https://egorowp.github.io/ai-portal/editorial/"
 
 # Keys must match REJECT_REASONS in editorial-api/src/review.ts.
@@ -45,9 +46,9 @@ def parse_time(value) -> datetime | None:
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
-def load_articles(folder: Path = NEWS) -> list[dict]:
+def load_articles(folder: Path = NEWS, pattern: str = "*.json") -> list[dict]:
     articles = []
-    for path in sorted(folder.glob("*.json")):
+    for path in sorted(folder.glob(pattern)):
         try:
             record = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -78,7 +79,7 @@ def build_report(articles: list[dict], now: datetime, window_hours: int = 26) ->
     }
 
 
-def format_report(report: dict, editorial_url: str) -> str:
+def format_report(report: dict, editorial_url: str, library_fresh: int = 0) -> str:
     statuses = report["statuses"]
     lines = []
     fresh = report["fresh"]
@@ -102,6 +103,8 @@ def format_report(report: dict, editorial_url: str) -> str:
             parts = [f"{REJECT_REASONS.get(key, key)} — {count}"
                      for key, count in sorted(counter.items(), key=lambda pair: -pair[1]) if key != "unspecified"]
             lines.append(f"• {source}: " + ", ".join(parts))
+    if library_fresh:
+        lines.append(f"Библиотека: {library_fresh} новых статей на проверке (раздел «Библиотека» в панели).")
     lines.append(f"Редакторская панель: {editorial_url}")
     return "\n".join(lines)
 
@@ -139,10 +142,12 @@ def main(argv: list[str] | None = None) -> int:
         print(text)
         notify(text)
         return 0
-    report = build_report(load_articles(), datetime.now(timezone.utc))
-    text = format_report(report, editorial_url)
+    now = datetime.now(timezone.utc)
+    report = build_report(load_articles(), now)
+    library_fresh = len(build_report(load_articles(LIBRARY, "*/*.json"), now)["fresh"])
+    text = format_report(report, editorial_url, library_fresh)
     print(text)
-    if report["fresh"] or os.getenv("TELEGRAM_NOTIFY_ALWAYS", "").strip().lower() in {"1", "true", "yes"}:
+    if report["fresh"] or library_fresh or os.getenv("TELEGRAM_NOTIFY_ALWAYS", "").strip().lower() in {"1", "true", "yes"}:
         notify(text)
     return 0
 

@@ -218,8 +218,12 @@ DEFAULT_POPULARITY = 0.3
 
 def popularity(entry: dict) -> float:
     """Return 0..1 on a log scale from the source's own popularity signal."""
+    signals = entry.get("signals") or {}
+    # Feeds have no audience metric; config gives each one a priority 0..100.
+    if isinstance(signals.get("priority"), int):
+        return max(0.0, min(1.0, signals["priority"] / 100))
     key, very_popular = POPULARITY_SIGNALS.get(entry.get("source"), (None, 0))
-    value = (entry.get("signals") or {}).get(key) if key else None
+    value = signals.get(key) if key else None
     if not isinstance(value, int) or value < 0:
         return DEFAULT_POPULARITY
     return min(1.0, math.log10(value + 1) / math.log10(very_popular + 1))
@@ -392,6 +396,82 @@ def collect_huggingface(limit, source_cfg):
 
 
 
+FEED_NS = {"atom": "http://www.w3.org/2005/Atom", "content": "http://purl.org/rss/1.0/modules/content/"}
+# Habr and other blogs end the teaser with a "read more" link.
+READ_MORE = re.compile(r"\s*(?:Читать далее|Read more|Continue reading)\s*(?:→|…|\.\.\.)?\s*$", re.IGNORECASE)
+
+
+def rfc822_to_iso(value: str | None) -> str | None:
+    if not value:
+        return None
+    from email.utils import parsedate_to_datetime
+    try:
+        parsed = parsedate_to_datetime(value.strip())
+    except (TypeError, ValueError):
+        return value.strip() if parse_timestamp(value) else None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc).isoformat()
+
+
+def parse_feed(xml_text: str) -> list[dict]:
+    """Parse RSS 2.0 or Atom into dicts with title, url, description, published_at."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(xml_text)
+    entries = []
+    if root.tag.endswith("rss") or root.find("channel") is not None:
+        for node in root.iter("item"):
+            description = (node.findtext("description") or node.findtext("content:encoded", namespaces=FEED_NS) or "")
+            entries.append({
+                "title": node.findtext("title") or "",
+                "url": (node.findtext("link") or "").strip(),
+                "description": description,
+                "published_at": rfc822_to_iso(node.findtext("pubDate")),
+            })
+    else:
+        for node in root.findall("atom:entry", FEED_NS):
+            link = ""
+            for candidate in node.findall("atom:link", FEED_NS):
+                if candidate.get("rel", "alternate") == "alternate" and candidate.get("href"):
+                    link = candidate.get("href")
+                    break
+            entries.append({
+                "title": node.findtext("atom:title", default="", namespaces=FEED_NS),
+                "url": link.strip(),
+                "description": node.findtext("atom:summary", default="", namespaces=FEED_NS)
+                or node.findtext("atom:content", default="", namespaces=FEED_NS),
+                "published_at": node.findtext("atom:published", default=None, namespaces=FEED_NS)
+                or node.findtext("atom:updated", default=None, namespaces=FEED_NS),
+            })
+    for entry in entries:
+        entry["description"] = READ_MORE.sub("", clean_text(entry["description"], 2000))[:1200]
+    return entries
+
+
+def collect_feeds(limit, source_cfg):
+    """Collect lab blogs and Russian-language feeds listed in config/sources.json."""
+    out = []
+    errors = []
+    for feed in source_cfg.get("feeds") or []:
+        if not feed.get("url") or feed.get("enabled") is False:
+            continue
+        try:
+            entries = parse_feed(get_text(feed["url"]))
+        except Exception as exc:  # One broken feed must not stop the others.
+            errors.append(f"{feed.get('name') or feed['url']}: {type(exc).__name__}")
+            continue
+        tags = feed.get("tags") or ["AI"]
+        for entry in entries[: int(feed.get("max_items", limit))]:
+            obj = item(entry["title"], entry["url"], feed.get("name") or "Блог", entry["description"],
+                       entry["published_at"], list(tags), {"priority": int(feed.get("priority", 50))})
+            if obj:
+                obj["language"] = feed.get("language", "en")
+                out.append(obj)
+    if errors:
+        print("[WARN] feeds: " + "; ".join(errors))
+    return out
+
+
 def strip_fences(text: str) -> str:
     """Remove a Markdown code fence only when it wraps the whole response."""
     stripped = (text or "").strip()
@@ -477,7 +557,7 @@ def validate_generated_content(raw: str):
 
 
 
-PROMPT_SOURCE_FIELDS = ("title", "url", "source", "published_at", "description", "signals")
+PROMPT_SOURCE_FIELDS = ("title", "url", "source", "published_at", "description", "signals", "language")
 
 
 def source_for_prompt(source_item: dict) -> dict:
@@ -674,6 +754,7 @@ def main():
         ("arxiv", collect_arxiv),
         ("github", collect_github),
         ("huggingface", collect_huggingface),
+        ("feeds", collect_feeds),
     ]
     existing_urls: set[str] = set()
     if NEWS.exists():

@@ -92,7 +92,8 @@ async function handle(request: Request, env: Env): Promise<Response> {
   const actor = await requireEditor(request, env);
   if (request.method === 'GET' && url.pathname === '/api/articles') {
     const status = url.searchParams.get('status') || 'review';
-    const all = await listArticles(env);
+    const collection = url.searchParams.get('collection') === 'library' ? 'library' : 'news';
+    const all = await listArticles(env, collection);
     const filtered = status === 'all' ? all : all.filter(item => item.article.status === status);
     filtered.sort((a, b) => String(b.article.generated_at || b.article.created_at || '').localeCompare(String(a.article.generated_at || a.article.created_at || '')));
     return json({ articles: filtered.map(item => ({ filename: item.filename, sha: item.sha, article: ensureReview(item.article) })) }, 200, env.ALLOWED_ORIGIN);
