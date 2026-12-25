@@ -102,6 +102,22 @@ def check_inbox(record: dict, path: Path) -> list[str]:
     return problems
 
 
+def check_digest(record: dict, path: Path) -> list[str]:
+    problems = []
+    if record.get("id") != path.stem:
+        problems.append(f"id {record.get('id')!r} must match the file name {path.stem!r}")
+    if not isinstance(record.get("title"), str) or not record["title"].strip():
+        problems.append("title must be a non-empty string")
+    for key in ("items", "library"):
+        value = record.get(key, [])
+        if not isinstance(value, list) or not all(
+            isinstance(item, dict) and isinstance(item.get("slug"), str) and isinstance(item.get("title"), str)
+            for item in value
+        ):
+            problems.append(f"{key} must be a list of objects with slug and title")
+    return problems
+
+
 def validate(data: Path = DATA) -> list[str]:
     """Return "path: problem" lines; an empty list means every file is valid."""
     problems: list[str] = []
@@ -133,6 +149,10 @@ def validate(data: Path = DATA) -> list[str]:
         record = load(path)
         if record is not None:
             problems += [f"{path.relative_to(data.parent)}: {problem}" for problem in check_inbox(record, path)]
+    for path in sorted((data / "digests").glob("*.json")):
+        record = load(path)
+        if record is not None:
+            problems += [f"{path.relative_to(data.parent)}: {problem}" for problem in check_digest(record, path)]
     # Two public articles with one slug would be built to the same page.
     for slug, names in slugs.items():
         if len(names) > 1:
