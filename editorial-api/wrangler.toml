@@ -8,3 +8,14 @@ GITHUB_REPO = "ai-portal"
 GITHUB_BRANCH = "main"
 GITHUB_CONTENT_DIR = "data/news"
 ALLOWED_ORIGIN = "https://egorowp.github.io"
+
+# Cloudflare Rate Limiting: at most 10 login attempts per minute per IP,
+# counted across all Worker instances in a location. The in-memory lockout in
+# auth.ts (5 failures per 15 minutes) stays as a second layer.
+[[ratelimits]]
+name = "LOGIN_LIMITER"
+namespace_id = "41001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60

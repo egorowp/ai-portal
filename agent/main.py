@@ -873,6 +873,9 @@ def main():
                     current = json.loads(target.read_text(encoding="utf-8"))
                     if current.get("url") != source_item.get("url"):
                         slug = f"{slug}-{source_item['id'][:8]}"
+                # The site builds the page from "slug": keep it equal to the
+                # file name, or two articles would share one URL.
+                source_item["slug"] = slug
                 save_json(NEWS, slug, source_item)
                 inbox_path = INBOX / f"{source_item['id']}.json"
                 if inbox_path.exists():

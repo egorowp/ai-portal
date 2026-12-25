@@ -26,6 +26,7 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: pip install -r requirements.txt
+      - run: python -m agent.validate_data
       - run: python -m unittest discover -s tests -v
 
   editorial-api:
@@ -43,6 +44,7 @@ jobs:
           cache-dependency-path: editorial-api/package-lock.json
       - run: npm ci
       - run: npm run typecheck
+      - run: npm test
 
   site-build:
     name: Site build (Astro)

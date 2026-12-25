@@ -12,6 +12,12 @@ export interface Env {
   EDITORIAL_ADMIN_PASSWORD?: string;
   SESSION_SECRET: string;
   ALLOWED_ORIGIN: string;
+  /** Cloudflare Rate Limiting binding from wrangler.toml; absent in tests and old deployments. */
+  LOGIN_LIMITER?: RateLimiter;
+}
+
+export interface RateLimiter {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
 }
 
 export interface Article {
