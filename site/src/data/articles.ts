@@ -63,3 +63,10 @@ export const libraryEntries = Object.entries(
   .map(([path, entry]: [string, any]) => ({ ...entry, category: path.split('/').slice(-2)[0] }))
   .filter((entry) => PUBLIC_STATUSES.includes(entry.status) && entry.category in LIBRARY_CATEGORIES)
   .sort((a, b) => String(a.title).localeCompare(String(b.title), 'ru')) as any[];
+
+/** Weekly digests from data/digests/*.json, newest first. */
+export const digests = (Object.values(
+  import.meta.glob('../../../data/digests/*.json', { eager: true, import: 'default' })
+) as any[])
+  .filter((digest) => digest && digest.status === 'published' && Array.isArray(digest.items))
+  .sort((a, b) => String(b.id).localeCompare(String(a.id)));

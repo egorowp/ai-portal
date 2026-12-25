@@ -7,6 +7,7 @@ on:
       - 'site/**'
       - 'data/news/**'
       - 'data/library/**'
+      - 'data/digests/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -41,6 +42,7 @@ jobs:
         working-directory: site
         env:
           PUBLIC_EDITORIAL_API_URL: ${{ vars.PUBLIC_EDITORIAL_API_URL }}
+          PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
         run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v5
