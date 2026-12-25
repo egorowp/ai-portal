@@ -14,7 +14,7 @@
     "Compression",
     "Nemotron"
   ],
-  "status": "published",
+  "status": "rejected",
   "created_at": "2026-12-10T20:54:08.374475+00:00",
   "summary": "Nemotron‑3.5‑Content‑Safety‑FP8‑LLM‑Compressor — компрессированная версия модели Nemotron‑3.5, оптимизированная для обеспечения безопасности контента и использующая 8‑битную (FP8) квантовку для уменьшения размера и ускорения вывода.",
   "content": {
@@ -24,11 +24,11 @@
   },
   "review": {
     "assigned_to": null,
-    "reviewed_by": "val",
-    "reviewed_at": "2026-12-19T12:55:55.251Z",
-    "decision": "approve",
-    "comment": "",
-    "revision": 1,
+    "reviewed_by": "ai-agent",
+    "reviewed_at": "2026-12-25T12:16:55.581940+00:00",
+    "decision": "reject",
+    "comment": "Нет описания в первоисточнике: снято с сайта фильтром качества",
+    "revision": 2,
     "history": [
       {
         "action": "generated",
@@ -51,8 +51,18 @@
         "actor": "github-actions[bot]",
         "timestamp": "2026-12-19T12:56:46.007Z",
         "comment": "GitHub Pages deployment completed successfully"
+      },
+      {
+        "action": "reject",
+        "status": "rejected",
+        "actor": "ai-agent",
+        "actor_name": "Фильтр качества (по решению редакции)",
+        "timestamp": "2026-12-25T12:16:55.581940+00:00",
+        "comment": "Нет описания в первоисточнике: снято с сайта фильтром качества",
+        "reason": "empty"
       }
-    ]
+    ],
+    "reject_reason": "empty"
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",

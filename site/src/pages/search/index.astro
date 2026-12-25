@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Поиск — AI Portal" description="Поиск по новостям и библиотеке AI Portal.">
+  <h1>Поиск</h1>
+  <form class="search-form" role="search" action={`${base}/search/`}>
+    <input id="search-input" name="q" type="search" placeholder="Например: агенты, трансформер, Hugging Face" autocomplete="off" aria-label="Поисковый запрос" />
+    <button class="button" type="submit">Найти</button>
+  </form>
+  <p id="search-status" class="muted" aria-live="polite"></p>
+  <div id="search-results" class="search-results"></div>
+  <style>
+    .search-form{display:flex;gap:8px;margin:16px 0}
+    .search-form input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:10px;padding:11px 14px;font:inherit;background:#fff}
+    .search-form button{border:0;cursor:pointer;font:inherit}
+    .search-results{display:grid;gap:12px}
+    .search-results h2{font-size:18px;margin:4px 0 6px}
+    .search-results p{margin:0}
+  </style>
+  <script define:vars={{ indexUrl: `${base}/search-index.json` }}>
+    const input = document.getElementById('search-input');
+    const status = document.getElementById('search-status');
+    const results = document.getElementById('search-results');
+    const normalize = (value) => String(value || '').toLowerCase().replace(/ё/g, 'е');
+    let index = null;
+
+    async function loadIndex() {
+      if (index) return index;
+      const response = await fetch(indexUrl);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      index = (await response.json()).map((item) => ({
+        ...item, nt: normalize(item.t), nk: normalize(item.k), ns: normalize(item.s), nb: normalize(item.b),
+      }));
+      return index;
+    }
+
+    // Every word must occur somewhere; matches in the title weigh most.
+    function score(item, words) {
+      let total = 0;
+      for (const word of words) {
+        const points = (item.nt.includes(word) ? 6 : 0) + (item.nk.includes(word) ? 3 : 0)
+          + (item.ns.includes(word) ? 2 : 0) + (item.nb.includes(word) ? 1 : 0);
+        if (!points) return 0;
+        total += points;
+      }
+      return total;
+    }
+
+    function render(found, query) {
+      results.replaceChildren();
+      status.textContent = found.length
+        ? `Найдено: ${found.length}`
+        : `По запросу «${query}» ничего не нашлось. Попробуйте другое слово.`;
+      for (const item of found.slice(0, 50)) {
+        const card = document.createElement('article');
+        card.className = 'card';
+        const meta = document.createElement('p');
+        meta.className = 'tag';
+        meta.textContent = item.d ? `${item.g} · ${item.d}` : item.g;
+        const title = document.createElement('h2');
+        const link = document.createElement('a');
+        link.href = item.u;
+        link.textContent = item.t;
+        title.append(link);
+        const summary = document.createElement('p');
+        summary.className = 'muted';
+        summary.textContent = item.s;
+        card.append(meta, title, summary);
+        results.append(card);
+      }
+    }
+
+    async function search(query) {
+      const words = normalize(query).split(/\s+/).filter((word) => word.length > 1);
+      if (!words.length) { results.replaceChildren(); status.textContent = ''; return; }
+      status.textContent = 'Ищу…';
+      try {
+        const items = await loadIndex();
+        const found = items
+          .map((item) => ({ item, points: score(item, words) }))
+          .filter((entry) => entry.points > 0)
+          .sort((a, b) => b.points - a.points)
+          .map((entry) => entry.item);
+        render(found, query.trim());
+      } catch (error) {
+        status.textContent = 'Не удалось загрузить поиск. Обновите страницу.';
+      }
+    }
+
+    const initial = new URLSearchParams(location.search).get('q') || '';
+    input.value = initial;
+    if (initial) search(initial);
+    let timer;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const url = new URL(location.href);
+        if (input.value.trim()) url.searchParams.set('q', input.value.trim()); else url.searchParams.delete('q');
+        history.replaceState(null, '', url);
+        search(input.value);
+      }, 200);
+    });
+  </script>
+</Base>

@@ -15,7 +15,15 @@ const levels = [
   ['pro', 'Для специалистов'],
 ] as const;
 ---
-<Base title={`${entry.title} — AI Portal`} description={entry.summary}>
+<Base title={`${entry.title} — AI Portal`} description={entry.summary} type="article" published={entry.site_published_at || entry.created_at} jsonLd={{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.title,
+  description: entry.summary,
+  inLanguage: 'ru',
+  articleSection: meta.title,
+  publisher: { '@type': 'Organization', name: 'AI Portal' },
+}}>
   <p class="tag"><a href="/ai-portal/library/">Библиотека</a> · <a href={`/ai-portal/library/${entry.category}/`}>{meta.title}</a></p>
   <h1>{entry.title}</h1>
   <p class="muted">{entry.summary}</p>

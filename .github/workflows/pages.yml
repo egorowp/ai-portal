@@ -53,6 +53,10 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Mark deployed articles as published
         uses: actions/github-script@v7
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ vars.TELEGRAM_CHANNEL_ID }}
         with:
           script: |
             // Only articles that were approved in the checked-out commit went into
@@ -82,6 +86,7 @@ jobs:
               })
               .map(name => `${directory}/${name}`));
             core.info(`Approved articles and library entries included in this build: ${built.length}`);
+            const published = [];
             for (const filePath of built) {
               const name = path.basename(filePath);
               const current = await github.rest.repos.getContent({ owner, repo, path: filePath, ref: branch });
@@ -106,4 +111,36 @@ jobs:
                 message: `chore(editorial): mark ${article.slug || name} as published [skip ci]`
               });
               core.info(`Marked ${name} as published after successful Pages deployment`);
+              const library = filePath.match(/^data\/library\/([^/]+)\//);
+              published.push({
+                title: article.title,
+                summary: article.summary || '',
+                page: library ? `library/${library[1]}/${article.slug}/` : `news/${article.slug}/`,
+              });
             }
+
+            // Announce newly published pages in the Telegram channel. The bot
+            // must be an administrator of the channel. Failures only warn.
+            const token = process.env.TELEGRAM_BOT_TOKEN;
+            const channel = process.env.TELEGRAM_CHANNEL_ID;
+            if (!token || !channel) {
+              core.info('Telegram channel is not configured; skipping announcements');
+              return;
+            }
+            const site = (process.env.SITE_URL || `https://${owner}.github.io/${repo}/`).replace(/\/?$/, '/');
+            for (const item of published) {
+              const summary = item.summary.length > 600 ? `${item.summary.slice(0, 600).replace(/\s+\S*$/, '')}…` : item.summary;
+              const text = `${item.title}\n\n${summary}\n\n${site}${item.page}`;
+              try {
+                const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ chat_id: channel, text }),
+                });
+                if (!response.ok) core.warning(`Telegram announcement failed for ${item.page}: HTTP ${response.status}`);
+              } catch (error) {
+                core.warning(`Telegram announcement failed for ${item.page}: ${error.message}`);
+              }
+              await new Promise(resolve => setTimeout(resolve, 1500));
+            }
+            core.info(`Announced ${published.length} pages in Telegram`);

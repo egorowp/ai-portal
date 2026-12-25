@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, '');
 ---
-<Base title="Editorial Review — AI Portal" description="Редакционная проверка материалов AI Portal">
+<Base title="Editorial Review — AI Portal" description="Редакционная проверка материалов AI Portal" noindex>
   <section class="editorial" data-api-base={apiBase}>
     <div class="page-head">
       <div><p class="eyebrow">AI PORTAL / WORKSPACE</p><h1>Editorial Review</h1><p class="muted">Проверка, редактирование и публикационное решение по материалам AI Agent.</p></div>
