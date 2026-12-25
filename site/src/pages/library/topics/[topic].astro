@@ -1,17 +1,18 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import ArticleList from '../../../components/ArticleList.astro';
+import LevelSwitch from '../../../components/LevelSwitch.astro';
 import { topics } from '../../../data/articles';
 export function getStaticPaths() {
   return topics(2).map((topic) => ({ params: { topic: topic.slug }, props: { topic } }));
 }
 const { topic } = Astro.props;
 ---
-<Base title={`${topic.label} — AI Portal`} description={`Материалы AI Portal по теме «${topic.label}».`}>
-  <section class="hero">
-    <p class="tag"><a href="/ai-portal/library/">AI PORTAL / LIBRARY</a> / ТЕМЫ</p>
+<Base section="library" title={`${topic.label} — AI Portal`} description={`Материалы AI Portal по теме «${topic.label}».`}>
+  <section class="page-head">
+    <p class="meta"><a href="/ai-portal/library/">Библиотека</a> · Темы</p>
     <h1>{topic.label}</h1>
-    <p class="muted">Материалов по теме: {topic.items.length}</p>
+    <LevelSwitch />
   </section>
   <ArticleList items={topic.items} />
 </Base>

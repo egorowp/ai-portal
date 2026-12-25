@@ -1,4 +1,8 @@
 ---
+import '@fontsource-variable/geologica/index.css';
+import '@fontsource-variable/golos-text/index.css';
+import '../styles/global.css';
+import Dots from '../components/Dots.astro';
 interface Props {
   title?: string;
   description?: string;
@@ -8,6 +12,10 @@ interface Props {
   /** Schema.org object, rendered as JSON-LD. */
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
+  /** Menu item to highlight. */
+  section?: 'news' | 'library' | 'digest';
+  /** Pages written for one audience switch the reader to its level. */
+  level?: 'kids' | 'pro';
 }
 const {
   title = 'AI Portal',
@@ -16,8 +24,15 @@ const {
   published,
   jsonLd,
   noindex = false,
+  section,
+  level,
 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const menu = [
+  ['news', 'Новости'],
+  ['library', 'Библиотека'],
+  ['digest', 'Дайджест'],
+] as const;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL(`${base}/og-default.png`, Astro.site).href;
 const metaDescription = description.replace(/\s+/g, ' ').trim().slice(0, 300);
@@ -28,7 +43,7 @@ const analyticsBeacon = analyticsToken && !noindex ? JSON.stringify({ token: ana
 const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
 ---
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-level={level || 'general'} data-page-level={level}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -50,36 +65,61 @@ const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
     <meta name="twitter:card" content="summary_large_image" />
     {ldJson && <script type="application/ld+json" set:html={ldJson} />}
     {analyticsBeacon && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={analyticsBeacon}></script>}
-    <style is:global>
-      :root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#172033;background:#f7f8fb}
-      *{box-sizing:border-box}body{margin:0}a{color:#2457c5;text-decoration:none}
-      header,main,footer{max-width:1080px;margin:auto;padding:24px}
-      header{display:flex;justify-content:space-between;gap:20px;align-items:center;border-bottom:1px solid #e5e7eb}
-      nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}.brand{font-weight:800;color:#172033}
-      .hero{padding:48px 0}.muted{color:#657087}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-      .card{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:20px}
-      .tag{font-size:12px;color:#58657b}.button{display:inline-block;background:#172033;color:white;padding:11px 16px;border-radius:10px}
-      .section{margin-top:32px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-      .chips a{background:white;border:1px solid #e5e7eb;border-radius:999px;padding:6px 12px;font-size:14px}
-      .card{scroll-margin-top:16px;overflow-wrap:anywhere}.grid .card h2{font-size:20px;line-height:1.3}
-      .prose{white-space:pre-line;line-height:1.6}.grid+.grid{margin-top:16px}
-      footer{color:#657087;font-size:13px;border-top:1px solid #e5e7eb;margin-top:50px}
-    </style>
+    <noscript><style is:inline>.lv{display:block!important}.switch,.switch-label{display:none!important}</style></noscript>
+    <script is:inline>
+      // Runs before the first paint so that the page never flashes another level.
+      (() => {
+        const levels = ['kids', 'general', 'pro'];
+        const root = document.documentElement;
+        const key = 'ai-portal-level';
+        const saved = () => { try { return localStorage.getItem(key); } catch { return null; } };
+        const apply = (level, save) => {
+          if (!levels.includes(level)) return;
+          root.dataset.level = level;
+          if (save) { try { localStorage.setItem(key, level); } catch {} }
+          document.querySelectorAll('[data-set-level]').forEach((button) =>
+            button.setAttribute('aria-pressed', String(button.dataset.setLevel === level)));
+        };
+        const fromHash = () => apply(location.hash.slice(1), true);
+        apply(saved());
+        if (root.dataset.pageLevel) apply(root.dataset.pageLevel, true);
+        fromHash();
+        addEventListener('hashchange', fromHash);
+        addEventListener('DOMContentLoaded', () => apply(root.dataset.level));
+        addEventListener('click', (event) => {
+          const button = event.target.closest?.('[data-set-level]');
+          if (button) apply(button.dataset.setLevel, true);
+        });
+      })();
+    </script>
   </head>
   <body>
-    <header>
-      <a class="brand" href="/ai-portal/">AI PORTAL</a>
-      <nav>
-        <a href="/ai-portal/kids/">Детям</a>
-        <a href="/ai-portal/news/">Новости</a>
-        <a href="/ai-portal/pro/">Для специалистов</a>
-        <a href="/ai-portal/library/">Библиотека</a>
-        <a href="/ai-portal/digest/">Дайджест</a>
-        <a href="/ai-portal/search/">Поиск</a>
-        <a href="/ai-portal/editorial/">Editorial</a>
+    <a class="skip" href="#main">К содержанию</a>
+    <header class="site-header wrap">
+      <a class="brand" href={`${base}/`}>
+        <span class="logo" aria-hidden="true"><Dots rings={0} /><Dots rings={1} /><Dots rings={2} /></span>
+        AI Portal
+      </a>
+      <nav aria-label="Разделы">
+        {menu.map(([key, label]) => <a href={`${base}/${key}/`} aria-current={section === key ? 'true' : undefined}>{label}</a>)}
       </nav>
+      <a class="search-link" href={`${base}/search/`}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M16.5 16.5 21 21" /></svg>
+        <span>Поиск</span>
+      </a>
     </header>
-    <main><slot /></main>
-    <footer>AI Portal · Независимый образовательный проект об искусственном интеллекте</footer>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>Независимый образовательный проект об искусственном интеллекте</span>
+        <nav aria-label="Дополнительно">
+          <a href={`${base}/kids/`}>Для школьников</a>
+          <a href={`${base}/pro/`}>Для специалистов</a>
+          <a href={`${base}/rss.xml`}>RSS новостей</a>
+          <a href={`${base}/digest/rss.xml`}>RSS дайджеста</a>
+          <a href={`${base}/editorial/`}>Вход для редакторов</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>

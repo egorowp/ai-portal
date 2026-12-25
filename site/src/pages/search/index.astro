@@ -3,27 +3,48 @@ import Base from '../../layouts/Base.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base title="Поиск — AI Portal" description="Поиск по новостям и библиотеке AI Portal.">
+  <div class="page-head">
   <h1>Поиск</h1>
   <form class="search-form" role="search" action={`${base}/search/`}>
     <input id="search-input" name="q" type="search" placeholder="Например: агенты, трансформер, Hugging Face" autocomplete="off" aria-label="Поисковый запрос" />
     <button class="button" type="submit">Найти</button>
   </form>
+  <div id="search-tabs" class="search-tabs" role="group" aria-label="Где искать" hidden>
+    <button type="button" data-tab="all" aria-pressed="true"></button>
+    <button type="button" data-tab="news" aria-pressed="false"></button>
+    <button type="button" data-tab="library" aria-pressed="false"></button>
+  </div>
   <p id="search-status" class="muted" aria-live="polite"></p>
+  </div>
   <div id="search-results" class="search-results"></div>
-  <style>
-    .search-form{display:flex;gap:8px;margin:16px 0}
-    .search-form input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:10px;padding:11px 14px;font:inherit;background:#fff}
-    .search-form button{border:0;cursor:pointer;font:inherit}
-    .search-results{display:grid;gap:12px}
-    .search-results h2{font-size:18px;margin:4px 0 6px}
-    .search-results p{margin:0}
-  </style>
   <script define:vars={{ indexUrl: `${base}/search-index.json` }}>
     const input = document.getElementById('search-input');
     const status = document.getElementById('search-status');
     const results = document.getElementById('search-results');
     const normalize = (value) => String(value || '').toLowerCase().replace(/ё/g, 'е');
+    const tabs = document.getElementById('search-tabs');
+    const TABS = { all: 'Всё', news: 'Новости', library: 'Библиотека' };
+    let tab = 'all';
     let index = null;
+    let last = { found: [], query: '', words: [] };
+
+    /** Text with the query words wrapped in <mark>, built without innerHTML. */
+    function highlight(text, words) {
+      const fragment = document.createDocumentFragment();
+      const plain = normalize(text);
+      let at = 0;
+      while (at < text.length) {
+        const hits = words.map((word) => [plain.indexOf(word, at), word.length]).filter(([start]) => start >= 0);
+        if (!hits.length) break;
+        const [start, length] = hits.sort((a, b) => a[0] - b[0] || b[1] - a[1])[0];
+        const mark = document.createElement('mark');
+        mark.textContent = text.slice(start, start + length);
+        fragment.append(text.slice(at, start), mark);
+        at = start + length;
+      }
+      fragment.append(text.slice(at));
+      return fragment;
+    }
 
     async function loadIndex() {
       if (index) return index;
@@ -47,33 +68,44 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       return total;
     }
 
-    function render(found, query) {
+    function render() {
+      const { found, query, words } = last;
+      const groups = { all: found, news: found.filter((item) => !item.l), library: found.filter((item) => item.l) };
       results.replaceChildren();
-      status.textContent = found.length
-        ? `Найдено: ${found.length}`
-        : `По запросу «${query}» ничего не нашлось. Попробуйте другое слово.`;
-      for (const item of found.slice(0, 50)) {
-        const card = document.createElement('article');
-        card.className = 'card';
+      tabs.hidden = !found.length;
+      for (const button of tabs.children) {
+        button.textContent = `${TABS[button.dataset.tab]}, ${groups[button.dataset.tab].length}`;
+        button.setAttribute('aria-pressed', String(button.dataset.tab === tab));
+      }
+      if (!found.length) status.textContent = `По запросу «${query}» ничего не нашлось. Попробуйте другое слово.`;
+      else status.textContent = groups[tab].length ? `Найдено: ${groups[tab].length}` : 'В этом разделе ничего не нашлось.';
+      for (const item of groups[tab].slice(0, 50)) {
+        const row = document.createElement('article');
         const meta = document.createElement('p');
-        meta.className = 'tag';
-        meta.textContent = item.d ? `${item.g} · ${item.d}` : item.g;
+        meta.className = 'meta';
+        meta.textContent = item.d ? `${item.d} · ${item.g}` : item.g;
+        const body = document.createElement('div');
         const title = document.createElement('h2');
         const link = document.createElement('a');
         link.href = item.u;
-        link.textContent = item.t;
+        link.append(highlight(item.t, words));
         title.append(link);
         const summary = document.createElement('p');
-        summary.className = 'muted';
-        summary.textContent = item.s;
-        card.append(meta, title, summary);
-        results.append(card);
+        summary.append(highlight(item.s, words));
+        body.append(title, summary);
+        row.append(meta, body);
+        results.append(row);
       }
     }
 
+    tabs.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-tab]');
+      if (button) { tab = button.dataset.tab; render(); }
+    });
+
     async function search(query) {
       const words = normalize(query).split(/\s+/).filter((word) => word.length > 1);
-      if (!words.length) { results.replaceChildren(); status.textContent = ''; return; }
+      if (!words.length) { results.replaceChildren(); tabs.hidden = true; status.textContent = ''; return; }
       status.textContent = 'Ищу…';
       try {
         const items = await loadIndex();
@@ -82,7 +114,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           .filter((entry) => entry.points > 0)
           .sort((a, b) => b.points - a.points)
           .map((entry) => entry.item);
-        render(found, query.trim());
+        last = { found, query: query.trim(), words };
+        render();
       } catch (error) {
         status.textContent = 'Не удалось загрузить поиск. Обновите страницу.';
       }

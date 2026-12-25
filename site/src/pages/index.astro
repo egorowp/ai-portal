@@ -1,17 +1,55 @@
 ---
 import Base from '../layouts/Base.astro';
+import ArticleList from '../components/ArticleList.astro';
+import LevelArt from '../components/LevelArt.astro';
+import LevelSwitch from '../components/LevelSwitch.astro';
+import LevelText from '../components/LevelText.astro';
+import TermList from '../components/TermList.astro';
+import { articles, dayLabel, digests, publicDate, startPath } from '../data/articles';
+const [lead, ...rest] = articles;
+const latest = digests[0];
 ---
 <Base title="AI Portal — понятный искусственный интеллект">
-  <section class="hero">
-    <p class="tag">ОТКРЫТЫЕ ЗНАНИЯ ОБ ИСКУССТВЕННОМ ИНТЕЛЛЕКТЕ</p>
-    <h1>Искусственный интеллект —<br/>понятно на любом уровне</h1>
-    <p class="muted">Новости, исследования, инструменты и практические руководства. От первых шагов до инженерных деталей.</p>
-    <a class="button" href="/ai-portal/news/">Перейти к материалам</a>
+  <section class="panel hero">
+    <div class="hero-title">
+      <h1>Искусственный интеллект на&nbsp;вашем уровне</h1>
+      <LevelArt />
+      <div>
+        <p class="switch-label">Как вам объяснять?</p>
+        <LevelSwitch />
+      </div>
+    </div>
+    {lead && (
+      <div class="hero-news">
+        <p class="meta">Свежая новость · {dayLabel(publicDate(lead))} · {lead.source}</p>
+        <h2>{lead.title}</h2>
+        <LevelText content={lead.content} fallback={lead.summary || lead.description} limit={600} />
+        <a class="text-link" href={`/ai-portal/news/${lead.slug}/`}>Читать новость</a>
+      </div>
+    )}
   </section>
-  <section class="grid">
-    <article class="card"><h2>Для школьников</h2><p class="muted">Объяснения простым языком, аналогии и безопасные эксперименты.</p><a href="/ai-portal/kids/">Открыть раздел →</a></article>
-    <article class="card"><h2>Новости и практика</h2><p class="muted">Главные события, продукты и применение ИИ.</p><a href="/ai-portal/news/">Открыть раздел →</a></article>
-    <article class="card"><h2>Для специалистов</h2><p class="muted">Технические детали, модели, инструменты и исследования.</p><a href="/ai-portal/pro/">Открыть раздел →</a></article>
-    <article class="card"><h2>Библиотека знаний</h2><p class="muted">Систематизированная база понятий, моделей и руководств.</p><a href="/ai-portal/library/">Открыть раздел →</a></article>
+  {rest.length > 0 && (
+    <section class="section">
+      <h2>Новости</h2>
+      <ArticleList items={rest.slice(0, 6)} heading="h3" />
+      <a class="button outline" href="/ai-portal/news/">Все новости</a>
+    </section>
+  )}
+  {startPath.length > 0 && (
+    <section class="section start">
+      <div class="section-head">
+        <h2>С чего начать</h2>
+        <p>Понятия по порядку: каждое следующее опирается на предыдущее.</p>
+        <a class="text-link" href="/ai-portal/library/">Вся библиотека</a>
+      </div>
+      <TermList items={startPath} numbered />
+    </section>
+  )}
+  <section class="section digest-band">
+    <div>
+      <h2>Дайджест по понедельникам</h2>
+      <p>Главные материалы прошедшей недели в одном выпуске.</p>
+    </div>
+    <a class="button" href={latest ? `/ai-portal/digest/${latest.id}/` : '/ai-portal/digest/'}>{latest ? 'Открыть выпуск' : 'О дайджесте'}</a>
   </section>
 </Base>

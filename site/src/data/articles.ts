@@ -1,6 +1,14 @@
 const PUBLIC_STATUSES = ['approved', 'published'];
 
-const sortKey = (item: any): string => String(item.published_at || item.created_at || '');
+/** When readers could first see the article: deployment, else approval, else the source date. */
+export const publicDate = (item: any): string => String(
+  item.site_published_at
+  || (item.review?.decision === 'approve' && item.review.reviewed_at)
+  || item.published_at || item.created_at || ''
+);
+
+// Batches go live on one day, so the source date orders articles within a day.
+const sortKey = (item: any): string => `${publicDate(item).slice(0, 10)} ${item.published_at || item.created_at || ''}`;
 
 /** Approved and published news, newest first. */
 export const articles = (Object.values(
@@ -16,6 +24,24 @@ export function excerpt(text: unknown, limit = 260): string {
   const cut = value.slice(0, limit);
   const lastSpace = cut.lastIndexOf(' ');
   return `${(lastSpace > limit * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s.,;:—-]+$/, '')}…`;
+}
+
+/** "25 декабря", with the year only when it is not the current one. */
+export function dayLabel(value: unknown): string {
+  const date = new Date(String(value || ''));
+  if (Number.isNaN(date.getTime())) return '';
+  const year = (d: Date) => d.toLocaleDateString('ru-RU', { year: 'numeric', timeZone: 'Europe/Moscow' });
+  return date.toLocaleDateString('ru-RU', {
+    day: 'numeric', month: 'long', timeZone: 'Europe/Moscow',
+    ...(year(date) === year(new Date()) ? {} : { year: 'numeric' }),
+  });
+}
+
+/** Russian plural: plural(4, 'материал', 'материала', 'материалов'). */
+export function plural(n: number, one: string, few: string, many: string): string {
+  const tens = n % 100, units = n % 10;
+  if (units === 1 && tens !== 11) return one;
+  return units >= 2 && units <= 4 && (tens < 12 || tens > 14) ? few : many;
 }
 
 /** URL-safe slug that keeps Cyrillic letters. */
@@ -63,6 +89,29 @@ export const libraryEntries = Object.entries(
   .map(([path, entry]: [string, any]) => ({ ...entry, category: path.split('/').slice(-2)[0] }))
   .filter((entry) => PUBLIC_STATUSES.includes(entry.status) && entry.category in LIBRARY_CATEGORIES)
   .sort((a, b) => String(a.title).localeCompare(String(b.title), 'ru')) as any[];
+
+/** Reading order for newcomers: each concept builds on the previous one. */
+const START_PATH = ['iskusstvennyj-intellekt', 'mashinnoe-obuchenie', 'nejronnaya-set', 'transformer', 'bolshaya-yazykovaya-model'];
+export const startPath = START_PATH
+  .map((slug) => libraryEntries.find((entry) => entry.category === 'terms' && entry.slug === slug))
+  .filter(Boolean) as any[];
+
+// How each term shows up in article texts, inflected Russian forms included.
+const TERM_PATTERNS: Record<string, RegExp> = {
+  'bolshaya-yazykovaya-model': /\bLLM|языков\S* модел/i,
+  'diffuzionnaya-model': /диффузион|\bdiffusion/i,
+  'mashinnoe-obuchenie': /машинн\S* обучени|machine learning/i,
+  'nejronnaya-set': /нейросет|нейронн\S* сет/i,
+  'obuchenie-s-podkrepleniem': /обучени\S* с подкреплени|reinforcement learning/i,
+  'open-source-model': /open[- ]weights|открыт\S* (?:\S+ )?модел/i,
+  transformer: /трансформер|\btransformer/i,
+};
+
+/** Library terms mentioned in an article. */
+export function termsIn(article: any, limit = 3): any[] {
+  const text = [article.title, article.summary, ...Object.values(article.content || {}), ...(article.tags || [])].join(' ');
+  return libraryEntries.filter((entry) => entry.category === 'terms' && TERM_PATTERNS[entry.slug]?.test(text)).slice(0, limit);
+}
 
 /** Weekly digests from data/digests/*.json, newest first. */
 export const digests = (Object.values(

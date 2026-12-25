@@ -1,0 +1,16 @@
+---
+interface Props { items: any[]; numbered?: boolean }
+const { items, numbered = false } = Astro.props;
+const Tag = numbered ? 'ol' : 'ul';
+---
+<Tag class="terms">
+  {items.map((entry, index) => (
+    <li>
+      {numbered && <span class="num" aria-hidden="true">{index + 1}</span>}
+      <div>
+        <h3><a href={`/ai-portal/library/${entry.category}/${entry.slug}/`}>{entry.title}</a></h3>
+        <p>{entry.summary}</p>
+      </div>
+    </li>
+  ))}
+</Tag>

@@ -1,0 +1,17 @@
+---
+/** The level mark: one circle, seven or more. The more circles, the more detail. */
+interface Props { rings: number }
+const { rings } = Astro.props;
+const step = 200 / (2 * rings + 1);
+const circles = rings === 0 ? [{ x: 100, y: 100, r: 92 }] : [];
+if (rings > 0) {
+  for (let row = -rings; row <= rings; row++) {
+    const count = 2 * rings + 1 - Math.abs(row);
+    for (let i = 0; i < count; i++) {
+      circles.push({ x: 100 + (i - (count - 1) / 2) * step, y: 100 + row * step * 0.866, r: step * 0.43 });
+    }
+  }
+}
+const center = Math.floor(circles.length / 2);
+---
+<svg class="dots" aria-hidden="true" viewBox="0 0 200 200" fill="currentColor">{circles.map((c, i) => <circle class={i === center && rings > 0 ? 'center' : undefined} cx={c.x.toFixed(1)} cy={c.y.toFixed(1)} r={c.r.toFixed(1)} />)}</svg>

@@ -1,22 +1,29 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { digests } from '../../data/articles';
+import { digests, plural } from '../../data/articles';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Base title="Дайджест — AI Portal" description="Еженедельная подборка главных материалов AI Portal об искусственном интеллекте.">
-  <h1>Еженедельный дайджест</h1>
-  <p class="muted">Каждый понедельник — лучшие материалы прошедшей недели. Подписаться можно через <a href={`${base}/digest/rss.xml`}>RSS дайджеста</a>.</p>
-  {digests.length ? (
-    <div class="grid">
-      {digests.map((digest) => (
-        <article class="card">
-          <p class="tag">{digest.items.length} материалов{digest.library?.length ? ` · ${digest.library.length} в библиотеке` : ''}</p>
-          <h2><a href={`${base}/digest/${digest.id}/`}>{digest.title}</a></h2>
-          <p class="muted">{digest.items.slice(0, 3).map((item: any) => item.title).join(' · ')}</p>
-        </article>
-      ))}
+<Base section="digest" title="Дайджест — AI Portal" description="Еженедельная подборка главных материалов AI Portal об искусственном интеллекте.">
+  <section class="panel yellow issue-head">
+    <div>
+      <h1>Дайджест</h1>
+      <p>Каждый понедельник: главные материалы прошедшей недели.</p>
     </div>
-  ) : (
-    <div class="card"><h2>Первый дайджест скоро</h2><p class="muted">Он появится в понедельник после недели с опубликованными материалами.</p></div>
-  )}
+    <a class="button" href={`${base}/digest/rss.xml`}>Подписаться по RSS</a>
+  </section>
+  <section class="section">
+    {digests.length ? (
+      <div class="feed">
+        {digests.map((digest) => (
+          <article>
+            <p class="meta">{digest.items.length} {plural(digest.items.length, 'материал', 'материала', 'материалов')}{digest.library?.length ? ` · ${digest.library.length} в библиотеке` : ''}</p>
+            <h2><a href={`${base}/digest/${digest.id}/`}>{digest.title.replace(/^Дайджест AI Portal: /, '')}</a></h2>
+            <p>{digest.items.slice(0, 3).map((item: any) => item.title).join(' · ')}</p>
+          </article>
+        ))}
+      </div>
+    ) : (
+      <div class="note"><h2>Первый дайджест скоро</h2><p>Он появится в понедельник после недели с опубликованными материалами.</p></div>
+    )}
+  </section>
 </Base>

@@ -1,0 +1,16 @@
+---
+import Dots from './Dots.astro';
+const levels = [
+  ['kids', 'Просто', 'школьникам', 0],
+  ['general', 'Понятно', 'всем', 1],
+  ['pro', 'Подробно', 'специалистам', 2],
+] as const;
+---
+<div class="switch" role="group" aria-label="Уровень объяснения">
+  {levels.map(([key, label, audience, rings]) => (
+    <button type="button" data-set-level={key} aria-pressed="false">
+      <Dots rings={rings} />
+      <span>{label}<small>{audience}</small></span>
+    </button>
+  ))}
+</div>

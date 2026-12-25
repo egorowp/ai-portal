@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { LIBRARY_CATEGORIES, articles, excerpt, libraryEntries } from '../data/articles';
+import { LIBRARY_CATEGORIES, articles, dayLabel, excerpt, libraryEntries, publicDate } from '../data/articles';
 
 /** Compact index of every public page for the client-side search. */
 export const GET: APIRoute = () => {
@@ -11,7 +11,7 @@ export const GET: APIRoute = () => {
     b: excerpt([article.content?.general, article.content?.pro].join(' '), 1200),
     u: `${base}/news/${article.slug}/`,
     g: article.source || 'Новости',
-    d: String(article.site_published_at || article.published_at || article.created_at || '').slice(0, 10),
+    d: dayLabel(publicDate(article)),
   }));
   const library = libraryEntries.map((entry) => ({
     t: entry.title,
@@ -21,6 +21,7 @@ export const GET: APIRoute = () => {
     u: `${base}/library/${entry.category}/${entry.slug}/`,
     g: `Библиотека · ${LIBRARY_CATEGORIES[entry.category].title}`,
     d: '',
+    l: true,
   }));
   return new Response(JSON.stringify([...library, ...news]), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
