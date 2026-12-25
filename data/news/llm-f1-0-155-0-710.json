@@ -14,7 +14,7 @@
     "F1-score",
     "хакатон"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-25T12:14:20.131210+00:00",
   "signals": {
     "priority": 55
@@ -54,10 +54,18 @@
         "actor_name": "Val",
         "timestamp": "2026-12-25T12:33:05.227Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-25T12:33:34.427Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "gemini",
   "ai_model": "gemini-3.8-flash",
-  "generated_at": "2026-12-25T12:16:11.419439+00:00"
+  "generated_at": "2026-12-25T12:16:11.419439+00:00",
+  "site_published_at": "2026-12-25T12:33:34.427Z"
 }
