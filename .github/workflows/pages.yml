@@ -42,7 +42,8 @@ jobs:
         working-directory: site
         env:
           PUBLIC_EDITORIAL_API_URL: ${{ vars.PUBLIC_EDITORIAL_API_URL }}
-          PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
+          # The Web Analytics token is public: it is part of every page anyway.
+          PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN || 'c212eb3c323b478c8cefe740e89e5707' }}
         run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -130,6 +131,7 @@ jobs:
               return;
             }
             const site = (process.env.SITE_URL || `https://${owner}.github.io/${repo}/`).replace(/\/?$/, '/');
+            let announced = 0;
             for (const item of published) {
               const summary = item.summary.length > 600 ? `${item.summary.slice(0, 600).replace(/\s+\S*$/, '')}…` : item.summary;
               const text = `${item.title}\n\n${summary}\n\n${site}${item.page}`;
@@ -139,10 +141,15 @@ jobs:
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({ chat_id: channel, text }),
                 });
-                if (!response.ok) core.warning(`Telegram announcement failed for ${item.page}: HTTP ${response.status}`);
+                if (response.ok) {
+                  announced += 1;
+                } else {
+                  const details = await response.json().catch(() => ({}));
+                  core.warning(`Telegram announcement failed for ${item.page}: HTTP ${response.status} ${details.description || ''}`.trim());
+                }
               } catch (error) {
                 core.warning(`Telegram announcement failed for ${item.page}: ${error.message}`);
               }
               await new Promise(resolve => setTimeout(resolve, 1500));
             }
-            core.info(`Announced ${published.length} pages in Telegram`);
+            core.info(`Announced ${announced} of ${published.length} pages in Telegram`);
