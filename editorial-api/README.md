@@ -93,7 +93,17 @@ The Pages workflow passes this variable to Astro during build. After pushing cha
 - `GET /api/session` checks the current token and returns the signed-in editor.
 - `GET /health` reports Worker and configuration status.
 
-The current login attempt counter is in-memory per Worker isolate and is only a basic mitigation. For production use, also configure Cloudflare Rate Limiting for `POST /api/login` (for example, limit repeated requests per IP). Do not rely on CORS as authentication; all protected API routes verify the signed session.
+Login attempts are limited in two layers. The `LOGIN_LIMITER` binding in `wrangler.toml` uses [Cloudflare Rate Limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) to allow at most 10 `POST /api/login` requests per minute per IP across Worker instances (it needs Wrangler 4.36 or later, which `package.json` pins). On top of that, an in-memory counter locks an IP out for 15 minutes after 5 failed attempts within one Worker isolate. Do not rely on CORS as authentication; all protected API routes verify the signed session.
+
+## Tests
+
+```bash
+npm ci
+npm test        # node:test via tsx: review rules, file paths, sessions, login limits
+npm run typecheck
+```
+
+CI runs both on every pull request.
 
 ## API routes
 

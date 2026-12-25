@@ -47,7 +47,7 @@ const libraryDir = (env: Env) => env.GITHUB_LIBRARY_DIR || 'data/library';
  * "library/<category>/slug.json", which the client sends URL-encoded as one
  * path segment.
  */
-function filePath(env: Env, filename: string): string {
+export function filePath(env: Env, filename: string): string {
   if (/^[a-z0-9][a-z0-9-]{0,119}\.json$/i.test(filename)) return `${env.GITHUB_CONTENT_DIR}/${filename}`;
   const library = filename.match(/^library\/([a-z]+)\/([a-z0-9][a-z0-9-]{0,119}\.json)$/i);
   if (library && LIBRARY_CATEGORIES.includes(library[1])) return `${libraryDir(env)}/${library[1]}/${library[2]}`;

@@ -228,6 +228,10 @@ export async function authenticatePassword(
     throw new ConfigError('SESSION_SECRET is not set.', 'Editorial authentication is not configured.');
   }
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (env.LOGIN_LIMITER) {
+    const { success } = await env.LOGIN_LIMITER.limit({ key: `login:${ip}` });
+    if (!success) throw Object.assign(new Error('Too many login attempts. Try again in a minute.'), { status: 429 });
+  }
   const now = Date.now();
   let state = attempts.get(ip);
   if (!state || now > state.resetAt) {
