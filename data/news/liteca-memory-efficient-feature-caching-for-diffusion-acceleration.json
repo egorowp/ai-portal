@@ -1,7 +1,8 @@
 {
   "id": "0223f70ae0017382",
   "slug": "liteca-memory-efficient-feature-caching-for-diffusion-acceleration",
-  "title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
+  "title": "LiteCa: ускорение диффузионных моделей с экономным расходом памяти",
+  "original_title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
   "url": "http://arxiv.org/abs/2612.06318v1",
   "source": "arXiv",
   "published_at": "2026-12-03T18:59:52Z",

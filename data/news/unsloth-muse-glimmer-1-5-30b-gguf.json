@@ -1,7 +1,8 @@
 {
   "id": "05b71eb7d440b21f",
   "slug": "unsloth-muse-glimmer-1-5-30b-gguf",
-  "title": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+  "title": "Muse-Glimmer 1.5 30B: сборка модели от Unsloth в формате GGUF",
+  "original_title": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
   "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF",
   "source": "Hugging Face",
   "published_at": "2026-12-18T22:10:22.000Z",

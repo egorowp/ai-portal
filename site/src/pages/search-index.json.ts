@@ -7,7 +7,7 @@ export const GET: APIRoute = () => {
   const news = articles.map((article) => ({
     t: article.title,
     s: excerpt(article.summary || article.description, 220),
-    k: [...(article.tags || []), article.source || ''].join(' '),
+    k: [...(article.tags || []), article.source || '', article.original_title || ''].join(' '),
     b: excerpt([article.content?.general, article.content?.pro].join(' '), 1200),
     u: `${base}/news/${article.slug}/`,
     g: article.source || 'Новости',

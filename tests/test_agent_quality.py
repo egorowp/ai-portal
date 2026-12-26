@@ -78,7 +78,7 @@ class RankingTests(unittest.TestCase):
 
 
 class ContentContractTests(unittest.TestCase):
-    BASE = {"summary": "s", "kids": "k", "general": "g", "pro": "p", "tags": ["AI"]}
+    BASE = {"title": "Новая модель для кода", "summary": "s", "kids": "k", "general": "g", "pro": "p", "tags": ["AI"]}
 
     def test_optional_fields_get_defaults(self):
         generated = agent_main.validate_generated_content(json.dumps(self.BASE))
@@ -98,6 +98,19 @@ class ContentContractTests(unittest.TestCase):
             agent_main.validate_generated_content(json.dumps({**self.BASE, "fact_check": "одна строка"}))
         with self.assertRaises(ValueError):
             agent_main.validate_generated_content(json.dumps({**self.BASE, "worth_publishing": "yes"}))
+
+    def test_title_must_be_a_russian_headline(self):
+        generated = agent_main.validate_generated_content(json.dumps(
+            {**self.BASE, "title": " OmniAct: одна политика\n для робота "}))
+        self.assertEqual(generated["title"], "OmniAct: одна политика для робота")
+        for title in (None, "", "acme/runner", "OmniAct: One Policy", "Новая модель " * 20):
+            with self.subTest(title=title), self.assertRaises(ValueError):
+                agent_main.validate_generated_content(json.dumps({**self.BASE, "title": title}))
+
+    def test_rejected_source_needs_no_title(self):
+        generated = agent_main.validate_generated_content(json.dumps(
+            {**self.BASE, "title": "", "worth_publishing": False}))
+        self.assertFalse(generated["worth_publishing"])
 
     def test_prompt_gets_only_source_material(self):
         source = agent_main.source_for_prompt({"title": "T", "description": "D", "generation_error": "x",

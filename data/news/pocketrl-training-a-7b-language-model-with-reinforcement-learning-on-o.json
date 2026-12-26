@@ -1,7 +1,8 @@
 {
   "id": "03ca44f38ad720db",
   "slug": "pocketrl-training-a-7b-language-model-with-reinforcement-learning-on-o",
-  "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+  "title": "PocketRL: обучение с подкреплением для модели на 7 млрд параметров на одной RTX 5090",
+  "original_title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
   "url": "http://arxiv.org/abs/2611.37942v1",
   "source": "arXiv",
   "published_at": "2026-11-27T18:58:10Z",

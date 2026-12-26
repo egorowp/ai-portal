@@ -1,7 +1,8 @@
 {
   "id": "8b6ae744b966b638",
   "slug": "self-sparsifying-representations-in-joint-embedding-predictive-archite",
-  "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
+  "title": "S²-JEPA: модель сама регулирует разреженность представлений",
+  "original_title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
   "url": "http://arxiv.org/abs/2612.29447v1",
   "source": "arXiv",
   "published_at": "2026-12-17T18:59:58Z",

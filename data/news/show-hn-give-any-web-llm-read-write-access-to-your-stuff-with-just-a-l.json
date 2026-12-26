@@ -1,7 +1,8 @@
 {
   "id": "11df0ce18fa42d2a",
   "slug": "show-hn-give-any-web-llm-read-write-access-to-your-stuff-with-just-a-l",
-  "title": "Show HN: Give any Web-LLM read/write access to your stuff with just a link (PCP)",
+  "title": "PCP: доступ к вашим данным для любой веб-версии LLM по одной ссылке",
+  "original_title": "Show HN: Give any Web-LLM read/write access to your stuff with just a link (PCP)",
   "url": "https://github.com/thom-heinrich/piratecontextprotocol",
   "source": "Hacker News",
   "published_at": "2026-12-22T20:11:22Z",

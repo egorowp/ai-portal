@@ -66,6 +66,9 @@ def check_news(record: dict) -> list[str]:
         problems.append("slug must be a non-empty string")
     if record.get("status") not in STATUSES:
         problems.append(f"status {record.get('status')!r} is not one of {sorted(STATUSES)}")
+    original = record.get("original_title")
+    if original is not None and (not isinstance(original, str) or not original.strip()):
+        problems.append("original_title must be a non-empty string")
     if "tags" in record and not _strings(record["tags"]):
         problems.append("tags must be a list of strings")
     if "fact_check" in record and not _strings(record["fact_check"]):

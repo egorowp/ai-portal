@@ -222,7 +222,7 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
     try { const parsed = new URL(a.url); if (['http:', 'https:'].includes(parsed.protocol)) sourceUrl = parsed.href; } catch {}
     editorPanel.innerHTML = `
       <div class="editor-top"><div><h2>${escapeHtml(a.title)}</h2><p class="meta">${escapeHtml(origin({ ...a, category: selected.filename.match(/^library\/([a-z]+)\//)?.[1] } as Article))} · Статус: ${escapeHtml(a.status)} · AI: ${escapeHtml((a as any).ai_provider || '—')} / ${escapeHtml((a as any).ai_model || '—')}</p>${sourceUrl !== '#' ? `<a class="source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Открыть первоисточник ↗</a>` : ''}</div><span class="pill ${escapeHtml(a.status)}">${escapeHtml(a.status)}</span></div>
-      <div class="field"><label for="article-title">Заголовок</label><input id="article-title" maxlength="240" value="${escapeHtml(a.title)}"></div>
+      <div class="field"><label for="article-title">Заголовок</label><input id="article-title" maxlength="240" value="${escapeHtml(a.title)}">${a.original_title ? `<p class="muted">В источнике: ${escapeHtml(a.original_title as string)}</p>` : ''}</div>
       <div class="field"><label for="article-summary">Краткое содержание</label><textarea class="short" id="article-summary">${escapeHtml(a.summary || '')}</textarea></div>
       <div class="field"><label for="article-tags">Теги (через запятую)</label><input id="article-tags" value="${escapeHtml((a.tags || []).join(', '))}"></div>
       ${factCheckBlock(a)}

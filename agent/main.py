@@ -487,6 +487,14 @@ def strip_fences(text: str) -> str:
     return stripped
 
 
+MAX_TITLE_CHARS = 160
+
+
+def is_russian_title(title) -> bool:
+    """True when a title reads as Russian: names may stay Latin, words may not."""
+    return isinstance(title, str) and len(re.findall(r"[а-яё]{3,}", title, flags=re.IGNORECASE)) >= 2
+
+
 def validate_generated_content(raw: str):
     """Parse and validate the common AI Portal content contract."""
     if not isinstance(raw, str) or not raw.strip():
@@ -552,6 +560,15 @@ def validate_generated_content(raw: str):
     skip_reason = generated.get("skip_reason") or ""
     generated["skip_reason"] = skip_reason.strip() if isinstance(skip_reason, str) else ""
 
+    title = generated.get("title")
+    title = re.sub(r"\s+", " ", title).strip() if isinstance(title, str) else ""
+    # A rejected source gets no article, so its title does not matter.
+    if worth and not is_russian_title(title):
+        raise ValueError("AI response field 'title' must be a Russian headline")
+    if worth and len(title) > MAX_TITLE_CHARS:
+        raise ValueError(f"AI response field 'title' must be at most {MAX_TITLE_CHARS} characters")
+    generated["title"] = title
+
     return generated
 
 
@@ -599,6 +616,14 @@ def generate_content(manager: AIProviderManager, source_item):
    источнике нет содержательной информации.
 8. skip_reason — если worth_publishing = false, коротко объясни почему
    на русском языке; иначе пустая строка.
+9. title — заголовок новости на русском языке, до 100 символов:
+   - скажи, что это и что нового или полезного, а не просто назови проект;
+   - названия моделей, продуктов и компаний оставляй в оригинале,
+     например: «PocketRL: дообучение языковой модели на одной RTX 5090»;
+   - не используй имя репозитория вида owner/name, префиксы «Show HN» и
+     «Ask HN» и точку в конце;
+   - без кликбейта, оценок и обещаний, которых нет в источнике;
+   - если заголовок источника уже на русском, верни его без изменений.
 
 ТРЕБОВАНИЯ К ДОСТОВЕРНОСТИ:
 
@@ -621,6 +646,7 @@ def generate_content(manager: AIProviderManager, source_item):
 Обязательная структура:
 
 {{
+  "title": "Заголовок на русском языке",
   "summary": "Краткое содержание",
   "kids": "Материал для школьников",
   "general": "Материал для широкой аудитории",
@@ -638,7 +664,7 @@ def generate_content(manager: AIProviderManager, source_item):
 - Не используй блоки ```json.
 - Не добавляй пояснения до или после JSON.
 - Не возвращай несколько JSON-объектов.
-- Все восемь ключей должны присутствовать.
+- Все девять ключей должны присутствовать.
 - Все текстовые значения должны быть строками.
 - tags должен быть массивом строк.
 - Используй двойные кавычки.
@@ -838,6 +864,11 @@ def main():
                     )
                     time.sleep(DELAY_BETWEEN)
                     continue
+                # Russian sources keep their own headline. The slug still comes
+                # from the source title, so page addresses do not change.
+                if not is_russian_title(source_item.get("title")):
+                    source_item["original_title"] = source_item.get("title")
+                    source_item["title"] = generated["title"]
                 source_item["summary"] = generated["summary"]
                 source_item["content"] = {
                     "kids": generated["kids"],

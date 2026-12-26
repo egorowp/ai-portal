@@ -1,7 +1,8 @@
 {
   "id": "0996bab72735ba7a",
   "slug": "geocompass-a-camera-aware-geometric-vlm-for-spatial-perception-and-rea",
-  "title": "GeoCompass: A Camera-Aware Geometric VLM for Spatial Perception and Reasoning",
+  "title": "GeoCompass: визуально-языковая модель, которая учитывает параметры камеры",
+  "original_title": "GeoCompass: A Camera-Aware Geometric VLM for Spatial Perception and Reasoning",
   "url": "http://arxiv.org/abs/2612.13697v1",
   "source": "arXiv",
   "published_at": "2026-12-08T18:59:35Z",

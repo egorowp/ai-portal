@@ -41,6 +41,7 @@ const jsonLd = {
     <aside class="aside">
       <div>
         <h2>Первоисточник</h2>
+        {article.original_title && <p class="muted original-title">{article.original_title}</p>}
         <a class="button" href={article.url} target="_blank" rel="noopener noreferrer">Открыть оригинал</a>
       </div>
       {terms.length > 0 && <div><h2>Понятия из новости</h2><TermList items={terms} /></div>}
