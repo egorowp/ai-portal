@@ -1,9 +1,10 @@
 ---
 import LevelText from './LevelText.astro';
 import { dayLabel, excerpt, publicDate } from '../data/articles';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 interface Props { items: any[]; level?: 'kids' | 'general' | 'pro'; empty?: string; heading?: 'h2' | 'h3' }
 const { items, level, empty = 'Пока нет опубликованных материалов.', heading: Heading = 'h2' } = Astro.props;
-const href = (article: any) => `/ai-portal/news/${article.slug}/${level ? `#${level}` : ''}`;
+const href = (article: any) => `${base}/news/${article.slug}/${level ? `#${level}` : ''}`;
 const meta = (article: any) => [dayLabel(publicDate(article)), article.source].filter(Boolean).join(' · ');
 const LIMIT = 170;
 ---

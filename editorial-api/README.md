@@ -1,6 +1,6 @@
 # AI Portal Editorial API
 
-Cloudflare Worker for the editorial dashboard at `https://egorowp.github.io/ai-portal/editorial/`.
+Cloudflare Worker for the editorial dashboard at `https://aiponyatno.ru/editorial/`.
 
 The Worker uses personal editor logins and short-lived HMAC-signed bearer sessions. It stores article JSON in the GitHub repository and uses the GitHub Contents API for edits. The GitHub token is never exposed to the browser.
 
@@ -18,7 +18,7 @@ The following non-secret variables are configured in `wrangler.toml`:
 - `GITHUB_REPO = "ai-portal"`
 - `GITHUB_BRANCH = "main"`
 - `GITHUB_CONTENT_DIR = "data/news"`
-- `ALLOWED_ORIGIN = "https://egorowp.github.io"`
+- `ALLOWED_ORIGIN = "https://aiponyatno.ru,https://egorowp.github.io"` — comma-separated list of site origins
 
 ### Secrets
 

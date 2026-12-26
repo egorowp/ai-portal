@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pages: read
   # Pushes made with GITHUB_TOKEN do not start other workflows, so the
   # digest job starts the Pages deployment itself.
   actions: write
@@ -30,6 +31,14 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies
         run: pip install -r requirements.txt
+      - name: Find the site address
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Follows Settings -> Pages -> Custom domain. Without an answer the
+        # scripts use their default address.
+        run: |
+          url="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)" || exit 0
+          echo "SITE_URL=${url/#http:/https:}" >> "$GITHUB_ENV"
       - name: Build the digest
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

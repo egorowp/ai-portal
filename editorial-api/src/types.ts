@@ -11,6 +11,7 @@ export interface Env {
   /** Legacy single shared password, used only when EDITOR_ACCOUNTS is not set. */
   EDITORIAL_ADMIN_PASSWORD?: string;
   SESSION_SECRET: string;
+  /** Comma-separated list of site origins that may call the API. */
   ALLOWED_ORIGIN: string;
   /** Cloudflare Rate Limiting binding from wrangler.toml; absent in tests and old deployments. */
   LOGIN_LIMITER?: RateLimiter;

@@ -2,13 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import ArticleList from '../../components/ArticleList.astro';
 import { articles } from '../../data/articles';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const items = articles.filter((article) => article.content?.kids);
 ---
 <Base level="kids" title="ИИ для школьников — AI Portal" description="Понятные объяснения искусственного интеллекта для школьников 8–14 лет.">
   <section class="panel yellow">
     <h1>ИИ для школьников</h1>
     <p class="intro">Новости об искусственном интеллекте простым языком: с примерами и аналогиями, для школьников 8–14 лет. Каждый материал проверен редактором.</p>
-    <p><a class="button" href="/ai-portal/library/terms/">Словарь простых объяснений</a></p>
+    <p><a class="button" href={`${base}/library/terms/`}>Словарь простых объяснений</a></p>
   </section>
   <section class="section">
     <ArticleList items={items} level="kids" empty="Материалов для школьников пока нет" />

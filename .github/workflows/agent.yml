@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pages: read
 
 concurrency:
   group: ai-content-agent
@@ -87,6 +88,14 @@ jobs:
             echo "Could not push generated content after 4 attempts" >&2
             exit 1
           fi
+      - name: Find the site address
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Follows Settings -> Pages -> Custom domain. Without an answer the
+        # scripts use their default address.
+        run: |
+          url="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)" || exit 0
+          echo "SITE_URL=${url/#http:/https:}" >> "$GITHUB_ENV"
       - name: Notify editors
         if: success()
         env:

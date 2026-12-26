@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NEWS = ROOT / "data/news"
 LIBRARY = ROOT / "data/library"
 DIGESTS = ROOT / "data/digests"
-DEFAULT_SITE_URL = "https://egorowp.github.io/ai-portal/"
+DEFAULT_SITE_URL = "https://aiponyatno.ru/"
 PUBLIC = {"approved", "published"}
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля",
           "августа", "сентября", "октября", "ноября", "декабря"]
