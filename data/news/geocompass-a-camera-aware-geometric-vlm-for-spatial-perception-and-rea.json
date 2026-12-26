@@ -14,7 +14,7 @@
     "spatial reasoning",
     "camera geometry"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-09T18:58:21.348284+00:00",
   "summary": "GeoCompass — это визуально‑языковая модель, которая учитывает параметры камеры как отдельный вход и предсказывает их, объединяя их с геометрическими и семантическими признаками изображения. Благодаря этому модель лучше восстанавливает 3‑D структуру сцены и отвечает на пространственные вопросы, достигая лучших результатов на публичных бенчмарках, используя только RGB‑изображения.",
   "content": {
@@ -44,10 +44,18 @@
         "actor_name": "Val",
         "timestamp": "2026-12-26T07:44:47.579Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-26T07:46:09.448Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",
-  "generated_at": "2026-12-16T01:14:05.119716+00:00"
+  "generated_at": "2026-12-16T01:14:05.119716+00:00",
+  "site_published_at": "2026-12-26T07:46:09.448Z"
 }
