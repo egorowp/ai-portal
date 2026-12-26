@@ -14,7 +14,7 @@
     "Python",
     "open-source"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-07T17:00:20.746407+00:00",
   "summary": "Репозиторий «AI‑Fun‑2027» содержит набор практических материалов по основам искусственного интеллекта и машинного обучения с использованием платформы KNIME и языка Python, доступных в открытом виде на GitHub.",
   "content": {
@@ -44,10 +44,18 @@
         "actor_name": "Val",
         "timestamp": "2026-12-26T07:55:08.982Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-26T07:55:51.738Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",
-  "generated_at": "2026-12-08T16:45:13.814107+00:00"
+  "generated_at": "2026-12-08T16:45:13.814107+00:00",
+  "site_published_at": "2026-12-26T07:55:51.738Z"
 }
