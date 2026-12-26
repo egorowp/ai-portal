@@ -17,7 +17,7 @@
     "Muse",
     "AI"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-23T12:19:30.019789+00:00",
   "signals": {
     "likes": 860,
@@ -60,10 +60,18 @@
         "actor_name": "Val",
         "timestamp": "2026-12-26T07:38:48.656Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-26T07:39:31.685Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",
-  "generated_at": "2026-12-23T12:20:56.542805+00:00"
+  "generated_at": "2026-12-23T12:20:56.542805+00:00",
+  "site_published_at": "2026-12-26T07:39:31.685Z"
 }
