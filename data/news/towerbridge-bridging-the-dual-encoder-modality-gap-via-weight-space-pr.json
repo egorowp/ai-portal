@@ -1,7 +1,8 @@
 {
   "id": "442791943ea0bb14",
   "slug": "towerbridge-bridging-the-dual-encoder-modality-gap-via-weight-space-pr",
-  "title": "TowerBridge: Bridging the Dual-Encoder Modality Gap via Weight-Space Programming",
+  "title": "TowerBridge: правка весов улучшает поиск по картинкам и тексту в моделях типа CLIP",
+  "original_title": "TowerBridge: Bridging the Dual-Encoder Modality Gap via Weight-Space Programming",
   "url": "http://arxiv.org/abs/2611.31233v1",
   "source": "arXiv",
   "published_at": "2026-11-23T18:59:13Z",

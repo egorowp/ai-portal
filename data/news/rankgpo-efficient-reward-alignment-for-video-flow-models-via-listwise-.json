@@ -1,7 +1,8 @@
 {
   "id": "c6d4583c039faeb5",
   "slug": "rankgpo-efficient-reward-alignment-for-video-flow-models-via-listwise-",
-  "title": "RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking",
+  "title": "RankGPO: настройка видеомоделей по ранжированию сгенерированных вариантов",
+  "original_title": "RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking",
   "url": "http://arxiv.org/abs/2612.29448v1",
   "source": "arXiv",
   "published_at": "2026-12-17T18:59:58Z",

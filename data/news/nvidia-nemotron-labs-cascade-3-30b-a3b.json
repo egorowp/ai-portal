@@ -1,7 +1,8 @@
 {
   "id": "e0615c63fafda4e4",
   "slug": "nvidia-nemotron-labs-cascade-3-30b-a3b",
-  "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+  "title": "Nemotron-Labs-Cascade-3-30B-A3B: модель NVIDIA для рассуждений и агентного программирования",
+  "original_title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
   "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
   "source": "Hugging Face",
   "published_at": "2026-12-18T05:31:50.000Z",

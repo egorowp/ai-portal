@@ -109,7 +109,7 @@ const TERM_PATTERNS: Record<string, RegExp> = {
 
 /** Library terms mentioned in an article. */
 export function termsIn(article: any, limit = 3): any[] {
-  const text = [article.title, article.summary, ...Object.values(article.content || {}), ...(article.tags || [])].join(' ');
+  const text = [article.title, article.original_title, article.summary, ...Object.values(article.content || {}), ...(article.tags || [])].join(' ');
   return libraryEntries.filter((entry) => entry.category === 'terms' && TERM_PATTERNS[entry.slug]?.test(text)).slice(0, limit);
 }
 

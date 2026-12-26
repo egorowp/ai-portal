@@ -1,7 +1,8 @@
 {
   "id": "007dc463212410f5",
   "slug": "jacobian-based-versus-unscented-nonlinear-recursive-input-rejection-es",
-  "title": "Jacobian-Based versus Unscented Nonlinear Recursive Input-Rejection Estimation: Joint Identification of Stiffness, Damping, and Bouc-Wen Hysteresis",
+  "title": "Два метода оценки жёсткости и демпфирования конструкций при неизвестной нагрузке: сравнение",
+  "original_title": "Jacobian-Based versus Unscented Nonlinear Recursive Input-Rejection Estimation: Joint Identification of Stiffness, Damping, and Bouc-Wen Hysteresis",
   "url": "http://arxiv.org/abs/2612.22960v1",
   "source": "arXiv",
   "published_at": "2026-12-14T18:59:41Z",

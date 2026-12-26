@@ -24,6 +24,8 @@ export interface Article {
   id: string;
   slug: string;
   title: string;
+  /** Title of the source, kept when the agent wrote a Russian headline. */
+  original_title?: string;
   url: string;
   source?: string;
   published_at?: string | null;

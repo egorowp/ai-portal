@@ -153,6 +153,7 @@ h1 { font-size: 46px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025
 .aside h2 { margin: 0 0 12px; font-size: 20px; font-weight: 600; }
 .aside h3 { font-size: 20px; }
 .aside .button { width: 100%; }
+.original-title { margin: 0 0 12px; overflow-wrap: anywhere; }
 
 /* Digest */
 .issue-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px 48px; }
