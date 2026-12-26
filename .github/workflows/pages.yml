@@ -38,15 +38,18 @@ jobs:
       - name: Install dependencies
         working-directory: site
         run: npm ci
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
       - name: Build Astro site
         working-directory: site
         env:
+          # Follows Settings -> Pages -> Custom domain.
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
           PUBLIC_EDITORIAL_API_URL: ${{ vars.PUBLIC_EDITORIAL_API_URL }}
           # The Web Analytics token is public: it is part of every page anyway.
           PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN || 'c212eb3c323b478c8cefe740e89e5707' }}
         run: npm run build
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -130,7 +133,7 @@ jobs:
               core.info('Telegram channel is not configured; skipping announcements');
               return;
             }
-            const site = (process.env.SITE_URL || `https://${owner}.github.io/${repo}/`).replace(/\/?$/, '/');
+            const site = (process.env.SITE_URL || 'https://aiponyatno.ru/').replace(/^http:/, 'https:').replace(/\/?$/, '/');
             let announced = 0;
             for (const item of published) {
               const summary = item.summary.length > 600 ? `${item.summary.slice(0, 600).replace(/\s+\S*$/, '')}…` : item.summary;

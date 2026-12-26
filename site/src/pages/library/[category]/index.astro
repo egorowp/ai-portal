@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import TermList from '../../../components/TermList.astro';
 import { LIBRARY_CATEGORIES, libraryEntries } from '../../../data/articles';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export function getStaticPaths() {
   return Object.keys(LIBRARY_CATEGORIES)
     .filter((category) => libraryEntries.some((entry) => entry.category === category))
@@ -13,7 +14,7 @@ const entries = libraryEntries.filter((entry) => entry.category === category);
 ---
 <Base section="library" title={`${meta.title} — Библиотека AI Portal`} description={meta.description}>
   <section class="page-head">
-    <p class="meta"><a href="/ai-portal/library/">Библиотека</a></p>
+    <p class="meta"><a href={`${base}/library/`}>Библиотека</a></p>
     <h1>{meta.title}</h1>
     <p class="lead">{meta.description}</p>
   </section>

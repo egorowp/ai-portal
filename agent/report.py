@@ -21,7 +21,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 NEWS = ROOT / "data/news"
 LIBRARY = ROOT / "data/library"
-DEFAULT_EDITORIAL_URL = "https://egorowp.github.io/ai-portal/editorial/"
+DEFAULT_SITE_URL = "https://aiponyatno.ru/"
 
 # Keys must match REJECT_REASONS in editorial-api/src/review.ts.
 REJECT_REASONS = {
@@ -135,7 +135,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--failed", action="store_true", help="report that the agent run failed")
     args = parser.parse_args(argv)
-    editorial_url = os.getenv("EDITORIAL_URL", "").strip() or DEFAULT_EDITORIAL_URL
+    site_url = os.getenv("SITE_URL", "").strip() or DEFAULT_SITE_URL
+    editorial_url = os.getenv("EDITORIAL_URL", "").strip() or f"{site_url.rstrip('/')}/editorial/"
     if args.failed:
         run_url = os.getenv("RUN_URL", "").strip()
         text = "AI Portal: запуск агента завершился ошибкой." + (f"\nЛог: {run_url}" if run_url else "")

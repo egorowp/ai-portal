@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import TermList from '../../components/TermList.astro';
 import { LIBRARY_CATEGORIES, libraryEntries, startPath, topics } from '../../data/articles';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const categories = Object.entries(LIBRARY_CATEGORIES)
   .map(([key, meta]) => ({ key, ...meta, items: libraryEntries.filter((entry) => entry.category === key && !startPath.includes(entry)) }))
   .filter((category) => category.items.length > 0);
@@ -13,7 +14,7 @@ const topicList = topics(2);
     <p class="intro">Если вы только знакомитесь с ИИ, идите по порядку: от общего понятия к языковым моделям.</p>
     <ol class="steps">
       {startPath.map((entry, index) => (
-        <li><a href={`/ai-portal/library/${entry.category}/${entry.slug}/`}>
+        <li><a href={`${base}/library/${entry.category}/${entry.slug}/`}>
           <span class="num" aria-hidden="true">{index + 1}</span>
           <span><strong>{entry.title}</strong><small>{entry.summary}</small></span>
         </a></li>
@@ -29,7 +30,7 @@ const topicList = topics(2);
   <section class="section">
     <h2>Новости по темам</h2>
     {topicList.length ? (
-      <nav class="chips" aria-label="Темы">{topicList.map((topic) => <a href={`/ai-portal/library/topics/${topic.slug}/`}>{topic.label}<span>{topic.items.length}</span></a>)}</nav>
+      <nav class="chips" aria-label="Темы">{topicList.map((topic) => <a href={`${base}/library/topics/${topic.slug}/`}>{topic.label}<span>{topic.items.length}</span></a>)}</nav>
     ) : <p class="muted">Темы появятся, когда наберётся несколько опубликованных материалов с общими тегами.</p>}
   </section>
 </Base>

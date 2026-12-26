@@ -234,9 +234,13 @@ site/                  Astro frontend
 - `cd editorial-api && npm test` — тесты Editorial API: правила редактуры и причин отклонения, пути к файлам, сессии и ограничение попыток входа.
 - Вход в редакторку ограничен Cloudflare Rate Limiting (10 попыток в минуту с одного IP) и блокировкой IP на 15 минут после 5 неудачных попыток.
 
+### Адрес сайта
+
+Сайт открывается по адресу из `Settings → Pages → Custom domain` (`aiponyatno.ru`). Сборка, анонсы в Telegram, дайджест и сводка редакторам берут его из настроек GitHub Pages. После смены домена запустите `Actions → Deploy AI Portal → Run workflow`, добавьте новый адрес в `ALLOWED_ORIGIN` (`editorial-api/wrangler.toml`), разверните Worker и замените токен аналитики: он привязан к домену.
+
 ### Аналитика
 
-Сайт подключает [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) (без cookies), только если задана Actions Variable `PUBLIC_CF_ANALYTICS_TOKEN`: в панели Cloudflare откройте Web Analytics → Add a site, укажите `egorowp.github.io`, выберите ручную установку и скопируйте токен из сниппета. Редакторская панель не отслеживается.
+Сайт подключает [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) (без cookies), только если задана Actions Variable `PUBLIC_CF_ANALYTICS_TOKEN`: в панели Cloudflare откройте Web Analytics → Add a site, укажите `aiponyatno.ru`, выберите ручную установку и скопируйте токен из сниппета. Редакторская панель не отслеживается.
 
 ### Еженедельный дайджест
 
@@ -268,7 +272,7 @@ site/                  Astro frontend
 
 Редакторская панель доступна по адресу:
 
-`https://egorowp.github.io/ai-portal/editorial/`
+`https://aiponyatno.ru/editorial/`
 
 Она использует отдельный Cloudflare Worker из каталога `editorial-api/`. Worker хранит GitHub token только на сервере и предоставляет каждому редактору личный вход (логин и пароль), подписанную сессию на 8 часов, редактирование Kids / General / Pro, редакционные решения, историю, сравнение и восстановление версий.
 

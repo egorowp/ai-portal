@@ -5,6 +5,7 @@ import LevelSwitch from '../../../components/LevelSwitch.astro';
 import LevelText from '../../../components/LevelText.astro';
 import TermList from '../../../components/TermList.astro';
 import { LIBRARY_CATEGORIES, libraryEntries } from '../../../data/articles';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export function getStaticPaths() {
   return libraryEntries.map((entry) => ({ params: { category: entry.category, slug: entry.slug }, props: { entry } }));
 }
@@ -24,7 +25,7 @@ const related = (entry.related || [])
   publisher: { '@type': 'Organization', name: 'AI Portal' },
 }}>
   <div class="article-head">
-    <p class="meta"><a href="/ai-portal/library/">Библиотека</a> · <a href={`/ai-portal/library/${entry.category}/`}>{meta.title}</a></p>
+    <p class="meta"><a href={`${base}/library/`}>Библиотека</a> · <a href={`${base}/library/${entry.category}/`}>{meta.title}</a></p>
     <h1>{entry.title}</h1>
     <p class="lead">{entry.summary}</p>
   </div>
