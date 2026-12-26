@@ -414,10 +414,35 @@ def rfc822_to_iso(value: str | None) -> str | None:
     return parsed.astimezone(timezone.utc).isoformat()
 
 
+XML_ENTITIES = {"amp", "lt", "gt", "quot", "apos"}
+INVALID_XML_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+NAMED_ENTITY = re.compile(r"&([A-Za-z][A-Za-z0-9]*);")
+
+
+def sanitize_feed_xml(xml_text: str) -> str:
+    """Make a slightly broken feed parseable as XML."""
+    import html
+
+    def numeric(match):
+        name = match.group(1)
+        if name in XML_ENTITIES:
+            return match.group(0)
+        value = html.unescape(match.group(0))
+        return "".join(f"&#{ord(ch)};" for ch in value) if value != match.group(0) else ""
+
+    text = INVALID_XML_CHARS.sub("", (xml_text or "").lstrip("\ufeff \t\r\n"))
+    return NAMED_ENTITY.sub(numeric, text)
+
+
 def parse_feed(xml_text: str) -> list[dict]:
     """Parse RSS 2.0 or Atom into dicts with title, url, description, published_at."""
     import xml.etree.ElementTree as ET
-    root = ET.fromstring(xml_text)
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        # Blogs sometimes ship HTML entities (&nbsp;), control characters or
+        # a BOM that strict XML rejects; clean them and try once more.
+        root = ET.fromstring(sanitize_feed_xml(xml_text))
     entries = []
     if root.tag.endswith("rss") or root.find("channel") is not None:
         for node in root.iter("item"):
@@ -458,7 +483,7 @@ def collect_feeds(limit, source_cfg):
         try:
             entries = parse_feed(get_text(feed["url"]))
         except Exception as exc:  # One broken feed must not stop the others.
-            errors.append(f"{feed.get('name') or feed['url']}: {type(exc).__name__}")
+            errors.append(f"{feed.get('name') or feed['url']}: {type(exc).__name__} {exc}".strip())
             continue
         tags = feed.get("tags") or ["AI"]
         for entry in entries[: int(feed.get("max_items", limit))]:
