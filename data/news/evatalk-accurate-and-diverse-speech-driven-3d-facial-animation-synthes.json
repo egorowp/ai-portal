@@ -15,7 +15,7 @@
     "generative AI",
     "computer vision"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-08T16:43:32.671186+00:00",
   "summary": "EVATalk — метод синтеза реалистичной 3D-анимации лица и движений головы по речи на базе эмпирического вариационного автоэнкодера (EVA). Раздельное сэмплирование скрытых переменных позволяет повысить выразительность мимики без ущерба для точности артикуляции губ, а потоковая версия EVATalk-RT ускоряет генерацию в 12 раз.",
   "content": {
@@ -45,10 +45,18 @@
         "actor_name": "Val",
         "timestamp": "2026-12-26T07:45:17.955Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-26T07:46:52.742Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "gemini",
   "ai_model": "gemini-3.8-flash",
-  "generated_at": "2026-12-13T19:57:21.867877+00:00"
+  "generated_at": "2026-12-13T19:57:21.867877+00:00",
+  "site_published_at": "2026-12-26T07:46:52.742Z"
 }
