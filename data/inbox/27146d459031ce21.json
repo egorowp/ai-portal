@@ -1,0 +1,20 @@
+{
+  "id": "27146d459031ce21",
+  "slug": "pingdotgg-t3os",
+  "title": "pingdotgg/t3os",
+  "url": "https://github.com/pingdotgg/t3os",
+  "source": "GitHub",
+  "published_at": "2026-12-21T09:14:37Z",
+  "description": "An OS for your agents. Pretty sloppy. Early alpha. Be careful. Темы: ai-agents, autoinstall, claude-code, codex, computer-use, homelab, mini-pc, self-hosted. Язык: Python.",
+  "tags": [
+    "open-source",
+    "GitHub",
+    "AI"
+  ],
+  "status": "review",
+  "created_at": "2026-12-26T11:41:23.653473+00:00",
+  "signals": {
+    "stars": 1065,
+    "forks": 65
+  }
+}

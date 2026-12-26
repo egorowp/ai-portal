@@ -1,0 +1,18 @@
+{
+  "id": "b73ededb6bb0ce6b",
+  "slug": "deepseek-v4-1-flash-1214-token-factory",
+  "title": "DeepSeek V4.1 Flash 1214 появилась в Token Factory. Что о ней выяснилось за две недели",
+  "url": "https://habr.com/ru/companies/selectel/articles/1125282/?utm_campaign=1125282&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: машинное обучение",
+  "published_at": "2026-12-25T15:30:30+00:00",
+  "description": "В каталоге Token Factory , сервиса Selectel для инференса с оплатой за токены, появилась DeepSeek V4.1 Flash 1214. Модель доступна в бете под алиасом deepseek-v4.1-flash-1214. Она принимает текст и изображения, держит контекст до 1 048 576 токенов, умеет рассуждать, вызывать инструменты и отвечать в структурированном формате.&nbsp; Китайская DeepSeek выпустила это обновление 14 декабря. С тех пор модель проверили независимые лаборатории и блогеры. Рассказываем, что подтвердилось, что нет и что из этого важно при подключении через Token Factory.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-26T11:41:26.906211+00:00",
+  "signals": {
+    "priority": 55
+  },
+  "language": "ru"
+}
