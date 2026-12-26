@@ -14,7 +14,7 @@
     "future",
     "dystopia"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-23T12:19:27.772416+00:00",
   "signals": {
     "points": 145,
@@ -56,10 +56,18 @@
         "actor_name": "Val",
         "timestamp": "2026-12-26T07:42:53.595Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-26T07:43:28.612Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",
-  "generated_at": "2026-12-23T12:20:50.566476+00:00"
+  "generated_at": "2026-12-23T12:20:50.566476+00:00",
+  "site_published_at": "2026-12-26T07:43:28.612Z"
 }
