@@ -14,7 +14,7 @@
     "регулирование ИИ",
     "regulatory capture"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-09T18:58:20.505421+00:00",
   "summary": "В публикации на Hacker News автор критикует чрезмерное доверие к заявлениям руководителей ИИ-корпораций и хайп вокруг возможностей LLM, утверждая, что призывы бизнеса к государственному регулированию направлены на регуляторный захват (regulatory capture) и устранение конкурентов.",
   "content": {
@@ -44,10 +44,18 @@
         "actor_name": "Val",
         "timestamp": "2026-12-26T07:54:08.664Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-26T07:54:36.397Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "gemini",
   "ai_model": "gemini-3.8-flash",
-  "generated_at": "2026-12-13T19:57:48.359528+00:00"
+  "generated_at": "2026-12-13T19:57:48.359528+00:00",
+  "site_published_at": "2026-12-26T07:54:36.397Z"
 }
