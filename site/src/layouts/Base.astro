@@ -37,6 +37,8 @@ const menu = [
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL(`${base}/og-default.png`, Astro.site).href;
 const metaDescription = description.replace(/\s+/g, ' ').trim().slice(0, 300);
+// Set from the TELEGRAM_CHANNEL_ID variable; a private channel has no public link.
+const telegramChannel = /^@(\w+)$/.exec((import.meta.env.PUBLIC_TELEGRAM_CHANNEL || '').trim())?.[1];
 // "</script>" inside a string would end the JSON-LD block early.
 // Cloudflare Web Analytics: no cookies, enabled only when the token is set.
 const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN || '';
@@ -117,6 +119,7 @@ const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
         <nav aria-label="Дополнительно">
           <a href={`${base}/kids/`}>Для школьников</a>
           <a href={`${base}/pro/`}>Для специалистов</a>
+          {telegramChannel && <a href={`https://t.me/${telegramChannel}`}>Telegram-канал</a>}
           <a href={`${base}/rss.xml`}>RSS новостей</a>
           <a href={`${base}/digest/rss.xml`}>RSS дайджеста</a>
           <a href={`${base}/editorial/`}>Вход для редакторов</a>

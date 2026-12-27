@@ -4,29 +4,26 @@
     python -m agent.digest --dry-run  # print it without writing or sending
 
 Writes data/digests/<ISO year>-W<week>.json, which the site shows at
-/digest/ and in /digest/rss.xml (usable by RSS-to-email services), and
-posts the digest to the Telegram channel when TELEGRAM_BOT_TOKEN and
-TELEGRAM_CHANNEL_ID are set. A week that already has a digest, or has
-fewer than DIGEST_MIN_ITEMS articles, is skipped.
+/digest/ and in /digest/rss.xml (usable by RSS-to-email services). A week
+that already has a digest, or has fewer than DIGEST_MIN_ITEMS articles, is
+skipped. agent.channel posts the digest to Telegram after the site is deployed.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from datetime import date, datetime, time as dt_time, timedelta, timezone
 from pathlib import Path
-from urllib.request import Request, urlopen
 
+from agent.channel import format_digest, site_address
 from agent.main import env_int, parse_timestamp, priority, save_json
 
 ROOT = Path(__file__).resolve().parents[1]
 NEWS = ROOT / "data/news"
 LIBRARY = ROOT / "data/library"
 DIGESTS = ROOT / "data/digests"
-DEFAULT_SITE_URL = "https://aiponyatno.ru/"
 PUBLIC = {"approved", "published"}
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля",
           "августа", "сентября", "октября", "ноября", "декабря"]
@@ -96,28 +93,6 @@ def build_digest(start: date, end: date, news: list[dict], library: list[tuple[s
     }
 
 
-def format_telegram(digest: dict, site_url: str) -> str:
-    site = site_url.rstrip("/") + "/"
-    lines = [digest["title"], ""]
-    for index, item in enumerate(digest["items"], 1):
-        lines.append(f"{index}. {item['title']}")
-        lines.append(f"{site}news/{item['slug']}/")
-    if digest["library"]:
-        lines += ["", "Новое в библиотеке:"]
-        for item in digest["library"]:
-            lines.append(f"• {item['title']} — {site}library/{item['category']}/{item['slug']}/")
-    lines += ["", f"Весь дайджест: {site}digest/{digest['id']}/"]
-    return "\n".join(lines)[:4000]
-
-
-def send_telegram(token: str, chat_id: str, text: str) -> None:
-    body = json.dumps({"chat_id": chat_id, "text": text, "disable_web_page_preview": True}).encode()
-    request = Request(f"https://api.telegram.org/bot{token}/sendMessage", data=body, method="POST",
-                      headers={"Content-Type": "application/json"})
-    with urlopen(request, timeout=20) as response:
-        response.read()
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
@@ -126,9 +101,7 @@ def main(argv: list[str] | None = None) -> int:
     news = [record for _, record in load(NEWS, "*.json")]
     library = [(path.parent.name, record) for path, record in load(LIBRARY, "*/*.json")]
     digest = build_digest(start, end, news, library, env_int("DIGEST_SIZE", 7, minimum=1))
-    site_url = os.getenv("SITE_URL", "").strip() or DEFAULT_SITE_URL
-    text = format_telegram(digest, site_url)
-    print(text)
+    print(format_digest(digest, site_address()))
     if args.dry_run:
         return 0
     target = DIGESTS / f"{digest['id']}.json"
@@ -141,16 +114,6 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     save_json(DIGESTS, digest["id"], digest)
     print(f"[OK] wrote {target.relative_to(ROOT)}")
-    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-    channel = os.getenv("TELEGRAM_CHANNEL_ID", "").strip()
-    if token and channel:
-        try:
-            send_telegram(token, channel, text)
-            print("[OK] digest posted to the Telegram channel")
-        except Exception as exc:  # The digest is saved; a failed post must not fail the run.
-            print(f"[WARN] Telegram channel post failed: {type(exc).__name__}")
-    else:
-        print("[INFO] Telegram channel is not configured; digest saved only")
     return 0
 
 
