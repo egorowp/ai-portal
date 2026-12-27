@@ -22,7 +22,7 @@
     "Claude поддерживает диалоговый режим"
   ],
   "tags": [],
-  "status": "approved",
+  "status": "published",
   "source": "ai-agent",
   "created_at": "2026-12-26T11:48:16.199030+00:00",
   "generated_at": "2026-12-26T11:48:16.199030+00:00",
@@ -50,7 +50,15 @@
         "actor_name": "Val",
         "timestamp": "2026-12-27T10:17:48.895Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-27T10:18:39.141Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
-  }
+  },
+  "site_published_at": "2026-12-27T10:18:39.141Z"
 }
