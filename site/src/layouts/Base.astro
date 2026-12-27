@@ -3,6 +3,8 @@ import '@fontsource-variable/geologica/index.css';
 import '@fontsource-variable/golos-text/index.css';
 import '../styles/global.css';
 import Dots from '../components/Dots.astro';
+import { excerpt } from '../data/articles';
+import { cardImage } from '../data/cards';
 import { GOOGLE_SITE_VERIFICATION } from '../data/verification';
 interface Props {
   title?: string;
@@ -35,8 +37,10 @@ const menu = [
   ['digest', 'Дайджест'],
 ] as const;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const image = new URL(`${base}/og-default.png`, Astro.site).href;
-const metaDescription = description.replace(/\s+/g, ' ').trim().slice(0, 300);
+const image = new URL(`${base}${cardImage(Astro.url.pathname.slice(base.length))}`, Astro.site).href;
+const metaDescription = excerpt(description, 300);
+// Messengers show the site name on its own line.
+const socialTitle = title.replace(/ — (?:Библиотека )?AI Portal$/, '');
 // Set from the TELEGRAM_CHANNEL_ID variable; a private channel has no public link.
 const telegramChannel = /^@(\w+)$/.exec((import.meta.env.PUBLIC_TELEGRAM_CHANNEL || '').trim())?.[1];
 // "</script>" inside a string would end the JSON-LD block early.
@@ -54,15 +58,19 @@ const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
     <title>{title}</title>
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title="AI Portal — новости" href={`${base}/rss.xml`} />
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="48x48" />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />
     <meta property="og:site_name" content="AI Portal" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:type" content={type} />
-    <meta property="og:title" content={title} />
+    <meta property="og:title" content={socialTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={socialTitle} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     {type === 'article' && published && <meta property="article:published_time" content={published} />}

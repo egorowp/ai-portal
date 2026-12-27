@@ -32,7 +32,8 @@ h1 { font-size: 46px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025
 .meta { margin: 0; font-size: 15px; color: var(--muted); }
 .meta a { color: inherit; }
 .prose { white-space: pre-line; }
-.lead { margin: 0; font-size: 21px; line-height: 1.45; color: var(--muted); }
+.prose code { display: block; margin: 12px 0; padding: 16px; overflow-x: auto; border: 1.5px solid; border-radius: 14px; font: 15px/1.5 ui-monospace, Consolas, monospace; white-space: pre; }
+.lead { margin: 0; font-size: 21px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 8px; z-index: 1; padding: 10px 16px; background: #fff; }
 
@@ -99,6 +100,7 @@ h1 { font-size: 46px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025
 /* Home */
 .hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; }
 .hero-title { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.hero-title .intro { max-width: 480px; margin: 0; font-size: 19px; }
 .hero .level-art .dots { display: block; width: 190px; height: 190px; }
 .switch-label { margin: 0 0 12px; font-size: 18px; }
 .hero-news { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; padding-left: 44px; border-left: 1.5px solid; }
@@ -115,16 +117,16 @@ h1 { font-size: 46px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025
 .feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 20px 32px; }
 .feed article { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 16px 0 8px; border-top: 2px solid var(--ink); }
 .feed h2, .feed h3 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
-.feed p { margin: 0; }
+.feed p { margin: 0; overflow-wrap: anywhere; }
 .feed p:not(.meta) { color: var(--muted); }
-.feed h2 a, .feed h3 a, .terms h3 a, .steps a, .issue h2 a, .search-results h2 a { color: var(--ink); text-decoration: none; }
-.feed h2 a:hover, .feed h3 a:hover, .terms h3 a:hover, .issue h2 a:hover, .search-results h2 a:hover { color: var(--blue); }
+.feed h2 a, .feed h3 a, .terms h2 a, .terms h3 a, .steps a, .issue h2 a, .search-results h2 a { color: var(--ink); text-decoration: none; }
+.feed h2 a:hover, .feed h3 a:hover, .terms h2 a:hover, .terms h3 a:hover, .issue h2 a:hover, .search-results h2 a:hover { color: var(--blue); }
 
 /* Library */
 .terms { margin: 0; padding: 0; list-style: none; }
 .terms li { display: flex; gap: 8px; padding: 18px 0; border-top: 1px solid var(--line); }
 .terms .num { flex: none; width: 28px; font: 700 20px/1.3 var(--head); color: var(--blue); }
-.terms h3 { margin: 0 0 6px; font-size: 22px; font-weight: 600; }
+.terms h2, .terms h3 { margin: 0 0 6px; font-size: 22px; font-weight: 600; }
 .terms p { margin: 0; color: var(--muted); }
 .terms.columns, .columns > .terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 0 32px; }
 .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; margin: 36px 0 0; padding: 0; list-style: none; }
@@ -256,7 +258,7 @@ mark { padding: 0 2px; border-radius: 3px; background: var(--yellow); color: var
   .switch .dots { width: 17px; height: 17px; }
   .switch small { display: none; }
 
-  .feed h2, .feed h3, .terms h3 { font-size: 20px; }
+  .feed h2, .feed h3, .terms h2, .terms h3 { font-size: 20px; }
   .page-head { padding: 24px 0; }
   .page-head h1 { font-size: 36px; }
   .article-head { padding: 24px 0; }

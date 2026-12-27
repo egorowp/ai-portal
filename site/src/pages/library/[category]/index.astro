@@ -18,7 +18,7 @@ const entries = libraryEntries.filter((entry) => entry.category === category);
     <h1>{meta.title}</h1>
     <p class="lead">{meta.description}</p>
   </section>
-  <div class="columns"><TermList items={entries} /></div>
+  <div class="columns"><TermList items={entries} heading="h2" /></div>
   {category === 'tools' && comparisons.length > 0 && (
     <section class="section columns">
       <h2>Сравнения сервисов</h2>
