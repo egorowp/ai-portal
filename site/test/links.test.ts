@@ -19,6 +19,18 @@ test('Russian endings are recognised', () => {
   assert.deepEqual(linked('LLM‑агенты ошибаются.', llm), ['LLM']);
 });
 
+test('other names of a term are recognised', () => {
+  const quantization = entry('terms', 'kvantizaciya-modeli', 'Квантизация модели');
+  const fineTuning = entry('terms', 'doobuchenie-fine-tuning', 'Дообучение (fine-tuning)');
+  const trainingSet = entry('terms', 'obuchayushchaya-vyborka', 'Обучающая выборка');
+  assert.deepEqual(linked('Есть FP8‑квантование.', quantization), ['FP8‑квантование']);
+  assert.deepEqual(linked('При квантовке до 4 бит', quantization), ['квантовке']);
+  assert.deepEqual(linked('Квантовый компьютер и кванты', quantization), []);
+  assert.deepEqual(linked('Подходит для тонкой настройки.', fineTuning), ['тонкой настройки']);
+  assert.deepEqual(linked('В обучающей базе есть ошибки.', trainingSet), ['обучающей базе']);
+  assert.deepEqual(linked('Обучающий курс', trainingSet), []);
+});
+
 test('names with versions match, look-alikes do not', () => {
   assert.deepEqual(linked('Вышла Llama 3.', llama), ['Llama']);
   assert.deepEqual(linked('Это Llama.', llama), ['Llama']);
