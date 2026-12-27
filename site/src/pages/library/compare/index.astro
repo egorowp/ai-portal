@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TermList from '../../../components/TermList.astro';
+import { comparisons } from '../../../data/articles';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const description = 'Цены, бесплатные возможности и доступ из России по официальным страницам сервисов, с датой проверки.';
+---
+<Base section="library" title="Сравнения ИИ-сервисов — Библиотека AI Portal" description={description}>
+  <section class="page-head">
+    <p class="meta"><a href={`${base}/library/`}>Библиотека</a></p>
+    <h1>Сравнения сервисов</h1>
+    <p class="lead">{description}</p>
+  </section>
+  <div class="columns"><TermList items={comparisons} /></div>
+</Base>

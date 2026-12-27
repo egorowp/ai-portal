@@ -1,0 +1,564 @@
+{
+  "slug": "generatory-kartinok",
+  "title": "Какой генератор картинок выбрать",
+  "status": "published",
+  "stale_after_days": 60,
+  "summary": "Adobe Firefly, ChatGPT, Gemini, Midjourney, Алиса AI, ГигаЧат и Шедеврум: цены, права на картинки и что правила сервисов говорят о России.",
+  "choose": [
+    {
+      "need": "Нужен сервис, который официально работает в России",
+      "answer": "Алиса AI, ГигаЧат и Шедеврум. Adobe Firefly прямо недоступен в России, для ChatGPT и Gemini она не входит в список стран. Midjourney о России ничего не пишет."
+    },
+    {
+      "need": "Хочется попробовать бесплатно",
+      "answer": "Подойдут все, кроме Midjourney: у него на сайте нет бесплатной пробы, есть только ограниченная в приложении niji・journey."
+    },
+    {
+      "need": "Картинка нужна для рекламы, товара или сайта",
+      "answer": "Проверьте права до начала работы. У Шедеврума и Алисы AI коммерческое использование прямо разрешено с платной опцией, у ГигаЧата нужен отдельный договор, у Midjourney картинки принадлежат подписчику."
+    },
+    {
+      "need": "Картинки не должны видеть другие",
+      "answer": "В Midjourney работы по умолчанию видны всем, скрытый режим есть только в тарифах Pro и Mega. В Шедевруме настройка приватности входит в подписку Про."
+    }
+  ],
+  "not_checked": [
+    "Качество картинок. Мы сравниваем условия, а не то, кто рисует красивее.",
+    "Точное число бесплатных картинок: сервисы не называют его на открытых нами страницах, а справка ChatGPT о картинках не открылась.",
+    "Цену Adobe Firefly в долларах: нам открылась только страница с ценами для Чили."
+  ],
+  "related": [
+    "terms/diffuzionnaya-model",
+    "terms/prompt",
+    "guides/kak-pisat-horoshie-prompty"
+  ],
+  "sources": {
+    "f-plans": {
+      "title": "Adobe Firefly: тарифы",
+      "url": "https://www.adobe.com/products/firefly/plans.html",
+      "checked": "2026-12-26"
+    },
+    "f-faq": {
+      "title": "Adobe Firefly: вопросы и ответы",
+      "url": "https://helpx.adobe.com/firefly/web/get-started/learn-the-basics/adobe-firefly-faq.html",
+      "checked": "2026-12-27"
+    },
+    "oa-price": {
+      "title": "ChatGPT: цены тарифов Go, Plus и Pro",
+      "url": "https://learn.chatgpt.com/docs/pricing",
+      "checked": "2026-12-27"
+    },
+    "oa-plans": {
+      "title": "ChatGPT: сравнение тарифов",
+      "url": "https://chatgpt.com/pricing/",
+      "checked": "2026-12-15"
+    },
+    "oa-go": {
+      "title": "OpenAI: запуск ChatGPT Go",
+      "url": "https://openai.com/index/introducing-chatgpt-go/",
+      "checked": "2026-12-20"
+    },
+    "oa-countries": {
+      "title": "OpenAI: поддерживаемые страны",
+      "url": "https://developers.openai.com/api/docs/supported-countries",
+      "checked": "2026-12-13"
+    },
+    "oa-terms": {
+      "title": "OpenAI: условия использования",
+      "url": "https://openai.com/policies/row-terms-of-use/",
+      "checked": "2026-12-27"
+    },
+    "g-sub": {
+      "title": "Gemini: подписки",
+      "url": "https://gemini.google/subscriptions/",
+      "checked": "2026-12-04"
+    },
+    "g-one": {
+      "title": "Google One: тарифы Google AI",
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "checked": "2026-12-26"
+    },
+    "g-countries": {
+      "title": "Gemini: где работает веб-версия",
+      "url": "https://support.google.com/gemini/answer/13575153?hl=en",
+      "checked": "2026-12-20"
+    },
+    "g-images": {
+      "title": "Gemini: создание и правка картинок",
+      "url": "https://support.google.com/gemini/answer/14286560?hl=en",
+      "checked": "2026-12-09"
+    },
+    "g-overview": {
+      "title": "Gemini: генератор картинок",
+      "url": "https://gemini.google/overview/image-generation/",
+      "checked": "2026-12-26"
+    },
+    "g-terms": {
+      "title": "Google: условия использования",
+      "url": "https://policies.google.com/terms?hl=en-US",
+      "checked": "2026-10-26"
+    },
+    "play": {
+      "title": "Google Play: оплата в России и Беларуси",
+      "url": "https://support.google.com/googleplay/android-developer/answer/11950272?hl=en",
+      "checked": "2026-12-18"
+    },
+    "m-plans": {
+      "title": "Midjourney: сравнение тарифов",
+      "url": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+      "checked": "2026-12-27"
+    },
+    "m-trial": {
+      "title": "Midjourney: бесплатная проба",
+      "url": "https://docs.midjourney.com/hc/en-us/articles/27870399340173-Free-Trials",
+      "checked": "2026-12-27"
+    },
+    "m-terms": {
+      "title": "Midjourney: условия использования",
+      "url": "https://docs.midjourney.com/docs/terms-of-service",
+      "checked": "2026-12-26"
+    },
+    "m-pay": {
+      "title": "Midjourney: способы оплаты",
+      "url": "https://docs.midjourney.com/hc/en-us/articles/27868831972365-Accepted-Payment-Methods",
+      "checked": "2026-12-27"
+    },
+    "a-plus": {
+      "title": "Алиса Плюс: справка",
+      "url": "https://alice.yandex.ru/support/ru/assistant/alice-plus",
+      "checked": "2026-12-27"
+    },
+    "a-images": {
+      "title": "Алиса AI: создание картинок",
+      "url": "https://alice.yandex.ru/skills/create-images/",
+      "checked": "2026-12-27"
+    },
+    "a-terms": {
+      "title": "Алиса AI: условия использования",
+      "url": "https://yandex.ru/legal/alice_chat/ru/",
+      "checked": "2026-10-26"
+    },
+    "y-plus": {
+      "title": "Яндекс Плюс: тарифы и опции",
+      "url": "https://yandex.ru/support/plus/ru/types",
+      "checked": "2026-10-20"
+    },
+    "giga-faq": {
+      "title": "ГигаЧат: вопросы и ответы",
+      "url": "https://giga.chat/help/articles/faq",
+      "checked": "2026-12-27"
+    },
+    "giga-images": {
+      "title": "ГигаЧат: как создать картинку",
+      "url": "https://giga.chat/help/articles/how-to-generate-images",
+      "checked": "2026-12-27"
+    },
+    "giga-terms": {
+      "title": "GigaChat: пользовательское соглашение",
+      "url": "https://developers.sber.ru/docs/ru/policies/gigachat/agreement",
+      "checked": "2026-12-26"
+    },
+    "s-pro": {
+      "title": "Шедеврум Про: справка",
+      "url": "https://yandex.ru/support/shedevrum/pro.html",
+      "checked": "2026-12-27"
+    },
+    "s-faq": {
+      "title": "Шедеврум: вопросы и ответы",
+      "url": "https://yandex.ru/support/shedevrum/ru/faq",
+      "checked": "2026-12-27"
+    },
+    "s-terms": {
+      "title": "Шедеврум: условия использования",
+      "url": "https://yandex.ru/legal/shedevrum_termsofuse/en",
+      "checked": "2026-12-27"
+    }
+  },
+  "payment": {
+    "text": "Google Play с марта 2022 года не проводит платежи пользователей в России, поэтому оформить подписку через приложение для Android там нельзя.",
+    "sources": [
+      "play"
+    ]
+  },
+  "services": [
+    {
+      "name": "Adobe Firefly",
+      "maker": "Adobe",
+      "url": "https://firefly.adobe.com/",
+      "russia": "no",
+      "table": {
+        "free": "Ограниченное число картинок в день",
+        "paid": "Три тарифа, цену в долларах не проверили",
+        "russia": "Недоступен"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Ограниченное число бесплатных генераций в день, число не названо.",
+          "sources": [
+            "f-plans"
+          ]
+        },
+        {
+          "label": "Платные тарифы",
+          "text": "Standard: до 400 картинок в месяц, Pro: до 800, Pro Plus: до 2 000. Нам открылись только цены для Чили без НДС: 6 796, 13 600 и 34 010 чилийских песо в месяц.",
+          "sources": [
+            "f-plans"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Adobe прямо пишет, что Firefly недоступен в России, Беларуси и Китае.",
+          "sources": [
+            "f-faq"
+          ]
+        },
+        {
+          "label": "Права на картинки",
+          "text": "Можно использовать в коммерческих проектах. Для функций с пометкой «бета» возможны исключения, о них пишут в самом продукте.",
+          "sources": [
+            "f-faq"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ChatGPT",
+      "maker": "OpenAI",
+      "url": "https://chatgpt.com/",
+      "entry": "models/gpt",
+      "russia": "no",
+      "table": {
+        "free": "Ограниченное число картинок",
+        "paid": "От 8 до 500 $ в месяц",
+        "russia": "Не поддерживается"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Картинки входят в бесплатный тариф, но их число ограничено.",
+          "sources": [
+            "oa-plans"
+          ]
+        },
+        {
+          "label": "Платные тарифы",
+          "text": "Go: 8 $ в месяц, Plus: 20 $, Pro: 100, 200 или 500 $ в зависимости от объёма. В некоторых странах цена Go своя.",
+          "sources": [
+            "oa-price",
+            "oa-go"
+          ]
+        },
+        {
+          "label": "Что меняет подписка",
+          "text": "Go даёт больше картинок, Plus обещает более сложные и точные, Pro создаёт их быстрее.",
+          "sources": [
+            "oa-plans"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "России нет в списке стран, где OpenAI поддерживает свои сервисы. За доступ из других стран аккаунт могут заблокировать.",
+          "sources": [
+            "oa-countries"
+          ]
+        },
+        {
+          "label": "Права на картинки",
+          "text": "Принадлежат пользователю, насколько это допускает закон.",
+          "sources": [
+            "oa-terms"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gemini",
+      "maker": "Google",
+      "url": "https://gemini.google.com/",
+      "entry": "models/gemini",
+      "russia": "no",
+      "table": {
+        "free": "Картинки до 1K, есть лимит",
+        "paid": "От 4,99 $ в месяц",
+        "russia": "Не поддерживается"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Создание и правка картинок, до четырёх на один запрос. Скачать можно в разрешении 1K.",
+          "sources": [
+            "g-sub",
+            "g-images"
+          ]
+        },
+        {
+          "label": "Платные тарифы",
+          "text": "AI Plus: 4,99 $ в месяц, AI Pro: 19,99 $, AI Ultra: от 99,99 $. В подписку входит и место в облаке Google.",
+          "sources": [
+            "g-sub",
+            "g-one"
+          ]
+        },
+        {
+          "label": "Что меняет подписка",
+          "text": "Скачивание в разрешении 2K. В AI Pro и Ultra до 10 картинок на один запрос.",
+          "sources": [
+            "g-images"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "России нет в списке стран, где доступна веб-версия Gemini. Русский язык сервис при этом поддерживает.",
+          "sources": [
+            "g-countries"
+          ]
+        },
+        {
+          "label": "Метка ИИ",
+          "text": "В каждую картинку встроена невидимая метка SynthID: по ней можно узнать, что изображение создал ИИ.",
+          "sources": [
+            "g-overview"
+          ]
+        },
+        {
+          "label": "Права на картинки",
+          "text": "Google не претендует на права на созданное вами.",
+          "sources": [
+            "g-terms"
+          ]
+        },
+        {
+          "label": "Возраст",
+          "text": "Создавать картинки можно с 13 лет, править их и пользоваться новой моделью Nano Banana 3 с 18.",
+          "sources": [
+            "g-images"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Midjourney",
+      "maker": "Midjourney",
+      "url": "https://www.midjourney.com/",
+      "russia": "unknown",
+      "table": {
+        "free": "На сайте бесплатной пробы нет",
+        "paid": "От 10 до 120 $ в месяц",
+        "russia": "В правилах не сказано"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "На сайте и в Discord пробы нет. Ограниченная проба есть в приложении niji・journey для iOS и Android.",
+          "sources": [
+            "m-trial"
+          ]
+        },
+        {
+          "label": "Платные тарифы",
+          "text": "Basic: 10 $ в месяц, Standard: 30 $, Pro: 60 $, Mega: 120 $. При оплате за год на 20% дешевле.",
+          "sources": [
+            "m-plans"
+          ]
+        },
+        {
+          "label": "Что меняет подписка",
+          "text": "Тарифы отличаются временем быстрой генерации: 3,3 часа в Basic, 15, 30 и 60 часов в остальных. Начиная со Standard медленная генерация картинок без ограничений.",
+          "sources": [
+            "m-plans"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "В условиях и на странице оплаты Россия не упомянута. Принимают Visa, Mastercard, American Express и некоторые электронные кошельки.",
+          "sources": [
+            "m-terms",
+            "m-pay"
+          ]
+        },
+        {
+          "label": "Права на картинки",
+          "text": "Принадлежат вам. Компаниям с выручкой больше 1 миллиона долларов в год нужен тариф Pro или Mega.",
+          "sources": [
+            "m-terms",
+            "m-plans"
+          ]
+        },
+        {
+          "label": "Приватность",
+          "text": "По умолчанию работы видны всем. Скрытый режим есть в Pro и Mega.",
+          "sources": [
+            "m-terms",
+            "m-plans"
+          ]
+        },
+        {
+          "label": "Возраст",
+          "text": "С 13 лет или старше, если этого требует закон страны.",
+          "sources": [
+            "m-terms"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Алиса AI",
+      "maker": "Яндекс",
+      "url": "https://alice.yandex.ru/",
+      "russia": "yes",
+      "table": {
+        "free": "Без лимита, но с очередью",
+        "paid": "199 ₽ в месяц плюс Яндекс Плюс",
+        "russia": "Работает"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Яндекс пишет, что лимита на картинки нет. При высокой нагрузке функция может быть временно недоступна. Картинки хранятся 14 дней.",
+          "sources": [
+            "a-images",
+            "a-plus"
+          ]
+        },
+        {
+          "label": "Платный тариф",
+          "text": "Алиса Плюс: 199 ₽ в месяц. Подключается только к подписке Яндекс Плюс, а она стоит отдельно: 449 ₽ в месяц.",
+          "sources": [
+            "a-plus",
+            "y-plus"
+          ]
+        },
+        {
+          "label": "Что меняет подписка",
+          "text": "Приоритет в очереди, скачивание без водяного знака, хранение картинок 30 дней.",
+          "sources": [
+            "a-plus"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Сервис Яндекса. Платную опцию можно подключить только в России и Беларуси.",
+          "sources": [
+            "a-plus"
+          ]
+        },
+        {
+          "label": "Права на картинки",
+          "text": "Страницы Яндекса расходятся. На странице генератора сказано, что картинки можно использовать в рекламе и карточках товаров. Условия сервиса без Алисы Плюс разрешают только личные некоммерческие цели. Надёжнее ориентироваться на условия.",
+          "sources": [
+            "a-images",
+            "a-terms"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ГигаЧат",
+      "maker": "Сбер",
+      "url": "https://giga.chat/",
+      "russia": "yes",
+      "table": {
+        "free": "Без платы",
+        "paid": "Тарифа для чата не нашли",
+        "russia": "Работает"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Картинки создаются прямо в чате без оплаты. Банк может вводить лимиты без предупреждения.",
+          "sources": [
+            "giga-images",
+            "giga-terms"
+          ]
+        },
+        {
+          "label": "Модель",
+          "text": "По статье на сайте сервиса, картинки рисует Kandinsky 3.1.",
+          "sources": [
+            "giga-images"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Сервис рассчитан на Россию: нужны российский IP-адрес и вход по Сбер ID. Клиентом банка быть не обязательно, для регистрации достаточно сим-карты российского оператора.",
+          "sources": [
+            "giga-faq"
+          ]
+        },
+        {
+          "label": "Права на картинки",
+          "text": "Принадлежат пользователю, но использовать сервис можно только в некоммерческих целях. Для коммерческих нужно отдельное платное соглашение.",
+          "sources": [
+            "giga-terms"
+          ]
+        },
+        {
+          "label": "Возраст",
+          "text": "С 18 лет. Младшим нужны согласие и контроль родителей.",
+          "sources": [
+            "giga-terms"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Шедеврум",
+      "maker": "Яндекс",
+      "url": "https://shedevrum.ai/",
+      "russia": "yes",
+      "table": {
+        "free": "Два варианта на запрос",
+        "paid": "100 ₽ в месяц плюс Яндекс Плюс",
+        "russia": "Работает"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Приложение бесплатное, на запрос приходит два варианта картинки. Для генерации нужен вход с Яндекс ID.",
+          "sources": [
+            "s-faq",
+            "s-pro"
+          ]
+        },
+        {
+          "label": "Платный тариф",
+          "text": "Шедеврум Про: первые 7 дней бесплатно, затем 100 ₽ в месяц. Нужна подписка Яндекс Плюс, она стоит отдельно: 449 ₽ в месяц.",
+          "sources": [
+            "s-pro",
+            "y-plus"
+          ]
+        },
+        {
+          "label": "Что меняет подписка",
+          "text": "Шесть вариантов вместо двух, улучшение до 4K, дополнительные модели, скачивание без водяного знака, настройка приватности.",
+          "sources": [
+            "s-pro"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Российский сервис. Ограничений для пользователей из России в условиях мы не нашли.",
+          "sources": [
+            "s-terms"
+          ]
+        },
+        {
+          "label": "Права на картинки",
+          "text": "Без подписки только личные некоммерческие цели, для остального нужно согласие Яндекса. С подпиской Про коммерческое использование разрешено без согласования.",
+          "sources": [
+            "s-terms",
+            "s-pro"
+          ]
+        },
+        {
+          "label": "Возраст",
+          "text": "С 18 лет. Для детей есть отдельный детский режим с согласия и под присмотром взрослых.",
+          "sources": [
+            "s-terms"
+          ]
+        }
+      ]
+    }
+  ]
+}

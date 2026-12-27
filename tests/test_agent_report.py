@@ -36,6 +36,16 @@ class ReportTests(unittest.TestCase):
         self.assertNotIn("unspecified", text)
         self.assertIn("https://example.com/editorial/", text)
 
+    def test_old_comparison_sources_are_listed_once_oldest_first(self):
+        def source(name, checked):
+            return {"title": name, "url": f"https://example.com/{name}", "checked": checked}
+        page = {"status": "published", "stale_after_days": 60, "sources": {
+            "fresh": source("fresh", "2026-11-05"), "due": source("due", "2026-11-04"), "old": source("old", "2026-09-01")}}
+        hidden = {"status": "review", "stale_after_days": 60, "sources": {"x": source("hidden", "2026-01-01")}}
+        due = report.sources_to_recheck([page, page, hidden], self.now)
+        self.assertEqual([item["title"] for item in due], ["old", "due"])
+        self.assertIn("https://example.com/old", report.format_recheck(due))
+
     def test_notify_is_skipped_without_credentials(self):
         with patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "", "TELEGRAM_CHAT_ID": ""}), \
                 patch.object(report, "send_telegram") as send:

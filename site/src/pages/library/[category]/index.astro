@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import TermList from '../../../components/TermList.astro';
-import { LIBRARY_CATEGORIES, libraryEntries } from '../../../data/articles';
+import { LIBRARY_CATEGORIES, comparisons, libraryEntries } from '../../../data/articles';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export function getStaticPaths() {
   return Object.keys(LIBRARY_CATEGORIES)
@@ -19,4 +19,10 @@ const entries = libraryEntries.filter((entry) => entry.category === category);
     <p class="lead">{meta.description}</p>
   </section>
   <div class="columns"><TermList items={entries} /></div>
+  {category === 'tools' && comparisons.length > 0 && (
+    <section class="section columns">
+      <h2>Сравнения сервисов</h2>
+      <TermList items={comparisons} />
+    </section>
+  )}
 </Base>

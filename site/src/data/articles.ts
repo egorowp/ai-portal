@@ -115,6 +115,20 @@ export function libraryFor(article: any, limit = 3): any[] {
   return (about.length ? about : linkTargets.filter((entry) => isMentioned(article, entry))).slice(0, limit);
 }
 
+/** Service comparisons from data/comparisons/*.json. The category makes their links work in TermList. */
+export const comparisons = (Object.values(
+  import.meta.glob('../../../data/comparisons/*.json', { eager: true, import: 'default' })
+) as any[])
+  .filter((item) => PUBLIC_STATUSES.includes(item.status))
+  .map((item) => ({ ...item, category: 'compare' }))
+  .sort((a, b) => String(a.title).localeCompare(String(b.title), 'ru'));
+
+/** Comparisons that include or recommend a library entry. */
+export const comparisonsWith = (entry: any): any[] => {
+  const key = `${entry.category}/${entry.slug}`;
+  return comparisons.filter((item) => item.related.includes(key) || item.services.some((service: any) => service.entry === key));
+};
+
 /** Weekly digests from data/digests/*.json, newest first. */
 export const digests = (Object.values(
   import.meta.glob('../../../data/digests/*.json', { eager: true, import: 'default' })
