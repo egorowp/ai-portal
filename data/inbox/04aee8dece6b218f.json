@@ -1,0 +1,18 @@
+{
+  "id": "04aee8dece6b218f",
+  "slug": "deepseek-harness-releases-v0-4-0-rc-1-with-session-full-text-search-an",
+  "title": "DeepSeek Harness Releases v0.4.0-rc.1 With Session Full-Text Search and Per-Task Auxiliary Models",
+  "url": "https://pandaily.com/deepseek-harness-v0-4-0-rc-1-session-search-auxiliary-models",
+  "source": "Pandaily",
+  "published_at": "2026-12-27T04:16:11+00:00",
+  "description": "DeepSeek Harness v0.4.0-rc.1 adds session full-text search, per-task auxiliary models, multi-folder workspaces and Computer Use input and approval updates.",
+  "tags": [
+    "Китай"
+  ],
+  "status": "review",
+  "created_at": "2026-12-27T11:48:10.045588+00:00",
+  "signals": {
+    "priority": 65
+  },
+  "language": "en"
+}

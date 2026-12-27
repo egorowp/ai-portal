@@ -1,0 +1,18 @@
+{
+  "id": "6559f6eef4fe0617",
+  "slug": "maven-pet",
+  "title": "Представлен датчик Maven Pet для отслеживания показателей здоровья питомцев",
+  "url": "https://habr.com/ru/articles/1125610/?utm_campaign=1125610&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: ИИ",
+  "published_at": "2026-12-27T08:37:14+00:00",
+  "description": "Компания Maven Pet представила датчик, который крепится к&nbsp;ошейнику собаки или&nbsp;кошки и фиксирует частоту сердечных сокращений, дыхание, потребление воды, вылизывание, физическую активность и другие показатели.&nbsp;",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-27T11:48:11.412404+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "ru"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "09b6011fcef4f8f3",
+  "slug": "qwen4-glimmer-mistral-nano-17",
+  "title": "Сравнил Qwen4, Glimmer и Mistral Nano на 17 задачах из своего проекта",
+  "url": "https://habr.com/ru/articles/1124916/?utm_campaign=1124916&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: машинное обучение",
+  "published_at": "2026-12-26T18:44:04+00:00",
+  "description": "Я хотел выбрать одну локальную модель для OpenCode. Взял старые задачи из проекта на Go, Vue и PostgreSQL, подготовил копии кода без истории Git и отдал задачи трём моделям. После первых двенадцати я бы выбрал Mistral. Потом дал каждой ещё по пять задач, подождал четырнадцать часов и передумал.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-27T11:48:12.213422+00:00",
+  "signals": {
+    "priority": 55
+  },
+  "language": "ru"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "00d9eeded4a2ae87",
+  "slug": "openjiuwen-adds-trajectory-diagnosis-to-agentos-for-four-stage-root-ca",
+  "title": "openJiuwen Adds Trajectory Diagnosis to AgentOS for Four-Stage Root-Cause Analysis",
+  "url": "https://pandaily.com/openjiuwen-agentos-trajectory-diagnosis-root-cause-attribution",
+  "source": "Pandaily",
+  "published_at": "2026-12-27T04:16:12+00:00",
+  "description": "openJiuwen's AgentOS adds trajectory diagnosis, a four-stage review that traces agent failures to original steps and turns fixes into reusable Skills.",
+  "tags": [
+    "Китай"
+  ],
+  "status": "review",
+  "created_at": "2026-12-27T11:48:10.045574+00:00",
+  "signals": {
+    "priority": 65
+  },
+  "language": "en"
+}

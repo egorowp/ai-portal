@@ -1,0 +1,18 @@
+{
+  "id": "405c1c2e68e3c906",
+  "slug": "k-nets-softmax-layernorm-backprop",
+  "title": "K‑Nets: нейросеть на законах Кирхгофа без Softmax, LayerNorm и backprop",
+  "url": "https://habr.com/ru/articles/1125484/?utm_campaign=1125484&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: машинное обучение",
+  "published_at": "2026-12-26T14:22:04+00:00",
+  "description": "Современные глубокие нейросети (и в первую очередь трансформеры) решают множество сложных задач. Однако, если посмотреть на их внутреннее устройство с точки зрения схемотехники и физики, можно заметить несколько архитектурных проблем:",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-27T11:48:12.213439+00:00",
+  "signals": {
+    "priority": 55
+  },
+  "language": "ru"
+}

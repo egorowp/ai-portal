@@ -1,0 +1,19 @@
+{
+  "id": "ded96b43545babaa",
+  "slug": "ista-daslab-muse-glimmer-1-5-30b-gsq-rco-gguf",
+  "title": "ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+  "url": "https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF",
+  "source": "Hugging Face",
+  "published_at": "2026-12-21T21:54:26.000Z",
+  "description": "Задача: image-text-to-text. Библиотека: gguf. Статистика Hugging Face: загрузок: 944453, лайков: 546. Теги: gguf, gsq, rco, quantization, mixed-precision, ist-daslab, dense, muse-glimmer, image-text-to-text, endpoints_compatible.",
+  "tags": [
+    "models",
+    "Hugging Face"
+  ],
+  "status": "review",
+  "created_at": "2026-12-27T11:48:06.580228+00:00",
+  "signals": {
+    "likes": 546,
+    "downloads": 944453
+  }
+}
