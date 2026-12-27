@@ -1,6 +1,6 @@
 /**
- * Codes that prove site ownership to search engines. They are public: each one
- * is part of the home page. Keep them, because both services re-check regularly.
+ * Proves site ownership to Google Search Console. The code is public: it is part
+ * of every page. Keep it, because Google re-checks it regularly. The files
+ * google*.html and yandex_*.html in site/public do the same job.
  */
-export const GOOGLE_SITE_VERIFICATION = '';
-export const YANDEX_VERIFICATION = '';
+export const GOOGLE_SITE_VERIFICATION = 'IGElUMUkIVu1IIlEtECtT3g9tN7urKWjV7qrYj9ugcQ';
