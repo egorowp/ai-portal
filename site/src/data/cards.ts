@@ -11,6 +11,7 @@ export const cards = new Map<string, Card>([
   ['library/', blue('Библиотека', 'Библиотека знаний об ИИ: с чего начать')],
   ['library/compare/', blue('Библиотека', 'Сравнения ИИ-сервисов')],
   ['digest/', { label: 'Дайджест', title: 'Главное об ИИ за неделю', theme: 'yellow' }],
+  ['about/', blue('О проекте', 'Как мы пишем об искусственном интеллекте')],
   ['kids/', { label: 'Для школьников', title: 'ИИ для школьников', theme: 'yellow' }],
   ['pro/', { label: 'Для специалистов', title: 'ИИ для специалистов', theme: 'ink' }],
   ...Object.entries(LIBRARY_CATEGORIES).map(([key, meta]): [string, Card] => [`library/${key}/`, blue('Библиотека', meta.title)]),

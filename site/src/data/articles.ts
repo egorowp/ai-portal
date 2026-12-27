@@ -1,4 +1,5 @@
 import { isAbout, isMentioned } from './links';
+import { topicsOf, type Topic } from './topics';
 
 const PUBLIC_STATUSES = ['approved', 'published'];
 
@@ -46,29 +47,13 @@ export function plural(n: number, one: string, few: string, many: string): strin
   return units >= 2 && units <= 4 && (tens < 12 || tens > 14) ? few : many;
 }
 
-/** URL-safe slug that keeps Cyrillic letters. */
-export function tagSlug(tag: string): string {
-  return tag.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
-}
-
-// Source names and the generic "AI" tag appear on almost every card and do not
-// describe a topic.
-const NON_TOPIC_KEYS = new Set(['ai', 'ии', 'github', 'arxiv', 'hackernews', 'huggingface', 'model', 'models', 'модели']);
-
-const tagKey = (tag: string): string => tag.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
-
-/** Topics that group at least `minimum` public articles. */
-export function topics(minimum = 2): Array<{ slug: string; label: string; items: any[] }> {
-  const groups = new Map<string, { slug: string; label: string; items: any[] }>();
+/** Topics that group at least `minimum` public articles, the largest first. */
+export function topics(minimum = 2): Array<Topic & { items: any[] }> {
+  const groups = new Map<string, Topic & { items: any[] }>();
   for (const article of articles) {
-    const seen = new Set<string>();
-    for (const tag of article.tags || []) {
-      if (typeof tag !== 'string') continue;
-      const key = tagKey(tag);
-      if (!key || seen.has(key) || NON_TOPIC_KEYS.has(key)) continue;
-      seen.add(key);
-      if (!groups.has(key)) groups.set(key, { slug: tagSlug(tag), label: tag.trim(), items: [] });
-      groups.get(key)!.items.push(article);
+    for (const topic of topicsOf(article.tags)) {
+      if (!groups.has(topic.slug)) groups.set(topic.slug, { ...topic, items: [] });
+      groups.get(topic.slug)!.items.push(article);
     }
   }
   return [...groups.values()]

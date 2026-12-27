@@ -29,6 +29,8 @@ DEFAULT_SITE_URL = "https://aiponyatno.ru/"
 SUMMARY_LIMIT = 600
 # Telegram allows 4096 characters, not counting the tags and link addresses.
 MESSAGE_LIMIT = 4000
+# ...and 1024 under a picture.
+CAPTION_LIMIT = 1000
 
 
 def site_address() -> str:
@@ -81,14 +83,29 @@ def format_digest(digest: dict, site: str) -> str:
         items.pop()
 
 
-def send(token: str, channel: str, message: str, silent: bool = False) -> None:
-    body = {
+def picture(item: dict, site: str) -> str:
+    """The picture that the site build draws for a page (site/src/pages/og/)."""
+    return f"{site}og/{item['page'].rstrip('/')}.png"
+
+
+def send(token: str, channel: str, message: str, silent: bool = False, photo: str = "") -> None:
+    if photo and visible_length(message) <= CAPTION_LIMIT:
+        try:
+            call(token, "sendPhoto", {"chat_id": channel, "photo": photo, "caption": message,
+                                      "parse_mode": "HTML", "disable_notification": silent})
+            return
+        except RuntimeError as exc:  # Telegram refused, so nothing was posted: send the text alone.
+            print(f"::warning::Telegram did not take {photo}: {exc}")
+    call(token, "sendMessage", {
         "chat_id": channel, "text": message, "parse_mode": "HTML",
-        # Every page has the same preview picture, and the post already has the title and summary.
+        # The post already has the title and summary.
         "link_preview_options": {"is_disabled": True},
         "disable_notification": silent,
-    }
-    request = Request(f"https://api.telegram.org/bot{token}/sendMessage", data=json.dumps(body).encode(),
+    })
+
+
+def call(token: str, method: str, body: dict) -> None:
+    request = Request(f"https://api.telegram.org/bot{token}/{method}", data=json.dumps(body).encode(),
                       method="POST", headers={"Content-Type": "application/json"})
     try:
         with urlopen(request, timeout=20) as response:
@@ -119,7 +136,7 @@ def post_news(items: list[dict], token: str, channel: str) -> int:
     site, sent = site_address(), 0
     for item in items:
         try:
-            send(token, channel, format_announcement(item, site), silent=True)
+            send(token, channel, format_announcement(item, site), silent=True, photo=picture(item, site))
             sent += 1
         except Exception as exc:  # The site is already deployed: warn and go on.
             print(f"::warning::Telegram announcement failed for {item['page']}: {describe(exc)}")

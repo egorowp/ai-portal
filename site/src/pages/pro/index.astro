@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ArticleList from '../../components/ArticleList.astro';
-import { articles, tagSlug } from '../../data/articles';
+import { articles } from '../../data/articles';
+import { tagSlug } from '../../data/topics';
 const items = articles.filter((article) => article.content?.pro);
 const sources = [...new Set(items.map((article) => article.source).filter(Boolean))];
 const anchor = (source: string) => `source-${tagSlug(source)}`;

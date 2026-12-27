@@ -126,6 +126,7 @@ const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
         <p class="ai-note">Материалы готовит искусственный интеллект по открытым источникам. Перед публикацией их проверяет человек.</p>
         <span>Независимый образовательный проект об искусственном интеллекте</span>
         <nav aria-label="Дополнительно">
+          <a href={`${base}/about/`}>О проекте</a>
           <a href={`${base}/kids/`}>Для школьников</a>
           <a href={`${base}/pro/`}>Для специалистов</a>
           {telegramChannel && <a href={`https://t.me/${telegramChannel}`}>Telegram-канал</a>}
