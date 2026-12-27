@@ -14,6 +14,7 @@ const meta = LIBRARY_CATEGORIES[entry.category];
 const related = (entry.related || [])
   .map((title: string) => libraryEntries.find((item) => item.title === title || item.title.startsWith(`${title} `)))
   .filter(Boolean);
+const sources: Array<{ title: string; url: string }> = entry.sources || [];
 ---
 <Base section="library" title={`${entry.title} — AI Portal`} description={entry.summary} type="article" published={entry.site_published_at || entry.created_at} jsonLd={{
   '@context': 'https://schema.org',
@@ -35,6 +36,9 @@ const related = (entry.related || [])
       <LevelText content={entry.content} fallback="Эта версия ещё не подготовлена." />
       <LevelArt />
     </div>
-    {related.length > 0 && <aside class="aside"><div><h2>Связанные понятия</h2><TermList items={related} /></div></aside>}
+    {(related.length > 0 || sources.length > 0) && <aside class="aside">
+      {related.length > 0 && <div><h2>Связанные понятия</h2><TermList items={related} /></div>}
+      {sources.length > 0 && <div><h2>Источники</h2><ul class="sources">{sources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></li>)}</ul></div>}
+    </aside>}
   </div>
 </Base>

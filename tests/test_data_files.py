@@ -36,6 +36,8 @@ class DataFilesTests(unittest.TestCase):
             self.write(data, "news/reason.json", {**GOOD_NEWS, "slug": "reason", "status": "rejected",
                                                   "review": {"reject_reason": "boring"}})
             self.write(data, "library/terms/token.json", {"slug": "tokens", "title": "Токен", "status": "rejected"})
+            self.write(data, "library/tools/links.json", {"slug": "links", "title": "L", "status": "rejected",
+                                                          "sources": [{"title": "Bad", "url": "javascript:alert(1)"}]})
             self.write(data, "library/misc/x.json", {"slug": "x", "title": "X", "status": "rejected"})
             self.write(data, "inbox/123.json", {"id": "456", "title": "T", "url": "https://e.com", "source": "arXiv"})
             problems = "\n".join(validate_data.validate(data))
@@ -46,6 +48,7 @@ class DataFilesTests(unittest.TestCase):
             "news/reason.json: review.reject_reason 'boring' is unknown",
             "share the slug 'good'",
             "library/terms/token.json: slug 'tokens' must match the file name 'token'",
+            "library/tools/links.json: sources must be a list",
             "library/misc/x.json: category folder 'misc'",
             "inbox/123.json: id '456' must match the file name '123'",
         ):

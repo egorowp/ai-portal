@@ -55,7 +55,7 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
 </style>
 
 <script>
-  type Article = { id: string; slug: string; title: string; url: string; source?: string; status: string; summary?: string; description?: string; generated_at?: string; created_at?: string; ai_provider?: string; ai_model?: string; tags?: string[]; content?: { kids?: string; general?: string; pro?: string }; fact_check?: string[]; review?: { history?: Array<{action:string;status:string;actor:string;timestamp:string;comment:string}> } };
+  type Article = { id: string; slug: string; title: string; url: string; source?: string; status: string; summary?: string; description?: string; generated_at?: string; created_at?: string; ai_provider?: string; ai_model?: string; tags?: string[]; content?: { kids?: string; general?: string; pro?: string }; fact_check?: string[]; sources?: Array<{ title: string; url: string }>; review?: { history?: Array<{action:string;status:string;actor:string;timestamp:string;comment:string}> } };
   type Entry = { filename: string; sha: string; article: Article };
   const root = document.querySelector<HTMLElement>('.editorial')!;
   const apiBase = root.dataset.apiBase || '';
@@ -215,6 +215,12 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
     return `<section class="fact-check"><h3>Проверить по первоисточнику</h3><p class="muted">AI отметил утверждения, которые нужно сверить перед публикацией.</p><ul>${claims.map(claim => `<li>${escapeHtml(claim)}</li>`).join('')}</ul></section>`;
   }
 
+  function sourcesBlock(a: Article) {
+    const items = (Array.isArray(a.sources) ? a.sources : []).filter(item => /^https?:\/\//.test(item?.url || ''));
+    if (!items.length) return '';
+    return `<section class="fact-check"><h3>Источники</h3><ul>${items.map(item => `<li><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title || item.url)}</a></li>`).join('')}</ul></section>`;
+  }
+
   function renderEditor() {
     if (!selected) return;
     const a = selected.article;
@@ -226,6 +232,7 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
       <div class="field"><label for="article-summary">Краткое содержание</label><textarea class="short" id="article-summary">${escapeHtml(a.summary || '')}</textarea></div>
       <div class="field"><label for="article-tags">Теги (через запятую)</label><input id="article-tags" value="${escapeHtml((a.tags || []).join(', '))}"></div>
       ${factCheckBlock(a)}
+      ${sourcesBlock(a)}
       <div class="tabs"><button class="tab active" data-tab="kids">Kids</button><button class="tab" data-tab="general">General</button><button class="tab" data-tab="pro">Pro</button></div>
       <div class="tab-panel active" data-panel="kids"><div class="field"><label for="content-kids">Версия для школьников</label><textarea id="content-kids">${escapeHtml(a.content?.kids || '')}</textarea></div></div>
       <div class="tab-panel" data-panel="general"><div class="field"><label for="content-general">Версия для широкой аудитории</label><textarea id="content-general">${escapeHtml(a.content?.general || '')}</textarea></div></div>

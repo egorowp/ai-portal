@@ -90,6 +90,13 @@ def check_library(record: dict, path: Path) -> list[str]:
         problems.append(f"status {record.get('status')!r} is not one of {sorted(STATUSES)}")
     if "related" in record and not _strings(record["related"]):
         problems.append("related must be a list of strings")
+    sources = record.get("sources", [])
+    if not isinstance(sources, list) or not all(
+        isinstance(item, dict) and isinstance(item.get("title"), str) and item["title"].strip()
+        and isinstance(item.get("url"), str) and item["url"].startswith(("http://", "https://"))
+        for item in sources
+    ):
+        problems.append("sources must be a list of objects with title and an http(s) url")
     _check_written(record, problems)
     _check_review(record, problems)
     return problems
