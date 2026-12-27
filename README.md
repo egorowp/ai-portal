@@ -167,11 +167,11 @@ site/                  Astro frontend
 .github/workflows/     автоматизация GitHub Actions
 ```
 
-## 9. Editorial Review (добавлено)
+## 9. Редакторская панель
 
 В проект добавлен редакционный модуль:
 
-- `site/src/pages/editorial/index.astro` — интерфейс очереди и редактор трёх версий материала (Kids / General / Pro).
+- `site/src/pages/editorial/index.astro` — интерфейс очереди и редактор трёх версий материала («Просто», «Понятно», «Подробно»).
 - `editorial-api/` — Cloudflare Worker, который проверяет Cloudflare Access JWT и работает с GitHub Contents API.
 - `data/news/*.json` — источник истины для статей, статусов и структурированной истории решений.
 - `.github/workflows/pages.yml` — сборка и публикация Astro; после успешного deployment переводит `approved` в `published`.
@@ -272,7 +272,7 @@ site/                  Astro frontend
 В AI Provider Manager добавлен простой circuit breaker: после двух последовательных временных ошибок провайдер пропускается до конца текущего запуска Agent. Настройка: `AI_CIRCUIT_BREAKER_THRESHOLD` (по умолчанию `2`). Успешный HTTP-ответ сбрасывает серию транспортных ошибок.
 
 
-## Editorial Review
+## Редакторская панель
 
 Редакторская панель доступна по адресу:
 

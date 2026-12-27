@@ -1,29 +1,38 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Dots from '../../components/Dots.astro';
 const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, '');
+// Same names and marks as in LevelSwitch.astro, so an editor sees what a reader sees.
+const levels = [
+  ['kids', 'Просто', 'школьникам', 0],
+  ['general', 'Понятно', 'всем', 1],
+  ['pro', 'Подробно', 'специалистам', 2],
+] as const;
 ---
-<Base title="Editorial Review — AI Portal" description="Редакционная проверка материалов AI Portal" noindex>
+<Base title="Редакторская панель — AI Portal" description="Редакционная проверка материалов AI Portal" noindex>
   <section class="editorial" data-api-base={apiBase}>
     <div class="page-head">
-      <div><p class="eyebrow">AI PORTAL / WORKSPACE</p><h1>Editorial Review</h1><p class="muted">Проверка, редактирование и публикационное решение по материалам AI Agent.</p></div>
+      <div><h1>Редакторская панель</h1><p class="lead">Здесь вы проверяете, правите и одобряете материалы, которые подготовил ИИ-агент.</p></div>
       <div class="head-actions" id="head-actions" hidden>
         <span class="current-editor" id="current-editor"></span>
-        <button class="secondary" id="refresh">↻ Обновить очередь</button>
-        <button class="secondary" id="logout">Выйти</button>
+        <button class="button line" id="refresh">Обновить очередь</button>
+        <button class="button line" id="logout">Выйти</button>
       </div>
     </div>
 
-    <section class="login-card card" id="login-panel">
+    <section class="login-card" id="login-panel">
       <h2>Вход редактора</h2>
       <p class="muted">Войдите под своим логином: каждое действие в истории материала будет подписано вашим именем.</p>
       <form id="login-form">
-        <div class="login-field" id="login-field">
+        <div class="field" id="login-field">
           <label for="editor-login">Логин</label>
           <input id="editor-login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" />
         </div>
-        <label for="editor-password">Пароль</label>
-        <input id="editor-password" type="password" autocomplete="current-password" required maxlength="1024" />
-        <button class="primary" type="submit" id="login-submit">Войти</button>
+        <div class="field">
+          <label for="editor-password">Пароль</label>
+          <input id="editor-password" type="password" autocomplete="current-password" required maxlength="1024" />
+        </div>
+        <button class="button" type="submit" id="login-submit">Войти</button>
         <p class="login-error" id="login-error" role="alert"></p>
       </form>
     </section>
@@ -36,22 +45,132 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
     </div>
 
     <div class="workspace" id="workspace" hidden>
-      <aside class="queue card">
-        <div class="queue-head"><h2>Очередь</h2></div>
+      <aside class="queue">
+        <h2>Очередь</h2>
         <div class="queue-filters"><select id="collection-filter" aria-label="Раздел"><option value="news">Новости</option><option value="library">Библиотека</option></select><select id="status-filter" aria-label="Фильтр по статусу"><option value="review">На проверке</option><option value="revision">На доработке</option><option value="all">Все материалы</option></select></div>
         <div id="queue-list" class="queue-list"><p class="muted">Загрузка материалов…</p></div>
       </aside>
 
-      <section class="editor card" id="editor-panel">
-        <div class="empty-state"><div class="empty-icon">✎</div><h2>Выберите материал</h2><p class="muted">Выберите статью в очереди, чтобы проверить и отредактировать её.</p></div>
+      <section class="editor" id="editor-panel">
+        <div class="empty-state"><h2>Выберите материал</h2><p class="muted">Выберите статью в очереди, чтобы проверить и отредактировать её.</p></div>
       </section>
     </div>
     <div class="notice" id="notice" role="status" aria-live="polite"></div>
+    <template id="level-tabs">
+      <div class="switch" role="group" aria-label="Версия текста">
+        {levels.map(([key, label, audience, rings]) => (
+          <button type="button" data-tab={key} aria-pressed={String(key === 'kids')}><Dots rings={rings} /><span>{label}<small>{audience}</small></span></button>
+        ))}
+      </div>
+    </template>
   </section>
 </Base>
 
 <style is:global>
-  .editorial .queue-filters select{font-size:14px}.editorial{font-size:16px;padding:24px 0 56px;color:#172033}.head-actions{display:flex;gap:8px;flex-wrap:wrap}.login-card{max-width:440px;margin:34px auto;padding:24px}.login-card h2{margin-top:0}.login-card form{display:grid;gap:10px}.login-card label{font-size:13px;font-weight:700}.login-card input{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:12px;font:inherit}.login-field{display:grid;gap:10px}.current-editor{align-self:center;font-size:13px;color:#475569;margin-right:4px}.login-card button{justify-self:start;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer}.login-error{color:#b91c1c;font-size:13px;min-height:18px;margin:0} [hidden]{display:none!important}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}.page-head h1{font-size:34px;margin:6px 0}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.13em;color:#64748b;margin:0}.muted{color:#64748b}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.stats>div,.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px}.stats>div{padding:15px 18px}.stats strong{display:block;font-size:25px}.stats span{font-size:12px;color:#64748b}.workspace{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:16px;align-items:start}.card{padding:18px}.queue{min-height:450px}.queue-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.queue-head h2{font-size:17px;margin:0}.queue-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.queue-list{display:grid;gap:9px;margin-top:16px}.queue-item{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;cursor:pointer;color:inherit}.queue-item:hover,.queue-item.active{border-color:#2563eb;background:#f8fbff}.queue-item strong{display:block;font-size:13px;line-height:1.4;margin-bottom:6px}.queue-item small{color:#64748b;font-size:11px}.pill{display:inline-block;font-size:10px;border-radius:99px;padding:3px 8px;background:#fff7ed;color:#9a3412;margin-top:7px}.pill.approved{background:#ecfdf5;color:#047857}.pill.rejected{background:#fef2f2;color:#b91c1c}.editor h2{font-size:19px;margin:0}.editor-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}.meta{font-size:12px;color:#64748b;margin:6px 0}.source-link{font-size:12px}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:12px;font-weight:700;color:#475569}.field input,.field textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px 11px;font:inherit;background:#fff;color:#172033}.field textarea{min-height:150px;resize:vertical;line-height:1.55}.field textarea.short{min-height:85px}.tabs{display:flex;gap:6px;border-bottom:1px solid #e2e8f0;margin-top:18px}.tab{border:0;background:transparent;padding:10px 13px;color:#64748b;cursor:pointer;border-bottom:2px solid transparent}.tab.active{color:#1d4ed8;border-color:#2563eb;font-weight:700}.tab-panel{display:none}.tab-panel.active{display:block}.actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid #e2e8f0;margin-top:18px}.actions button,.secondary{border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer}.primary{background:#172033;color:#fff}.success{background:#dcfce7;color:#166534}.danger{background:#fee2e2;color:#991b1b}.warning{background:#fef3c7;color:#92400e}.secondary{background:#e2e8f0;color:#334155}.comment{min-height:72px!important}.fact-check{margin:14px 0;padding:12px 14px;border:1px solid #fde68a;background:#fffbeb;border-radius:10px}.fact-check h3{font-size:13px;margin:0 0 4px;color:#92400e}.fact-check p{font-size:12px;margin:0 0 6px}.fact-check ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5}.history{margin-top:20px;border-top:1px solid #e2e8f0;padding-top:14px}.history h3{font-size:14px}.history-item{padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:12px}.history-item small{display:block;color:#64748b;margin-top:3px}.history-item button{margin-top:5px;margin-right:10px;border:0;background:none;color:#1d4ed8;cursor:pointer;padding:0}.diff-field{margin:12px 0}.diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.diff-grid>div{min-width:0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:9px}.diff-grid small{font-weight:700;color:#64748b}.diff-grid pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace;max-height:300px;overflow:auto}.empty-state{text-align:center;padding:80px 20px}.empty-icon{font-size:32px;color:#94a3b8}.notice{position:fixed;right:22px;bottom:22px;max-width:min(420px,calc(100vw - 44px));padding:12px 16px;border-radius:10px;background:#172033;color:white;box-shadow:0 10px 30px #0f172a22;display:none;z-index:10}.notice.show{display:block}button:disabled{opacity:.5;cursor:not-allowed} @media(max-width:850px){.workspace{grid-template-columns:1fr}.queue{min-height:0}.queue-list{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}@media(max-width:600px){.diff-grid{grid-template-columns:1fr}.page-head{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.card{padding:13px}}
+  /* Global because the queue and the editor are rendered by the script below. */
+  .editorial { --danger: #b3261e; }
+  .editorial .page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; }
+  .editorial .page-head > div:first-child { flex: 1 1 420px; }
+  .editorial .head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .editorial .current-editor { margin-right: 8px; font-size: 15px; color: var(--muted); }
+  .editorial .button { min-height: 46px; padding: 0 20px; border: 1.5px solid transparent; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+  .editorial .button.line { border-color: var(--line); background: #fff; color: var(--ink); }
+  .editorial .button.line:hover { border-color: var(--ink); }
+  .editorial .button.main { background: var(--blue); }
+  .editorial .button.main:hover { background: var(--ink); }
+  .editorial .button.danger { border-color: var(--danger); background: #fff; color: var(--danger); }
+  .editorial .button.danger:hover { background: var(--danger); color: #fff; }
+  .editorial button:disabled { opacity: .45; pointer-events: none; }
+
+  .editorial .field { display: grid; gap: 8px; margin: 20px 0; }
+  .editorial .field label { font-size: 15px; font-weight: 600; }
+  .editorial .field p { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+  .editorial input, .editorial textarea, .editorial select { width: 100%; min-width: 0; min-height: 50px; padding: 11px 16px; border: 1.5px solid var(--line); border-radius: 14px; background-color: #fff; color: var(--ink); font: inherit; }
+  .editorial input:hover, .editorial textarea:hover, .editorial select:hover { border-color: var(--ink); }
+  .editorial select { appearance: none; padding-right: 40px; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315172b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px; }
+  .editorial textarea { min-height: 300px; line-height: 1.55; resize: vertical; }
+  .editorial textarea.short { min-height: 190px; }
+  .editorial textarea.comment { min-height: 100px; }
+  .editorial :is(input, textarea):disabled { border-color: transparent; background: var(--pale); color: var(--muted); }
+
+  .editorial .login-card { max-width: 520px; padding: 36px; border-radius: 28px; background: var(--pale); }
+  .editorial .login-card h2 { margin: 0 0 8px; font-size: 28px; }
+  .editorial .login-card p { margin: 0; }
+  .editorial .login-card .login-error:not(:empty) { margin-top: 16px; }
+  .editorial .login-card .login-error { font-size: 16px; color: var(--danger); }
+
+  .editorial .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 32px; margin-bottom: 48px; }
+  .editorial .stats > div { padding-top: 14px; border-top: 2px solid var(--ink); }
+  .editorial .stats strong { display: block; font: 700 40px/1.1 var(--head); letter-spacing: -0.02em; }
+  .editorial .stats span { font-size: 16px; color: var(--muted); }
+
+  .editorial .workspace { display: grid; grid-template-columns: 330px minmax(0, 1fr); align-items: start; gap: 48px; }
+  .editorial .queue h2 { margin: 0 0 16px; font-size: 26px; }
+  .editorial .queue-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; }
+  .editorial .queue-filters select { padding-left: 14px; padding-right: 34px; font-size: 15px; }
+  .editorial .queue-item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; padding: 16px 12px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .editorial .queue-item strong { font: 600 17px/1.3 var(--head); overflow-wrap: anywhere; }
+  .editorial .queue-item small { font-size: 14px; color: var(--muted); }
+  .editorial .queue-item:hover strong { color: var(--blue); }
+  .editorial .queue-item.active { border-radius: 14px; border-color: transparent; background: var(--pale); }
+  .editorial .queue-item.active + .queue-item { border-color: transparent; }
+
+  .editorial .pill { flex: none; padding: 3px 10px; border-radius: 8px; background: var(--pale); color: var(--ink); font-size: 14px; font-weight: 500; white-space: nowrap; }
+  .editorial .pill.review { background: var(--yellow); }
+  .editorial .pill.revision { background: var(--ink); color: #fff; }
+  .editorial .pill.approved { background: var(--blue); color: #fff; }
+  .editorial .pill.published { box-shadow: inset 0 0 0 1.5px var(--blue); background: #fff; color: var(--blue); }
+  .editorial .pill.rejected { box-shadow: inset 0 0 0 1.5px var(--danger); background: #fff; color: var(--danger); }
+
+  .editorial .editor { min-width: 0; padding: 32px 36px 36px; border: 1.5px solid var(--line); border-radius: 28px; }
+  .editorial .editor-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+  .editorial .editor-top > div { min-width: 0; }
+  .editorial .editor-top h2 { margin: 0 0 10px; font-size: 28px; overflow-wrap: anywhere; }
+  .editorial .editor-top .meta { overflow-wrap: anywhere; }
+  .editorial .fact-check { margin: 28px 0; padding: 24px 28px; border-radius: 20px; background: var(--yellow); }
+  .editorial .fact-check h3 { margin: 0 0 6px; font-size: 20px; }
+  .editorial .fact-check p { margin: 0 0 10px; font-size: 16px; }
+  .editorial .fact-check ul { display: grid; gap: 6px; margin: 0; padding-left: 20px; }
+  .editorial .fact-check li { overflow-wrap: anywhere; }
+  .editorial .switch { max-width: none; margin-top: 28px; border-color: var(--ink); }
+  .editorial .switch button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+  .editorial .tab-panel { display: none; }
+  .editorial .tab-panel.active { display: block; }
+  .editorial .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+  .editorial .history { margin-top: 40px; }
+  .editorial .history h3 { margin: 32px 0 12px; font-size: 20px; }
+  .editorial .history-item { padding: 14px 0; border-top: 1px solid var(--line); font-size: 16px; overflow-wrap: anywhere; }
+  .editorial .history-item small { display: block; font-size: 14px; color: var(--muted); }
+  .editorial .history-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+  .editorial .history-links a, .editorial .history-links button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--blue); font: inherit; font-size: 15px; text-decoration: underline; cursor: pointer; }
+  .editorial .history-links :is(a, button):hover { color: var(--ink); }
+  .editorial .diff-field { margin: 20px 0; }
+  .editorial .diff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+  .editorial .diff-grid > div { padding: 14px 16px; border-radius: 14px; background: var(--pale); }
+  .editorial .diff-grid small { font-size: 14px; color: var(--muted); }
+  .editorial .diff-grid pre { max-height: 300px; margin: 6px 0 0; overflow: auto; font: inherit; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+  .editorial .empty-state { padding: 72px 20px; text-align: center; }
+  .editorial .empty-state h2 { margin: 0 0 8px; font-size: 26px; }
+  .editorial .empty-state p { margin: 0; }
+  .editorial .notice { position: fixed; right: 24px; bottom: 24px; z-index: 10; display: none; max-width: min(440px, calc(100vw - 40px)); padding: 16px 20px; border-radius: 14px; background: var(--ink); color: #fff; }
+  .editorial .notice.show { display: block; }
+
+  @media (max-width: 960px) {
+    .editorial .workspace { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  }
+  @media (max-width: 640px) {
+    .editorial .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 36px; }
+    .editorial .stats strong { font-size: 32px; }
+    .editorial .login-card { padding: 24px 20px; border-radius: 20px; }
+    .editorial .editor { padding: 20px 16px 24px; border-radius: 20px; }
+    .editorial .editor-top { flex-direction: column-reverse; gap: 12px; }
+    .editorial .editor-top h2 { font-size: 23px; }
+    .editorial .fact-check { padding: 20px; }
+    .editorial .actions .button { flex: 1 1 40%; }
+    .editorial .diff-grid { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
 
 <script>
@@ -64,10 +183,59 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
   const notice = document.querySelector<HTMLElement>('#notice')!;
   const statusFilter = document.querySelector<HTMLSelectElement>('#status-filter')!;
   const collectionFilter = document.querySelector<HTMLSelectElement>('#collection-filter')!;
+  const LEVEL_LABELS: Record<string, string> = { kids: 'Просто', general: 'Понятно', pro: 'Подробно' };
   const LIBRARY_LABELS: Record<string, string> = { terms: 'Термины', models: 'Модели', tools: 'Инструменты', guides: 'Руководства', cases: 'Кейсы' };
+  // The API, the data files and Git keep English keys; editors see these names.
+  const STATUS_LABELS: Record<string, string> = { review: 'На проверке', revision: 'На доработке', approved: 'Одобрено', published: 'Опубликовано', rejected: 'Отклонено' };
+  const ACTION_LABELS: Record<string, string> = { generated: 'Подготовлено', edited: 'Правка сохранена', approve: 'Одобрено', revision: 'Отправлено на доработку', reject: 'Отклонено', restored: 'Восстановлена прежняя версия', published: 'Опубликовано на сайте' };
+  const ACTOR_LABELS: Record<string, string> = { 'ai-agent': 'ИИ-агент', 'github-actions[bot]': 'Автоматически', editor: 'Редактор', Editor: 'Редактор' };
+  const COMMIT_ACTIONS: Record<string, string> = { save: 'Правка', approve: 'Одобрение', revision: 'Отправка на доработку', reject: 'Отклонение' };
+  const label = (labels: Record<string, string>, key: string) => labels[key] || key;
+  type Translation = [RegExp, (...groups: string[]) => string];
+  const translate = (text: string, rules: Translation[]) => {
+    for (const [pattern, build] of rules) {
+      const match = text.match(pattern);
+      if (match) return build(...match.slice(1));
+    }
+    return undefined;
+  };
+  /** Comments and commit messages written by the agent, the API and the workflows. */
+  const COMMENT_RULES: Translation[] = [
+    [/^Generated by (\S+) \((.+)\)$/, (provider, model) => `Модель: ${provider}, ${model}`],
+    [/^GitHub Pages deployment completed successfully$/, () => 'Сайт обновлён, материал опубликован'],
+    [/^Restored content from commit (\w+)$/, commit => `Восстановлен текст версии ${commit}`],
+    [/^Editorial draft saved$/, () => 'Редакционный черновик сохранён'],
+  ];
+  const COMMIT_RULES: Translation[] = [
+    [/^editorial: (save|approve|revision|reject) \S+ by (\S+)$/, (action, login) => `${COMMIT_ACTIONS[action]}, ${login}`],
+    [/^editorial: restore \S+ from (\w+) by (\S+)$/, (commit, login) => `Восстановление версии ${commit}, ${login}`],
+    [/^chore\(editorial\): mark \S+ as published/, () => 'Публикация на сайте'],
+    [/^chore: collect AI sources/, () => 'Сбор новых материалов'],
+  ];
+  /** Messages of editorial-api and of the browser. */
+  const ERROR_RULES: Translation[] = [
+    [/^(Failed to fetch|NetworkError|Load failed)/, () => 'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.'],
+    [/^Invalid login or password/, () => 'Неверный логин или пароль.'],
+    [/^Too many login attempts.* in (a|15) minute/, wait => `Слишком много попыток входа. Попробуйте через ${wait === 'a' ? 'минуту' : '15 минут'}.`],
+    [/^Password is required/, () => 'Введите пароль.'],
+    [/^Unauthorized/, () => 'Войдите ещё раз.'],
+    [/^Editorial (sign-in|authentication)/, () => 'Вход временно не работает: ошибка в настройках сервера.'],
+    [/^Conflict: article was changed/, () => 'Материал уже изменил другой редактор. Нажмите «Обновить очередь» и откройте его заново.'],
+    [/^(Only review\/revision articles|Cannot \w+ an article with status)/, () => 'По этому материалу решение уже принято, изменить его нельзя.'],
+    [/^Title is required/, () => 'Заголовок не должен быть пустым или длиннее 240 знаков.'],
+    [/^Summary must/, () => 'Краткое содержание не должно быть длиннее 12 000 знаков.'],
+    [/^content\.(\w+) is required/, level => `Версия «${label(LEVEL_LABELS, level)}» не должна быть пустой или длиннее 50 000 знаков.`],
+    [/^Tags must/, () => 'Можно указать до 30 тегов, каждый не длиннее 50 знаков.'],
+    [/^A comment of up to 2000/, () => 'Комментарий не должен быть длиннее 2000 знаков.'],
+    [/^Editorial API request failed/, () => 'Ошибка на сервере. Попробуйте ещё раз чуть позже.'],
+  ];
+  const errorText = (error: unknown) => {
+    const message = (error as Error).message;
+    return translate(message, ERROR_RULES) || (/[а-яё]/i.test(message) ? message : `Ошибка сервера: ${message}`);
+  };
   /** Source for news, library category for library entries. */
-  const origin = (article: Article) => {
-    const category = (article as any).category as string | undefined;
+  const origin = ({ filename, article }: Entry) => {
+    const category = filename.match(/^library\/([a-z]+)\//)?.[1];
     return category ? `Библиотека · ${LIBRARY_LABELS[category] || category}` : (article.source || 'Источник не указан');
   };
   const loginPanel = document.querySelector<HTMLElement>('#login-panel')!;
@@ -91,7 +259,7 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
   const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]!));
   const showNotice = (message: string) => { notice.textContent = message; notice.classList.add('show'); window.clearTimeout(noticeTimer); noticeTimer = window.setTimeout(() => notice.classList.remove('show'), 5000); };
   const api = async (path: string, init: RequestInit = {}) => {
-    if (!apiBase) throw new Error('Не задан PUBLIC_EDITORIAL_API_URL. Настройте адрес Editorial Worker и пересоберите сайт.');
+    if (!apiBase) throw new Error('Не задан PUBLIC_EDITORIAL_API_URL. Укажите адрес сервера редакции и пересоберите сайт.');
     const requestHeaders = new Headers(init.headers);
     if (init.body && !requestHeaders.has('Content-Type')) requestHeaders.set('Content-Type', 'application/json');
     if (authToken && path !== '/api/login') requestHeaders.set('Authorization', `Bearer ${authToken}`);
@@ -102,7 +270,7 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
       sessionStorage.removeItem('ai-portal-editorial-token');
       showLogin('Сессия истекла. Войдите повторно.');
     }
-    if (!response.ok) throw new Error(data.error || `API error ${response.status}`);
+    if (!response.ok) throw new Error(data.error || `Ошибка сервера ${response.status}`);
     return data;
   };
 
@@ -136,7 +304,7 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
       showDashboard();
       await loadQueue();
     } catch (error) {
-      loginError.textContent = (error as Error).message;
+      loginError.textContent = errorText(error);
     } finally {
       loginSubmit.disabled = false;
     }
@@ -173,18 +341,18 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
       }
       if (selected) {
         const fresh = entries.find(entry => entry.filename === selected!.filename);
-        if (fresh) { selected = fresh; renderEditor(); }
+        if (fresh) { selected = fresh; renderEditor(); await loadHistory(); }
         else { selected = null; editorPanel.innerHTML = '<div class="empty-state"><h2>Материал не входит в текущий фильтр</h2><p class="muted">Выберите другую статью или измените фильтр.</p></div>'; }
       }
     } catch (error) {
-      queueList.innerHTML = `<p class="muted">${escapeHtml((error as Error).message)}</p>`;
-      showNotice((error as Error).message);
+      queueList.innerHTML = `<p class="muted">${escapeHtml(errorText(error))}</p>`;
+      showNotice(errorText(error));
     }
   }
 
   function renderQueue() {
     if (!entries.length) { queueList.innerHTML = '<p class="muted">В этой очереди пока нет материалов.</p>'; return; }
-    queueList.innerHTML = entries.map(entry => `<button class="queue-item ${selected?.filename === entry.filename ? 'active' : ''}" data-file="${escapeHtml(entry.filename)}"><strong>${escapeHtml(entry.article.title)}</strong><small>${escapeHtml(origin(entry.article))} · ${escapeHtml(date(entry.article.generated_at as string || entry.article.created_at as string))}</small><br><span class="pill ${escapeHtml(entry.article.status)}">${escapeHtml(entry.article.status)}</span></button>`).join('');
+    queueList.innerHTML = entries.map(entry => `<button class="queue-item ${selected?.filename === entry.filename ? 'active' : ''}" data-file="${escapeHtml(entry.filename)}"><strong>${escapeHtml(entry.article.title)}</strong><small>${escapeHtml(origin(entry))} · ${escapeHtml(date(entry.article.generated_at as string || entry.article.created_at as string))}</small><span class="pill ${escapeHtml(entry.article.status)}">${escapeHtml(label(STATUS_LABELS, entry.article.status))}</span></button>`).join('');
     queueList.querySelectorAll<HTMLButtonElement>('[data-file]').forEach(button => button.addEventListener('click', () => selectArticle(button.dataset.file!)));
   }
 
@@ -194,7 +362,7 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
       selected = { filename, sha: data.sha, article: data.article };
       renderQueue(); renderEditor();
       await loadHistory();
-    } catch (error) { showNotice((error as Error).message); }
+    } catch (error) { showNotice(errorText(error)); }
   }
 
   // Keys must match REJECT_REASONS in editorial-api/src/review.ts.
@@ -212,7 +380,7 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
   function factCheckBlock(a: Article) {
     const claims = Array.isArray(a.fact_check) ? a.fact_check.filter(claim => typeof claim === 'string' && claim.trim()) : [];
     if (!claims.length) return '';
-    return `<section class="fact-check"><h3>Проверить по первоисточнику</h3><p class="muted">AI отметил утверждения, которые нужно сверить перед публикацией.</p><ul>${claims.map(claim => `<li>${escapeHtml(claim)}</li>`).join('')}</ul></section>`;
+    return `<section class="fact-check"><h3>Проверить по первоисточнику</h3><p>ИИ-агент отметил утверждения, которые нужно сверить перед публикацией.</p><ul>${claims.map(claim => `<li>${escapeHtml(claim)}</li>`).join('')}</ul></section>`;
   }
 
   function renderEditor() {
@@ -221,23 +389,23 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
     let sourceUrl = '#';
     try { const parsed = new URL(a.url); if (['http:', 'https:'].includes(parsed.protocol)) sourceUrl = parsed.href; } catch {}
     editorPanel.innerHTML = `
-      <div class="editor-top"><div><h2>${escapeHtml(a.title)}</h2><p class="meta">${escapeHtml(origin({ ...a, category: selected.filename.match(/^library\/([a-z]+)\//)?.[1] } as Article))} · Статус: ${escapeHtml(a.status)} · AI: ${escapeHtml((a as any).ai_provider || '—')} / ${escapeHtml((a as any).ai_model || '—')}</p>${sourceUrl !== '#' ? `<a class="source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Открыть первоисточник ↗</a>` : ''}</div><span class="pill ${escapeHtml(a.status)}">${escapeHtml(a.status)}</span></div>
+      <div class="editor-top"><div><h2>${escapeHtml(a.title)}</h2><p class="meta">${escapeHtml(origin(selected))}${a.ai_model ? ` · Модель: ${escapeHtml([a.ai_provider, a.ai_model].filter(Boolean).join(', '))}` : ''}</p>${sourceUrl !== '#' ? `<a class="text-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Открыть первоисточник</a>` : ''}</div><span class="pill ${escapeHtml(a.status)}">${escapeHtml(label(STATUS_LABELS, a.status))}</span></div>
       <div class="field"><label for="article-title">Заголовок</label><input id="article-title" maxlength="240" value="${escapeHtml(a.title)}">${a.original_title ? `<p class="muted">В источнике: ${escapeHtml(a.original_title as string)}</p>` : ''}</div>
       <div class="field"><label for="article-summary">Краткое содержание</label><textarea class="short" id="article-summary">${escapeHtml(a.summary || '')}</textarea></div>
       <div class="field"><label for="article-tags">Теги (через запятую)</label><input id="article-tags" value="${escapeHtml((a.tags || []).join(', '))}"></div>
       ${factCheckBlock(a)}
-      <div class="tabs"><button class="tab active" data-tab="kids">Kids</button><button class="tab" data-tab="general">General</button><button class="tab" data-tab="pro">Pro</button></div>
-      <div class="tab-panel active" data-panel="kids"><div class="field"><label for="content-kids">Версия для школьников</label><textarea id="content-kids">${escapeHtml(a.content?.kids || '')}</textarea></div></div>
-      <div class="tab-panel" data-panel="general"><div class="field"><label for="content-general">Версия для широкой аудитории</label><textarea id="content-general">${escapeHtml(a.content?.general || '')}</textarea></div></div>
-      <div class="tab-panel" data-panel="pro"><div class="field"><label for="content-pro">Техническая версия</label><textarea id="content-pro">${escapeHtml(a.content?.pro || '')}</textarea></div></div>
-      <div class="field"><label for="reject-reason">Причина отклонения</label><select id="reject-reason"><option value="">— выберите при отклонении —</option>${Object.entries(REJECT_REASONS).map(([key, label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select></div>
+      ${document.querySelector<HTMLTemplateElement>('#level-tabs')!.innerHTML}
+      <div class="tab-panel active" data-panel="kids"><div class="field"><label for="content-kids">Текст «Просто», для школьников</label><textarea id="content-kids">${escapeHtml(a.content?.kids || '')}</textarea></div></div>
+      <div class="tab-panel" data-panel="general"><div class="field"><label for="content-general">Текст «Понятно», для всех</label><textarea id="content-general">${escapeHtml(a.content?.general || '')}</textarea></div></div>
+      <div class="tab-panel" data-panel="pro"><div class="field"><label for="content-pro">Текст «Подробно», для специалистов</label><textarea id="content-pro">${escapeHtml(a.content?.pro || '')}</textarea></div></div>
+      <div class="field"><label for="reject-reason">Причина отклонения</label><select id="reject-reason"><option value="">Выберите, если отклоняете</option>${Object.entries(REJECT_REASONS).map(([key, label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select></div>
       <div class="field"><label for="review-comment">Комментарий редактора</label><textarea id="review-comment" class="comment" placeholder="Причина отклонения, замечания или комментарий к решению…"></textarea></div>
-      <div class="actions"><button class="primary" id="save-draft">Сохранить</button><button class="success" id="approve">Одобрить</button><button class="warning" id="request-revision">На доработку</button><button class="danger" id="reject">Отклонить</button></div>
-      <section class="history"><h3>История редакционных действий и Git-коммитов</h3><div id="history-list"><p class="muted">Загрузка истории…</p></div><div id="version-diff"></div></section>`;
+      <div class="actions"><button class="button main" id="approve">Одобрить</button><button class="button line" id="save-draft">Сохранить</button><button class="button line" id="request-revision">На доработку</button><button class="button danger" id="reject">Отклонить</button></div>
+      <section class="history"><h3>История решений</h3><div id="history-list"><p class="muted">Загрузка истории…</p></div><div id="version-diff"></div></section>`;
     editorPanel.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach(button => button.addEventListener('click', () => {
-      editorPanel.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      editorPanel.querySelectorAll('[data-tab]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
       editorPanel.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
-      button.classList.add('active'); editorPanel.querySelector(`[data-panel="${button.dataset.tab}"]`)?.classList.add('active');
+      editorPanel.querySelector(`[data-panel="${button.dataset.tab}"]`)?.classList.add('active');
     }));
     editorPanel.querySelector('#save-draft')?.addEventListener('click', saveDraft);
     editorPanel.querySelector('#approve')?.addEventListener('click', () => decide('approve'));
@@ -265,8 +433,8 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
     if (!selected) return;
     try {
       const data = await api(`/api/articles/${encodeURIComponent(selected.filename)}`, { method: 'PUT', body: JSON.stringify({ sha: selected.sha, article: collectArticle(), comment: (document.querySelector<HTMLTextAreaElement>('#review-comment')!).value || 'Редакционный черновик сохранён' }) });
-      showNotice(`Изменения сохранены. Commit ${data.commit.slice(0,7)}`); await selectArticle(selected.filename); await loadQueue();
-    } catch (error) { showNotice((error as Error).message); }
+      showNotice(`Изменения сохранены. Версия ${data.commit.slice(0,7)}`); await selectArticle(selected.filename); await loadQueue();
+    } catch (error) { showNotice(errorText(error)); }
   }
 
   async function decide(action: 'approve'|'revision'|'reject') {
@@ -280,10 +448,10 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
     if (!window.confirm(labels[action])) return;
     try {
       const data = await api(`/api/articles/${encodeURIComponent(selected.filename)}/${action}`, { method: 'POST', body: JSON.stringify({ sha: selected.sha, comment, reason: action === 'reject' ? reason : undefined, article: collectArticle() }) });
-      showNotice(`Решение сохранено: ${data.status}. Commit ${data.commit.slice(0,7)}`);
+      showNotice(`Решение сохранено: ${label(STATUS_LABELS, data.status).toLowerCase()}. Версия ${data.commit.slice(0,7)}`);
       selected = null; editorPanel.innerHTML = '<div class="empty-state"><h2>Решение сохранено</h2><p class="muted">Выберите следующий материал.</p></div>';
       await loadQueue();
-    } catch (error) { showNotice((error as Error).message); }
+    } catch (error) { showNotice(errorText(error)); }
   }
 
   async function loadHistory() {
@@ -294,12 +462,12 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
       const commits = data.commits || [];
       const node = editorPanel.querySelector<HTMLElement>('#history-list');
       if (!node) return;
-      const eventHtml = events.map((event: any) => `<div class="history-item"><strong>${escapeHtml(event.action)} → ${escapeHtml(event.status)}</strong><small>${escapeHtml(event.actor_name || event.actor)} · ${escapeHtml(date(event.timestamp))}</small>${event.reason ? `<div>Причина: ${escapeHtml(REJECT_REASONS[event.reason] || event.reason)}</div>` : ''}<div>${escapeHtml(event.comment || '')}</div></div>`).join('');
-      const commitHtml = commits.map((commit: any) => `<div class="history-item"><strong>${escapeHtml(commit.message.split('\n')[0])}</strong><small>${escapeHtml(commit.author)} · ${escapeHtml(date(commit.date))} · ${escapeHtml(commit.sha.slice(0,7))}</small><a href="${escapeHtml(commit.url)}" target="_blank" rel="noopener noreferrer">Открыть commit ↗</a> <button data-diff="${escapeHtml(commit.sha)}">Сравнить с текущей</button> <button data-restore="${escapeHtml(commit.sha)}">Восстановить эту версию</button></div>`).join('');
-      node.innerHTML = `${eventHtml || '<p class="muted">Редакционных решений пока нет.</p>'}<h3>Git history</h3>${commitHtml || '<p class="muted">Коммиты не найдены.</p>'}`;
+      const eventHtml = events.map((event: any) => `<div class="history-item"><strong>${escapeHtml(label(ACTION_LABELS, event.action))}</strong><small>${escapeHtml(label(ACTOR_LABELS, event.actor_name || event.actor))} · ${escapeHtml(date(event.timestamp))}</small>${event.reason ? `<div>Причина: ${escapeHtml(REJECT_REASONS[event.reason] || event.reason)}</div>` : ''}<div>${escapeHtml(translate(event.comment || '', COMMENT_RULES) || event.comment || '')}</div></div>`).join('');
+      const commitHtml = commits.map((commit: any) => `<div class="history-item"><strong>${escapeHtml(translate(commit.message.split('\n')[0], COMMIT_RULES) || commit.message.split('\n')[0])}</strong><small>${escapeHtml(label(ACTOR_LABELS, commit.author))} · ${escapeHtml(date(commit.date))} · ${escapeHtml(commit.sha.slice(0,7))}</small><div class="history-links"><a href="${escapeHtml(commit.url)}" target="_blank" rel="noopener noreferrer">Открыть на GitHub</a> <button data-diff="${escapeHtml(commit.sha)}">Сравнить с текущей</button> <button data-restore="${escapeHtml(commit.sha)}">Восстановить эту версию</button></div></div>`).join('');
+      node.innerHTML = `${eventHtml || '<p class="muted">Редакционных решений пока нет.</p>'}<h3>Версии текста</h3>${commitHtml || '<p class="muted">Сохранённых версий нет.</p>'}`;
       node.querySelectorAll<HTMLButtonElement>('[data-restore]').forEach(button => button.addEventListener('click', () => restoreVersion(button.dataset.restore!)));
       node.querySelectorAll<HTMLButtonElement>('[data-diff]').forEach(button => button.addEventListener('click', () => showDiff(button.dataset.diff!)));
-    } catch (error) { const node = editorPanel.querySelector<HTMLElement>('#history-list'); if (node) node.textContent = (error as Error).message; }
+    } catch (error) { const node = editorPanel.querySelector<HTMLElement>('#history-list'); if (node) node.textContent = errorText(error); }
   }
 
 
@@ -310,22 +478,23 @@ const apiBase = (import.meta.env.PUBLIC_EDITORIAL_API_URL || '').replace(/\/$/, 
     target.innerHTML = '<p class="muted">Загрузка сравнения…</p>';
     try {
       const data = await api(`/api/articles/${encodeURIComponent(selected.filename)}/diff?commit=${encodeURIComponent(commit)}`);
-      const fields: Array<[string, string]> = [['Заголовок','title'],['Summary','summary'],['Kids','kids'],['General','general'],['Pro','pro'],['Теги','tags'],['Статус','status']];
-      target.innerHTML = `<h3>Сравнение с версией ${escapeHtml(commit.slice(0,7))}</h3>` + fields.map(([label,key]) => {
-        const before = Array.isArray(data.previous[key]) ? data.previous[key].join(', ') : String(data.previous[key] ?? '');
-        const after = Array.isArray(data.current[key]) ? data.current[key].join(', ') : String(data.current[key] ?? '');
+      const fields: Array<[string, string]> = [['Заголовок','title'],['Краткое содержание','summary'],['Просто','kids'],['Понятно','general'],['Подробно','pro'],['Теги','tags'],['Статус','status']];
+      target.innerHTML = `<h3>Сравнение с версией ${escapeHtml(commit.slice(0,7))}</h3>` + fields.map(([name,key]) => {
+        const show = (value: unknown) => Array.isArray(value) ? value.join(', ') : key === 'status' ? label(STATUS_LABELS, String(value)) : String(value ?? '');
+        const before = show(data.previous[key]);
+        const after = show(data.current[key]);
         if (before === after) return '';
-        return `<div class="diff-field"><strong>${escapeHtml(label)}</strong><div class="diff-grid"><div><small>Выбранная версия</small><pre>${escapeHtml(before)}</pre></div><div><small>Текущая версия</small><pre>${escapeHtml(after)}</pre></div></div></div>`;
+        return `<div class="diff-field"><strong>${escapeHtml(name)}</strong><div class="diff-grid"><div><small>Выбранная версия</small><pre>${escapeHtml(before)}</pre></div><div><small>Текущая версия</small><pre>${escapeHtml(after)}</pre></div></div></div>`;
       }).join('') || '<p class="muted">Изменений в этих полях нет.</p>';
-    } catch (error) { target.textContent = (error as Error).message; }
+    } catch (error) { target.textContent = errorText(error); }
   }
 
   async function restoreVersion(commit: string) {
-    if (!selected || !window.confirm(`Восстановить содержимое версии ${commit.slice(0,7)}? Будет создан новый commit.`)) return;
+    if (!selected || !window.confirm(`Восстановить содержимое версии ${commit.slice(0,7)}? Текущий текст останется в истории.`)) return;
     try {
       const data = await api(`/api/articles/${encodeURIComponent(selected.filename)}/restore`, { method: 'POST', body: JSON.stringify({ sha: selected.sha, commit }) });
-      showNotice(`Версия восстановлена. Commit ${data.commit.slice(0,7)}`); await selectArticle(selected.filename); await loadQueue();
-    } catch (error) { showNotice((error as Error).message); }
+      showNotice(`Версия восстановлена. Версия ${data.commit.slice(0,7)}`); await selectArticle(selected.filename); await loadQueue();
+    } catch (error) { showNotice(errorText(error)); }
   }
 
   loginForm.addEventListener('submit', signIn);
