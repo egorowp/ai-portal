@@ -1,0 +1,60 @@
+{
+  "slug": "kak-obuchit-svoyu-pervuyu-model-mashinnogo-obucheniya",
+  "title": "Как обучить свою первую модель машинного обучения",
+  "summary": "Пошаговое руководство: за один вечер научить компьютер различать виды цветов. Нужны только браузер и несколько строк кода на Python.",
+  "content": {
+    "kids": "Научим компьютер узнавать цветы ирисы. Их три вида, и у каждого лепестки своего размера.\n\n1. Берём таблицу, где записаны размеры 150 цветков и их вид.\n2. Прячем часть цветков: это будет контрольная.\n3. Показываем компьютеру остальные. Он ищет правило: например, у одного вида лепестки короче.\n4. Даём контрольную: пусть угадает вид спрятанных цветков.\n5. Считаем, сколько раз он угадал.\n\nПрятать цветы важно. Если дать на контрольной те же примеры, компьютер мог их просто запомнить, а не понять.",
+    "general": "Мы обучим модель определять вид ириса по размерам цветка. Набор данных уже есть в библиотеке scikit-learn: 150 цветков трёх видов.\n\n1. Откройте Google Colab и создайте новый блокнот. Библиотека там уже установлена.\n2. Вставьте код в ячейку и запустите:\n\nfrom sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X_train, y_train)\nprint(model.score(X_test, y_test))\n\n3. Посмотрите на число. Это доля верных ответов на цветках, которых модель не видела. У нас получилось примерно 0,97, то есть 29 верных из 30.\n\nЧто произошло: train_test_split отложил пятую часть цветков для проверки, fit обучил модель на остальных, score сравнил её ответы с правильными.\n\nЧто попробовать дальше: измените test_size, возьмите другую модель или свою таблицу. С настоящими данными будет труднее: в них бывают пропуски и ошибки, а подготовка часто занимает больше времени, чем само обучение. И не радуйтесь слишком высокой точности: часто она означает, что ответ случайно попал в исходные данные.",
+    "pro": "Возьмём тот же набор Iris и сделаем проверку аккуратнее. Продолжение кода из версии «Понятно»:\n\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.dummy import DummyClassifier\nmodel = make_pipeline(StandardScaler(), LogisticRegression())\nprint(cross_val_score(DummyClassifier(), X_train, y_train, cv=5).mean())\nprint(cross_val_score(model, X_train, y_train, cv=5).mean())\n\nСначала считаем базовый уровень: DummyClassifier всегда называет один и тот же класс и получает около 0,33. Если ваша модель ненамного лучше, она ничему не научилась. Логистическая регрессия даёт на кросс-валидации около 0,96.\n\nПравила, которые пригодятся в реальных задачах:\n1. Тестовую часть используйте один раз, в конце. Модели и параметры выбирайте кросс-валидацией на обучающей.\n2. Масштабирование держите внутри Pipeline, иначе сведения из проверочной части утекут в обучение.\n3. При неравных классах accuracy обманывает: смотрите precision, recall и матрицу ошибок.\n4. Данные со временем делите по дате, а записи одного человека не разносите по разным частям.\n5. Фиксируйте random_state и версии библиотек.\n\nВ тесте всего 30 цветков, поэтому одна ошибка меняет точность на 3 процентных пункта. Разница между 0,93 и 0,97 здесь ни о чём не говорит. Код проверен на scikit-learn 1.10.0."
+  },
+  "related": [
+    "scikit-learn",
+    "Google Colab",
+    "Машинное обучение",
+    "Переобучение",
+    "Обучающая выборка"
+  ],
+  "fact_check": [
+    "Код запускался при подготовке статьи на scikit-learn 1.10.0, числа взяты из запуска",
+    "В Colab может стоять другая версия библиотеки, там код не запускался",
+    "Слова о том, что подготовка данных часто дольше обучения, — оценка редакции"
+  ],
+  "sources": [
+    {
+      "title": "scikit-learn: начало работы",
+      "url": "https://scikit-learn.org/stable/getting_started.html"
+    },
+    {
+      "title": "scikit-learn на GitHub",
+      "url": "https://github.com/scikit-learn/scikit-learn"
+    },
+    {
+      "title": "Google Colab: вопросы и ответы",
+      "url": "https://research.google.com/colaboratory/faq.html"
+    }
+  ],
+  "tags": [],
+  "status": "review",
+  "source": "ai-agent",
+  "created_at": "2026-12-27T10:51:32.296158+00:00",
+  "generated_at": "2026-12-27T10:51:32.296158+00:00",
+  "ai_provider": "anthropic",
+  "ai_model": "claude-opus-5-6",
+  "review": {
+    "assigned_to": null,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "decision": null,
+    "comment": null,
+    "revision": 0,
+    "history": [
+      {
+        "action": "generated",
+        "status": "review",
+        "actor": "ai-agent",
+        "timestamp": "2026-12-27T10:51:32.296158+00:00",
+        "comment": "Написано Claude по указанным источникам"
+      }
+    ]
+  }
+}
