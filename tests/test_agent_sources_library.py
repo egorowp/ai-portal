@@ -33,6 +33,12 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(entry["url"], "https://lab.example/post")
         self.assertEqual(entry["published_at"], "2026-12-22T14:02:46Z")
 
+    def test_feed_with_html_entities_and_bom_is_parsed(self):
+        broken = "\ufeff\n" + ATOM.replace("New model", "New&nbsp;model&mdash;v2 &amp; more\x0b")
+        [entry] = agent_main.parse_feed(broken)
+        self.assertEqual(entry["title"], "New\u00a0model\u2014v2 & more")
+        self.assertEqual(entry["url"], "https://lab.example/post")
+
     def test_collect_feeds_tags_source_and_priority(self):
         config = {"feeds": [
             {"name": "Хабр: ИИ", "url": "https://habr.example/rss", "priority": 60, "language": "ru"},
