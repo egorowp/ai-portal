@@ -94,6 +94,26 @@
           "max_items": 3
         },
         {
+          "name": "Pandaily",
+          "url": "https://pandaily.com/feed",
+          "priority": 65,
+          "tags": [
+            "Китай"
+          ],
+          "ai_only": true,
+          "max_items": 4
+        },
+        {
+          "name": "Korea.net",
+          "url": "https://www.korea.net/koreanet/rss/news/5",
+          "priority": 60,
+          "tags": [
+            "Корея"
+          ],
+          "ai_only": true,
+          "max_items": 3
+        },
+        {
           "name": "Хабр: ИИ",
           "url": "https://habr.com/ru/rss/hubs/artificial_intelligence/articles/?fl=ru",
           "priority": 60,

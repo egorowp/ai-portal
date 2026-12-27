@@ -57,6 +57,22 @@ class FeedTests(unittest.TestCase):
         self.assertEqual(entry["language"], "ru")
         self.assertAlmostEqual(agent_main.popularity(entry), 0.6)
 
+    def test_ai_only_feed_is_filtered_before_the_limit(self):
+        titles = ["Lexar Launches SD Cards", "Zhipu Releases GLM-5.4", "Gas Plant Opens",
+                  "Homegrown tech uses AI to assist vessels", "Tencent Ships AI Gateway"]
+        rss = "<rss><channel>" + "".join(
+            f"<item><title>{title}</title><link>https://news.example/{index}</link>"
+            "<description>Short text.</description><pubDate>2026-12-24 00:00:00.0</pubDate></item>"
+            for index, title in enumerate(titles)) + "</channel></rss>"
+        feed = {"name": "News", "url": "https://news.example/rss", "max_items": 2}
+        with patch.object(agent_main, "get_text", return_value=rss):
+            filtered = agent_main.collect_feeds(10, {"feeds": [{**feed, "ai_only": True}]})
+            plain = agent_main.collect_feeds(10, {"feeds": [feed]})
+        self.assertEqual([entry["title"] for entry in filtered], [titles[1], titles[3]])
+        self.assertEqual([entry["title"] for entry in plain], titles[:2])
+        # Korea.net dates are not RFC 822; the age filter still needs them.
+        self.assertIsNotNone(agent_main.parse_timestamp(filtered[0]["published_at"]))
+
     def test_feed_cards_are_not_legacy_or_junk(self):
         entry = {"source": "OpenAI", "title": "Student project", "signals": {"priority": 85}}
         self.assertFalse(agent_main.is_legacy_card(entry))
