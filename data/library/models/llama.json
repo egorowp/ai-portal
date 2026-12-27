@@ -44,7 +44,7 @@
     }
   ],
   "tags": [],
-  "status": "approved",
+  "status": "published",
   "source": "ai-agent",
   "created_at": "2026-12-27T10:51:32.296158+00:00",
   "generated_at": "2026-12-27T10:51:32.296158+00:00",
@@ -72,7 +72,15 @@
         "actor_name": "Val",
         "timestamp": "2026-12-27T10:55:09.362Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-27T10:56:23.059Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
-  }
+  },
+  "site_published_at": "2026-12-27T10:56:23.059Z"
 }
