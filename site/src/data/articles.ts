@@ -1,3 +1,5 @@
+import { isAbout, isMentioned } from './links';
+
 const PUBLIC_STATUSES = ['approved', 'published'];
 
 /** When readers could first see the article: deployment, else approval, else the source date. */
@@ -96,21 +98,21 @@ export const startPath = START_PATH
   .map((slug) => libraryEntries.find((entry) => entry.category === 'terms' && entry.slug === slug))
   .filter(Boolean) as any[];
 
-// How each term shows up in article texts, inflected Russian forms included.
-const TERM_PATTERNS: Record<string, RegExp> = {
-  'bolshaya-yazykovaya-model': /\bLLM|языков\S* модел/i,
-  'diffuzionnaya-model': /диффузион|\bdiffusion/i,
-  'mashinnoe-obuchenie': /машинн\S* обучени|machine learning/i,
-  'nejronnaya-set': /нейросет|нейронн\S* сет/i,
-  'obuchenie-s-podkrepleniem': /обучени\S* с подкреплени|reinforcement learning/i,
-  'open-source-model': /open[- ]weights|открыт\S* (?:\S+ )?модел/i,
-  transformer: /трансформер|\btransformer/i,
-};
+/** Public news about each library entry, newest first. */
+const newsByEntry = new Map<any, any[]>(
+  libraryEntries.map((entry) => [entry, articles.filter((article) => isAbout(article, entry))])
+);
 
-/** Library terms mentioned in an article. */
-export function termsIn(article: any, limit = 3): any[] {
-  const text = [article.title, article.original_title, article.summary, ...Object.values(article.content || {}), ...(article.tags || [])].join(' ');
-  return libraryEntries.filter((entry) => entry.category === 'terms' && TERM_PATTERNS[entry.slug]?.test(text)).slice(0, limit);
+/** Fresh news for a library page. */
+export const newsAbout = (entry: any, limit = 3): any[] => (newsByEntry.get(entry) || []).slice(0, limit);
+
+/** Library entries by how rarely they come up in the news: rare ones say more about an article. */
+export const linkTargets = [...libraryEntries].sort((a, b) => newsByEntry.get(a)!.length - newsByEntry.get(b)!.length);
+
+/** Library entries an article is about, the most specific first; failing that, the ones it mentions. */
+export function libraryFor(article: any, limit = 3): any[] {
+  const about = linkTargets.filter((entry) => newsByEntry.get(entry)!.includes(article));
+  return (about.length ? about : linkTargets.filter((entry) => isMentioned(article, entry))).slice(0, limit);
 }
 
 /** Weekly digests from data/digests/*.json, newest first. */

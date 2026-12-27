@@ -5,13 +5,13 @@ import LevelArt from '../../components/LevelArt.astro';
 import LevelSwitch from '../../components/LevelSwitch.astro';
 import LevelText from '../../components/LevelText.astro';
 import TermList from '../../components/TermList.astro';
-import { articles, dayLabel, publicDate, termsIn } from '../../data/articles';
+import { articles, dayLabel, libraryFor, linkTargets, publicDate } from '../../data/articles';
 export function getStaticPaths() {
   return articles.map((article) => ({ params: { slug: article.slug }, props: { article } }));
 }
 const { article } = Astro.props;
 const published = article.site_published_at || article.published_at || article.created_at;
-const terms = termsIn(article);
+const library = libraryFor(article);
 const position = articles.indexOf(article);
 const more = [...articles.slice(position + 1), ...articles.slice(0, position)].slice(0, 3);
 const jsonLd = {
@@ -35,7 +35,7 @@ const jsonLd = {
   <div class="article-body">
     <div class="panel reader">
       <LevelSwitch />
-      <LevelText content={article.content} fallback="Эта версия ещё не подготовлена." />
+      <LevelText content={article.content} targets={linkTargets} fallback="Эта версия ещё не подготовлена." />
       <LevelArt />
     </div>
     <aside class="aside">
@@ -44,7 +44,7 @@ const jsonLd = {
         {article.original_title && <p class="muted original-title">{article.original_title}</p>}
         <a class="button" href={article.url} target="_blank" rel="noopener noreferrer">Открыть оригинал</a>
       </div>
-      {terms.length > 0 && <div><h2>Понятия из новости</h2><TermList items={terms} /></div>}
+      {library.length > 0 && <div><h2>Подробнее в библиотеке</h2><TermList items={library} /></div>}
     </aside>
   </div>
   {more.length > 0 && (
