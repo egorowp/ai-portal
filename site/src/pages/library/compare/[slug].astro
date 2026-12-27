@@ -32,6 +32,7 @@ const newest = dayLabel(dates.at(-1));
     <p class="meta">
       {oldest === newest ? `Данные проверены ${newest}.` : `Данные проверены с ${oldest} по ${newest}, дата стоит у каждого факта.`}
       {' '}Сервисы идут по алфавиту. За место в списке никто не платил.
+      {item.disclosure && ` ${item.disclosure}`}
     </p>
   </div>
 
