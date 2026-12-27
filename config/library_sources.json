@@ -1,0 +1,214 @@
+{
+  "Контекстное окно": [
+    {
+      "title": "Википедия: Context window",
+      "url": "https://en.wikipedia.org/wiki/Context_window"
+    },
+    {
+      "title": "Статья Lost in the Middle",
+      "url": "https://arxiv.org/abs/2307.03172"
+    }
+  ],
+  "Эмбеддинг": [
+    {
+      "title": "Википедия: Word embedding",
+      "url": "https://en.wikipedia.org/wiki/Word_embedding"
+    },
+    {
+      "title": "Википедия: Sentence embedding",
+      "url": "https://en.wikipedia.org/wiki/Sentence_embedding"
+    }
+  ],
+  "Дообучение (fine-tuning)": [
+    {
+      "title": "Википедия: Fine-tuning (deep learning)",
+      "url": "https://en.wikipedia.org/wiki/Fine-tuning_%28deep_learning%29"
+    },
+    {
+      "title": "Статья LoRA",
+      "url": "https://arxiv.org/abs/2106.09685"
+    }
+  ],
+  "RAG — генерация с поиском": [
+    {
+      "title": "Википедия: Retrieval-augmented generation",
+      "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+    },
+    {
+      "title": "Статья о RAG",
+      "url": "https://arxiv.org/abs/2005.11401"
+    }
+  ],
+  "ИИ-агент": [
+    {
+      "title": "Википедия: AI agent",
+      "url": "https://en.wikipedia.org/wiki/AI_agent"
+    },
+    {
+      "title": "Статья ReAct",
+      "url": "https://arxiv.org/abs/2210.03629"
+    }
+  ],
+  "Механизм внимания": [
+    {
+      "title": "Википедия: Attention (machine learning)",
+      "url": "https://en.wikipedia.org/wiki/Attention_%28machine_learning%29"
+    },
+    {
+      "title": "Статья Attention Is All You Need",
+      "url": "https://arxiv.org/abs/1706.03762"
+    }
+  ],
+  "Обучающая выборка": [
+    {
+      "title": "Википедия: Training, validation, and test data sets",
+      "url": "https://en.wikipedia.org/wiki/Training%2C_validation%2C_and_test_data_sets"
+    }
+  ],
+  "Переобучение": [
+    {
+      "title": "Википедия: Overfitting",
+      "url": "https://en.wikipedia.org/wiki/Overfitting"
+    },
+    {
+      "title": "Википедия: Переобучение",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9F%D0%B5%D1%80%D0%B5%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5"
+    }
+  ],
+  "Мультимодальная модель": [
+    {
+      "title": "Википедия: Multimodal learning",
+      "url": "https://en.wikipedia.org/wiki/Multimodal_learning"
+    },
+    {
+      "title": "Статья CLIP",
+      "url": "https://arxiv.org/abs/2103.00020"
+    }
+  ],
+  "Компьютерное зрение": [
+    {
+      "title": "Википедия: Computer vision",
+      "url": "https://en.wikipedia.org/wiki/Computer_vision"
+    },
+    {
+      "title": "Википедия: Компьютерное зрение",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_%D0%B7%D1%80%D0%B5%D0%BD%D0%B8%D0%B5"
+    }
+  ],
+  "Обработка естественного языка": [
+    {
+      "title": "Википедия: Natural language processing",
+      "url": "https://en.wikipedia.org/wiki/Natural_language_processing"
+    },
+    {
+      "title": "Википедия: Обработка естественного языка",
+      "url": "https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0_%D0%B5%D1%81%D1%82%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0"
+    }
+  ],
+  "Генеративный ИИ": [
+    {
+      "title": "Википедия: Generative artificial intelligence",
+      "url": "https://en.wikipedia.org/wiki/Generative_artificial_intelligence"
+    }
+  ],
+  "Квантизация модели": [
+    {
+      "title": "Hugging Face: квантизация",
+      "url": "https://huggingface.co/docs/transformers/quantization/concept_guide"
+    },
+    {
+      "title": "Статья LLM.int8()",
+      "url": "https://arxiv.org/abs/2208.07339"
+    }
+  ],
+  "Инференс": [
+    {
+      "title": "Статья vLLM",
+      "url": "https://arxiv.org/abs/2309.06180"
+    },
+    {
+      "title": "Hugging Face: генерация текста",
+      "url": "https://huggingface.co/docs/transformers/llm_tutorial"
+    }
+  ],
+  "Глубокое обучение": [
+    {
+      "title": "Википедия: Deep learning",
+      "url": "https://en.wikipedia.org/wiki/Deep_learning"
+    },
+    {
+      "title": "Википедия: Глубокое обучение",
+      "url": "https://ru.wikipedia.org/wiki/%D0%93%D0%BB%D1%83%D0%B1%D0%BE%D0%BA%D0%BE%D0%B5_%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5"
+    }
+  ],
+  "Свёрточная нейронная сеть": [
+    {
+      "title": "Википедия: Convolutional neural network",
+      "url": "https://en.wikipedia.org/wiki/Convolutional_neural_network"
+    },
+    {
+      "title": "Википедия: Свёрточная нейронная сеть",
+      "url": "https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C"
+    }
+  ],
+  "RLHF — обучение с обратной связью от людей": [
+    {
+      "title": "Википедия: Reinforcement learning from human feedback",
+      "url": "https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback"
+    },
+    {
+      "title": "Статья InstructGPT",
+      "url": "https://arxiv.org/abs/2203.02155"
+    }
+  ],
+  "BERT": [
+    {
+      "title": "Википедия: BERT (language model)",
+      "url": "https://en.wikipedia.org/wiki/BERT_%28language_model%29"
+    },
+    {
+      "title": "Статья BERT",
+      "url": "https://arxiv.org/abs/1810.04805"
+    }
+  ],
+  "llama.cpp": [
+    {
+      "title": "llama.cpp на GitHub",
+      "url": "https://github.com/ggml-org/llama.cpp"
+    },
+    {
+      "title": "Википедия: Llama.cpp",
+      "url": "https://en.wikipedia.org/wiki/Llama.cpp"
+    }
+  ],
+  "vLLM": [
+    {
+      "title": "vLLM на GitHub",
+      "url": "https://github.com/vllm-project/vllm"
+    },
+    {
+      "title": "Статья vLLM",
+      "url": "https://arxiv.org/abs/2309.06180"
+    }
+  ],
+  "LangChain": [
+    {
+      "title": "LangChain на GitHub",
+      "url": "https://github.com/langchain-ai/langchain"
+    },
+    {
+      "title": "Википедия: LangChain",
+      "url": "https://en.wikipedia.org/wiki/LangChain"
+    }
+  ],
+  "ComfyUI": [
+    {
+      "title": "ComfyUI на GitHub",
+      "url": "https://github.com/comfyanonymous/ComfyUI"
+    },
+    {
+      "title": "Википедия: ComfyUI",
+      "url": "https://en.wikipedia.org/wiki/ComfyUI"
+    }
+  ]
+}

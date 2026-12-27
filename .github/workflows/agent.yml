@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '17 5 * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Пробный запуск: показать тексты, ничего не сохранять и не отправлять'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -20,7 +25,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          ref: main
+          # A trial run uses the code of the chosen branch.
+          ref: ${{ inputs.dry_run && github.ref || 'main' }}
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
@@ -66,7 +72,18 @@ jobs:
         # Library entries are optional; a failure here must not lose the news run.
         continue-on-error: true
         run: python -m agent.library
+      - name: Show the texts of a trial run
+        if: inputs.dry_run
+        run: |
+          python -m agent.library --check-sources || true
+          git add -N data/news data/library
+          git diff --name-only -- data/news data/library | while read -r file; do
+            echo "::group::$file"
+            cat "$file"
+            echo "::endgroup::"
+          done
       - name: Commit generated content and inbox updates
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -89,6 +106,7 @@ jobs:
             exit 1
           fi
       - name: Find the site address
+        if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
         # Follows Settings -> Pages -> Custom domain. Without an answer the
@@ -97,14 +115,14 @@ jobs:
           url="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)" || exit 0
           echo "SITE_URL=${url/#http:/https:}" >> "$GITHUB_ENV"
       - name: Notify editors
-        if: success()
+        if: ${{ success() && !inputs.dry_run }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_NOTIFY_ALWAYS: ${{ vars.TELEGRAM_NOTIFY_ALWAYS }}
         run: python -m agent.report
       - name: Notify editors about a failed run
-        if: failure()
+        if: ${{ failure() && !inputs.dry_run }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

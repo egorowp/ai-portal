@@ -2,7 +2,7 @@
 
 import unittest
 
-from agent.number_check import number_warnings, unsupported_numbers
+from agent.number_check import unsupported_numbers
 
 
 class UnsupportedNumbersTests(unittest.TestCase):
@@ -33,17 +33,10 @@ class UnsupportedNumbersTests(unittest.TestCase):
         self.check("6 агентов, 2 режима", "the six agents in two modes", [])
 
 
-class NumberWarningsTests(unittest.TestCase):
-    ITEM = {"title": "Runner", "description": "Runs 13 checks", "published_at": "2026-11-25T10:24:00Z",
-            "signals": {"stars": 1456}}
-
-    def test_signals_and_publication_date_are_known(self):
-        self.assertEqual(number_warnings(
-            {"summary": "13 проверок, 1 456 звёзд, вышел 25 ноября 2026 года"}, self.ITEM), [])
-
+class EveryTextTests(unittest.TestCase):
     def test_every_text_is_checked_and_a_number_is_listed_once(self):
-        warnings = number_warnings({"title": "Ускорение в 40 раз", "kids": "В 40 раз", "pro": "Python 3.10"}, self.ITEM)
-        self.assertEqual(warnings, ["Числа «40» нет в источнике", "Числа «3.10» нет в источнике"])
+        self.assertEqual(unsupported_numbers(["Ускорение в 40 раз", "В 40 раз", "Python 3.10"], "Runs 13 checks"),
+                         ["40", "3.10"])
 
 
 if __name__ == "__main__":

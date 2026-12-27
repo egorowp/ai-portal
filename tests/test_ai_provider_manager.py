@@ -1,6 +1,8 @@
 """Unit tests for provider configuration, limits and fallback."""
 
+import json
 import os
+from dataclasses import replace
 import unittest
 
 import httpx
@@ -125,6 +127,50 @@ class AIProviderManagerTests(unittest.TestCase):
         self.assertIn(provider.name, manager.disabled_providers)
         self.assertFalse(manager._can_use(provider))
         self.assertEqual(manager.request_counts[provider.name], 2)
+        manager.close()
+
+    def test_second_pass_does_not_use_up_the_article_limit(self):
+        manager = self.make_manager()
+        manager.success_count = manager.max_generations
+        manager._generate_with_provider = lambda provider, *_: GenerationResult("{}", provider.name, provider.model)
+        manager.generate([{"role": "user", "content": "test"}], counts_toward_limit=False)
+        self.assertEqual(manager.success_count, manager.max_generations)
+        manager.close()
+
+    def test_invalid_answer_is_asked_for_once_more(self):
+        manager = self.make_manager()
+        manager.max_retries = 1
+        answers = ["not json", "{}"]
+        requests = []
+
+        class FakeCompletions:
+            def create(self, **kwargs):
+                requests.append(kwargs)
+                message = type("Message", (), {"content": answers.pop(0)})()
+                return type("Response", (), {"choices": [type("Choice", (), {"message": message})()]})()
+
+        manager._get_client = lambda _provider: type(
+            "Client", (), {"chat": type("Chat", (), {"completions": FakeCompletions()})()})()
+        with patch("agent.ai_provider_manager.time.sleep", return_value=None):
+            result = manager._generate_with_provider(
+                manager.providers[0], [{"role": "user", "content": "test"}], 0.2, 100, json.loads)
+        self.assertEqual(result.text, "{}")
+        self.assertEqual(requests[0]["response_format"], {"type": "json_object"})
+        manager.close()
+
+    def test_requests_wait_for_the_tokens_per_minute_limit(self):
+        manager = self.make_manager()
+        provider = replace(manager.providers[0], tokens_per_minute=8000)
+        with patch("agent.ai_provider_manager.time") as clock:
+            clock.monotonic.return_value = 100.0
+            first = manager._wait_for_tokens(provider, 6000)
+            clock.sleep.assert_not_called()
+            first[1] = 5000.0  # the real usage was lower
+            clock.monotonic.return_value = 110.0
+            manager._wait_for_tokens(provider, 3000)
+            clock.sleep.assert_not_called()
+            manager._wait_for_tokens(provider, 3000)
+            clock.sleep.assert_called_once_with(51.0)
         manager.close()
 
     def test_request_budget_counts_each_attempt(self):
