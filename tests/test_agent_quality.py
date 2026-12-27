@@ -129,7 +129,7 @@ class ContentContractTests(unittest.TestCase):
     def test_prompt_gets_only_source_material(self):
         source = agent_main.source_for_prompt({"title": "T", "description": "D", "generation_error": "x",
                                                "retry_after": "y", "signals": {"stars": 5}})
-        self.assertEqual(set(source), {"title", "description", "signals"})
+        self.assertEqual(set(source), {"title", "signals"})
 
 
 if __name__ == "__main__":

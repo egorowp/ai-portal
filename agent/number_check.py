@@ -1,7 +1,7 @@
 """Find numbers in a generated article that its source does not contain.
 
-The model sees only the title, description and signals of a source, so any
-other number in the text was invented or derived by the model. The check does
+The model sees only the source text, so any other number in the article was
+invented or derived by the model. The check does
 not reject an article: rounding and simple arithmetic are legitimate, so the
 editor decides. Numbers written as words are read in the source only.
 """
@@ -39,7 +39,7 @@ _WORDS = {
     "восемь": 8, "девять": 9, "десять": 10, "десяти": 10, "сто": 100, "тысяча": 1e3, "миллион": 1e6,
 }
 
-_MONTHS = ("января", "февраля", "марта", "апреля", "мая", "июня",
+MONTHS = ("января", "февраля", "марта", "апреля", "мая", "июня",
            "июля", "августа", "сентября", "октября", "ноября", "декабря")
 
 
@@ -108,17 +108,3 @@ def unsupported_numbers(texts: list[str], source: str) -> list[str]:
             if written not in found:
                 found.append(written)
     return found
-
-
-def number_warnings(generated: dict, source_item: dict) -> list[str]:
-    """One line per unsupported number for the editor's "check facts" list."""
-    published = str(source_item.get("published_at") or "")
-    # Only the year: a day or an hour would excuse unrelated small numbers.
-    source = " ".join([source_item.get("title") or "", source_item.get("description") or "", published[:4]])
-    source += " " + " ".join(str(value) for value in (source_item.get("signals") or {}).values())
-    texts = [generated.get(key) or "" for key in ("title", "summary", "kids", "general", "pro")]
-    date = re.match(r"\d{4}-(\d\d)-(\d\d)", published)
-    if date:
-        own_date = re.compile(rf"(?<!\d)0?{int(date[2])} {_MONTHS[int(date[1]) - 1]}")
-        texts = [own_date.sub(" ", _clean(text)) for text in texts]
-    return [f"Числа «{number}» нет в источнике" for number in unsupported_numbers(texts, source)]

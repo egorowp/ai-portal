@@ -187,7 +187,7 @@ const levels = [
   const LIBRARY_LABELS: Record<string, string> = { terms: 'Термины', models: 'Модели', tools: 'Инструменты', guides: 'Руководства', cases: 'Кейсы' };
   // The API, the data files and Git keep English keys; editors see these names.
   const STATUS_LABELS: Record<string, string> = { review: 'На проверке', revision: 'На доработке', approved: 'Одобрено', published: 'Опубликовано', rejected: 'Отклонено' };
-  const ACTION_LABELS: Record<string, string> = { generated: 'Подготовлено', edited: 'Правка сохранена', approve: 'Одобрено', revision: 'Отправлено на доработку', reject: 'Отклонено', restored: 'Восстановлена прежняя версия', published: 'Опубликовано на сайте' };
+  const ACTION_LABELS: Record<string, string> = { generated: 'Подготовлено', checked: 'Агент перепроверил текст', edited: 'Правка сохранена', approve: 'Одобрено', revision: 'Отправлено на доработку', reject: 'Отклонено', restored: 'Восстановлена прежняя версия', published: 'Опубликовано на сайте' };
   const ACTOR_LABELS: Record<string, string> = { 'ai-agent': 'ИИ-агент', 'github-actions[bot]': 'Автоматически', editor: 'Редактор', Editor: 'Редактор' };
   const COMMIT_ACTIONS: Record<string, string> = { save: 'Правка', approve: 'Одобрение', revision: 'Отправка на доработку', reject: 'Отклонение' };
   const label = (labels: Record<string, string>, key: string) => labels[key] || key;
