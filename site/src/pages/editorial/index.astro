@@ -174,7 +174,7 @@ const levels = [
 </style>
 
 <script>
-  type Article = { id: string; slug: string; title: string; url: string; source?: string; status: string; summary?: string; description?: string; generated_at?: string; created_at?: string; ai_provider?: string; ai_model?: string; tags?: string[]; content?: { kids?: string; general?: string; pro?: string }; fact_check?: string[]; review?: { history?: Array<{action:string;status:string;actor:string;timestamp:string;comment:string}> } };
+  type Article = { id: string; slug: string; title: string; url: string; source?: string; status: string; summary?: string; description?: string; generated_at?: string; created_at?: string; ai_provider?: string; ai_model?: string; tags?: string[]; content?: { kids?: string; general?: string; pro?: string }; fact_check?: string[]; sources?: Array<{ title: string; url: string }>; review?: { history?: Array<{action:string;status:string;actor:string;timestamp:string;comment:string}> } };
   type Entry = { filename: string; sha: string; article: Article };
   const root = document.querySelector<HTMLElement>('.editorial')!;
   const apiBase = root.dataset.apiBase || '';
@@ -383,6 +383,12 @@ const levels = [
     return `<section class="fact-check"><h3>Проверить по первоисточнику</h3><p>ИИ-агент отметил утверждения, которые нужно сверить перед публикацией.</p><ul>${claims.map(claim => `<li>${escapeHtml(claim)}</li>`).join('')}</ul></section>`;
   }
 
+  function sourcesBlock(a: Article) {
+    const items = (Array.isArray(a.sources) ? a.sources : []).filter(item => /^https?:\/\//.test(item?.url || ''));
+    if (!items.length) return '';
+    return `<section class="fact-check"><h3>Источники</h3><ul>${items.map(item => `<li><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title || item.url)}</a></li>`).join('')}</ul></section>`;
+  }
+
   function renderEditor() {
     if (!selected) return;
     const a = selected.article;
@@ -394,6 +400,7 @@ const levels = [
       <div class="field"><label for="article-summary">Краткое содержание</label><textarea class="short" id="article-summary">${escapeHtml(a.summary || '')}</textarea></div>
       <div class="field"><label for="article-tags">Теги (через запятую)</label><input id="article-tags" value="${escapeHtml((a.tags || []).join(', '))}"></div>
       ${factCheckBlock(a)}
+      ${sourcesBlock(a)}
       ${document.querySelector<HTMLTemplateElement>('#level-tabs')!.innerHTML}
       <div class="tab-panel active" data-panel="kids"><div class="field"><label for="content-kids">Текст «Просто», для школьников</label><textarea id="content-kids">${escapeHtml(a.content?.kids || '')}</textarea></div></div>
       <div class="tab-panel" data-panel="general"><div class="field"><label for="content-general">Текст «Понятно», для всех</label><textarea id="content-general">${escapeHtml(a.content?.general || '')}</textarea></div></div>
