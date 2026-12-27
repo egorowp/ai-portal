@@ -20,7 +20,7 @@
     "Метод Retrieval‑augmented generation (RAG) позволяет уменьшить галлюцинации за счёт обращения к внешним источникам"
   ],
   "tags": [],
-  "status": "approved",
+  "status": "published",
   "source": "ai-agent",
   "created_at": "2026-12-26T11:48:10.126694+00:00",
   "generated_at": "2026-12-26T11:48:10.126694+00:00",
@@ -48,7 +48,15 @@
         "actor_name": "Val",
         "timestamp": "2026-12-27T10:18:01.157Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-27T10:19:30.755Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
-  }
+  },
+  "site_published_at": "2026-12-27T10:19:30.755Z"
 }
