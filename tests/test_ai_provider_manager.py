@@ -139,6 +139,7 @@ class AIProviderManagerTests(unittest.TestCase):
 
     def test_invalid_answer_is_asked_for_once_more(self):
         manager = self.make_manager()
+        manager.max_retries = 1
         answers = ["not json", "{}"]
         requests = []
 
