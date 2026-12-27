@@ -43,6 +43,7 @@ class ProviderConfig:
     model: str
     max_requests: int = 12
     tokens_per_minute: int = 0
+    json_mode: bool = False
 
 
 @dataclass(frozen=True)
@@ -61,6 +62,7 @@ class AIProviderManager:
             "url": "https://generativelanguage.googleapis.com/v1beta/openai/",
             "model_key": "GEMINI_MODEL",
             "default_model": "gemini-3.8-flash",
+            "json_mode": True,
         },
         "groq": {
             "key": "GROQ_API_KEY",
@@ -69,6 +71,7 @@ class AIProviderManager:
             "default_model": "openai/gpt-oss-120b",
             # Free plan, December 2026: 8K tokens a minute, 200K a day.
             "tokens_per_minute": 8000,
+            "json_mode": True,
         },
         "openrouter": {
             "key": "OPENROUTER_API_KEY",
@@ -177,6 +180,7 @@ class AIProviderManager:
                         definition.get("tokens_per_minute", 0),
                         minimum=0,
                     ),
+                    json_mode=definition.get("json_mode", False),
                 )
             )
 
@@ -278,6 +282,7 @@ class AIProviderManager:
     ) -> GenerationResult:
         client = self._get_client(provider)
         needed = max_tokens + sum(estimate_tokens(str(message.get("content"))) for message in messages)
+        invalid_answers = 0
         for attempt in range(self.max_retries + 1):
             # Every retry is a real API call and consumes the provider's request budget.
             if not self._reserve_request(provider):
@@ -298,6 +303,8 @@ class AIProviderManager:
                     messages=messages,
                     temperature=temperature,
                     max_tokens=max_tokens,
+                    # Every prompt of the agent asks for one JSON object.
+                    **({"response_format": {"type": "json_object"}} if provider.json_mode else {}),
                 )
                 # A successful HTTP response resets the consecutive transport-failure streak.
                 self.transient_failures[provider.name] = 0
@@ -362,6 +369,11 @@ class AIProviderManager:
                     str(error)[:500],
                     exc_info=True,
                 )
+                # A broken answer is often a one-off (Groq reports broken JSON as
+                # status 400): ask the same model once more before a weaker one.
+                if isinstance(error, ValueError) or "json_validate_failed" in str(error):
+                    invalid_answers += 1
+                    retryable = invalid_answers == 1
                 if not retryable or attempt >= self.max_retries or not self._can_use(provider):
                     raise
                 delay = self._retry_delay(error, attempt)

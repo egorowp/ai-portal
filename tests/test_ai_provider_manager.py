@@ -1,5 +1,6 @@
 """Unit tests for provider configuration, limits and fallback."""
 
+import json
 import os
 from dataclasses import replace
 import unittest
@@ -134,6 +135,26 @@ class AIProviderManagerTests(unittest.TestCase):
         manager._generate_with_provider = lambda provider, *_: GenerationResult("{}", provider.name, provider.model)
         manager.generate([{"role": "user", "content": "test"}], counts_toward_limit=False)
         self.assertEqual(manager.success_count, manager.max_generations)
+        manager.close()
+
+    def test_invalid_answer_is_asked_for_once_more(self):
+        manager = self.make_manager()
+        answers = ["not json", "{}"]
+        requests = []
+
+        class FakeCompletions:
+            def create(self, **kwargs):
+                requests.append(kwargs)
+                message = type("Message", (), {"content": answers.pop(0)})()
+                return type("Response", (), {"choices": [type("Choice", (), {"message": message})()]})()
+
+        manager._get_client = lambda _provider: type(
+            "Client", (), {"chat": type("Chat", (), {"completions": FakeCompletions()})()})()
+        with patch("agent.ai_provider_manager.time.sleep", return_value=None):
+            result = manager._generate_with_provider(
+                manager.providers[0], [{"role": "user", "content": "test"}], 0.2, 100, json.loads)
+        self.assertEqual(result.text, "{}")
+        self.assertEqual(requests[0]["response_format"], {"type": "json_object"})
         manager.close()
 
     def test_requests_wait_for_the_tokens_per_minute_limit(self):

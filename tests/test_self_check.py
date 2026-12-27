@@ -42,7 +42,7 @@ class SelfCheckTests(unittest.TestCase):
              "replace": "Компании соединят две спутниковые группировки."},
             {"field": "general", "find": "Проект открывает новые возможности.", "replace": ""},
             {"field": "kids", "find": "Такого предложения нет.", "replace": "Другое.", "reason": "ошибка"},
-        ], "fact_check": ["11 спутников"]})
+        ], "fact_check": ["11 спутников", "Запуск в 2031 году"]})
         fixed, claims, comment = self_check.self_check(manager, TEXTS, "They build 11 satellites", ["старое"])
         self.assertEqual(fixed["summary"], "Компании соединят две спутниковые группировки.")
         self.assertEqual(fixed["general"], "Компании построят 11 спутников.")

@@ -135,6 +135,7 @@ def build_check_prompt(texts: dict[str, str], source: str, claims: list[str], pr
 1. Факты. Каждое имя, название, число, дата, причина и сравнение должны
    следовать из источника. Проверь, кто именно что сделал: кто разработал, кто
    дал данные, кто дал деньги. Неверное исправь, неподтверждённое убери.
+  Проверь и смысл: не названа ли причина следствием, нет ли противоречий.
    Общеизвестное объяснение термина и сравнение для детей оставь.
 2. Русский язык:
 {LANGUAGE_RULES}
@@ -148,7 +149,7 @@ def build_check_prompt(texts: dict[str, str], source: str, claims: list[str], pr
   нескольких словах. Хорошие предложения не трогай. Нет ошибок — пустой список.
 - Не добавляй фактов, которых нет в источнике.
 - fact_check — до 6 утверждений из исправленного текста, которые человеку стоит
-  сверить: числа, даты, кто что сделал, сравнения. Не включай удалённое.
+  сверить: числа, даты, кто что сделал, сравнения. Только то, что есть в тексте.
 
 Верни ровно один JSON-объект без Markdown:
 {{"edits": [{{"field": "general", "find": "...", "replace": "...", "reason": "..."}}], "fact_check": ["..."]}}
@@ -188,5 +189,8 @@ def self_check(manager: AIProviderManager, texts: dict[str, str], source: str,
     for edit in check["edits"]:
         print(f"     {edit['field']}: {edit['find'][:160]!r} -> {edit['replace'][:160]!r}")
     remaining = machine_warnings(fixed, source)
+    # The model sometimes lists source facts that the article does not mention.
+    written = " ".join(fixed.values())
+    to_check = [tidy(claim) for claim in check["fact_check"] if not unsupported_numbers([claim], written)]
     comment = f"Вторая проверка ({result.provider}, {result.model}): исправлено мест — {applied}"
-    return fixed, list(dict.fromkeys([*remaining, *failed, *check["fact_check"]])), comment
+    return fixed, list(dict.fromkeys([*remaining, *failed, *to_check])), comment
