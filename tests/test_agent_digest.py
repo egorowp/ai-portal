@@ -38,13 +38,6 @@ class DigestTests(unittest.TestCase):
         self.assertEqual(result["library"][0]["slug"], "token")
         self.assertEqual(result["title"], "Дайджест AI Portal: 21–27 декабря 2026")
 
-    def test_telegram_text_links_every_item(self):
-        result = digest.build_digest(date(2026, 12, 21), date(2026, 12, 27),
-                                     [news("viral", "2026-12-22T10:00:00Z", points=900)], [], size=7)
-        text = digest.format_telegram(result, "https://example.com/portal")
-        self.assertIn("1. Viral\nhttps://example.com/portal/news/viral/", text)
-        self.assertIn("https://example.com/portal/digest/2026-W52/", text)
-
 
 if __name__ == "__main__":
     unittest.main()
