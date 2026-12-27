@@ -80,13 +80,13 @@ class LibraryTests(unittest.TestCase):
         self.assertEqual(pending, [("terms", "Токен"), ("models", "GPT"), ("terms", "Эмбеддинг")])
 
     def test_entry_validation(self):
-        data = library.validate_entry(json.dumps({"summary": "s", "kids": "k", "general": "g", "pro": "p"}))
+        data = library.validate_entry(json.dumps({"summary": "Кратко", "kids": "Просто", "general": "Для всех", "pro": "Подробно"}))
         self.assertEqual(data["related"], [])
         self.assertEqual(data["fact_check"], [])
         with self.assertRaises(ValueError):
-            library.validate_entry(json.dumps({"summary": "s", "kids": "", "general": "g", "pro": "p"}))
+            library.validate_entry(json.dumps({"summary": "Кратко", "kids": "", "general": "Для всех", "pro": "Подробно"}))
         with self.assertRaises(ValueError):
-            library.validate_entry(json.dumps({"summary": "s", "kids": "k", "general": "g", "pro": "p", "related": "GPT"}))
+            library.validate_entry(json.dumps({"summary": "Кратко", "kids": "Просто", "general": "Для всех", "pro": "Подробно", "related": "GPT"}))
 
     def test_topics_file_is_valid(self):
         topics = json.loads(library.TOPICS_FILE.read_text(encoding="utf-8"))

@@ -520,6 +520,16 @@ def is_russian_title(title) -> bool:
     return isinstance(title, str) and len(re.findall(r"[а-яё]{3,}", title, flags=re.IGNORECASE)) >= 2
 
 
+def is_russian_text(text) -> bool:
+    """True when most letters are Cyrillic; links and code blocks do not count."""
+    if not isinstance(text, str):
+        return False
+    prose = re.sub(r"```.*?```|https?://\S+", " ", text, flags=re.DOTALL)
+    cyrillic = len(re.findall(r"[а-яё]", prose, flags=re.IGNORECASE))
+    latin = len(re.findall(r"[a-z]", prose, flags=re.IGNORECASE))
+    return cyrillic > latin
+
+
 def validate_generated_content(raw: str):
     """Parse and validate the common AI Portal content contract."""
     if not isinstance(raw, str) or not raw.strip():
@@ -594,6 +604,11 @@ def validate_generated_content(raw: str):
         raise ValueError(f"AI response field 'title' must be at most {MAX_TITLE_CHARS} characters")
     generated["title"] = title
 
+    if worth:
+        for key in ("summary", "kids", "general", "pro"):
+            if not is_russian_text(generated[key]):
+                raise ValueError(f"AI response field '{key}' must be written in Russian")
+
     return generated
 
 
@@ -649,6 +664,13 @@ def generate_content(manager: AIProviderManager, source_item):
      «Ask HN» и точку в конце;
    - без кликбейта, оценок и обещаний, которых нет в источнике;
    - если заголовок источника уже на русском, верни его без изменений.
+
+ЯЗЫК:
+
+- summary, kids, general и pro пиши на русском языке, даже если источник
+  на английском. Это относится и к технической версии pro.
+- В оригинале оставляй только названия, код и термины без устоявшегося
+  перевода; обычные английские слова переводи.
 
 ТРЕБОВАНИЯ К ДОСТОВЕРНОСТИ:
 
