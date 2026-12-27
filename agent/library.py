@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from agent.ai_provider_manager import AIProviderManager
-from agent.main import DELAY_BETWEEN, env_int, save_json, strip_fences
+from agent.main import DELAY_BETWEEN, env_int, is_russian_text, save_json, strip_fences
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "data/library"
@@ -85,6 +85,8 @@ def validate_entry(raw: str) -> dict:
     for key in ("summary", "kids", "general", "pro"):
         if not isinstance(data.get(key), str) or not data[key].strip():
             raise ValueError(f"AI response field '{key}' must be a non-empty string")
+        if not is_russian_text(data[key]):
+            raise ValueError(f"AI response field '{key}' must be written in Russian")
     for key in ("related", "fact_check"):
         value = data.get(key, [])
         if not isinstance(value, list) or not all(isinstance(item, str) and item.strip() for item in value):
@@ -105,6 +107,8 @@ def build_prompt(category: str, title: str, known_titles: list[str]) -> str:
 - general — для широкой аудитории: суть, зачем это нужно, примеры, 1–2 абзаца;
 - pro — для разработчиков: технические детали, термины, ограничения, 1–3 абзаца.
 summary — одно-два предложения: что это такое.
+Все тексты, включая pro, пиши на русском языке; в оригинале оставляй только
+названия, код и термины без устоявшегося перевода.
 
 ДОСТОВЕРНОСТЬ:
 - Пиши только то, в чём уверен. Это справочный материал, он должен оставаться верным долго.

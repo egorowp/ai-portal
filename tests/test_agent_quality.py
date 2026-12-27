@@ -78,7 +78,8 @@ class RankingTests(unittest.TestCase):
 
 
 class ContentContractTests(unittest.TestCase):
-    BASE = {"title": "Новая модель для кода", "summary": "s", "kids": "k", "general": "g", "pro": "p", "tags": ["AI"]}
+    BASE = {"title": "Новая модель для кода", "summary": "Кратко", "kids": "Просто",
+            "general": "Для всех", "pro": "Подробно", "tags": ["AI"]}
 
     def test_optional_fields_get_defaults(self):
         generated = agent_main.validate_generated_content(json.dumps(self.BASE))
@@ -111,6 +112,19 @@ class ContentContractTests(unittest.TestCase):
         generated = agent_main.validate_generated_content(json.dumps(
             {**self.BASE, "title": "", "worth_publishing": False}))
         self.assertFalse(generated["worth_publishing"])
+
+    def test_texts_must_be_russian(self):
+        english = "The paper introduces a camera encoder for spatial reasoning."
+        for key in ("summary", "kids", "general", "pro"):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, key):
+                agent_main.validate_generated_content(json.dumps({**self.BASE, key: english}))
+        agent_main.validate_generated_content(json.dumps(
+            {**self.BASE, "pro": english, "title": "", "worth_publishing": False}))
+
+    def test_names_links_and_code_do_not_make_a_text_english(self):
+        self.assertTrue(agent_main.is_russian_text(
+            "Модель Nemotron уже можно запустить через библиотеку transformers: https://example.com/a/very/long/english/link/to/the/source\n"
+            "```python\nfrom transformers import AutoModelForCausalLM, AutoTokenizer\n```"))
 
     def test_prompt_gets_only_source_material(self):
         source = agent_main.source_for_prompt({"title": "T", "description": "D", "generation_error": "x",
