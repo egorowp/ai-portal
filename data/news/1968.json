@@ -13,7 +13,7 @@
     "nuclear test",
     "Apollo8"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-27T11:48:11.412282+00:00",
   "signals": {
     "priority": 60
@@ -52,10 +52,18 @@
         "actor_name": "Val",
         "timestamp": "2026-12-27T12:14:38.458Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-27T12:15:17.691Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",
-  "generated_at": "2026-12-27T11:50:31.698081+00:00"
+  "generated_at": "2026-12-27T11:50:31.698081+00:00",
+  "site_published_at": "2026-12-27T12:15:17.691Z"
 }
