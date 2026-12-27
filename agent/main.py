@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 from urllib.error import URLError, HTTPError
 
 from agent.ai_provider_manager import AIProviderManager, AIProviderError
+from agent.number_check import number_warnings
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "config/sources.json").read_text(encoding="utf-8"))
@@ -687,6 +688,9 @@ def generate_content(manager: AIProviderManager, source_item):
   короткое, версии тоже короткие. Не растягивай текст общими словами.
 - Не добавляй неподтверждённые факты.
 - Не выдумывай цитаты, результаты исследований и характеристики.
+- Каждая цифра в тексте должна быть в источнике. Не называй языки
+  программирования, библиотеки, наборы данных, метрики и функции,
+  которых в источнике нет, даже со словами «например» или «вероятно».
 - Если данных недостаточно, прямо укажи это.
 - Не представляй предположения как установленные факты.
 - Не выдумывай URL и ссылки.
@@ -904,6 +908,8 @@ def main():
 
             try:
                 generated, result = generate_content(manager, source_item)
+                # Before the title is replaced: the check needs the source's own.
+                unsupported = number_warnings(generated, source_item)
                 generated_count += 1
                 if not generated["worth_publishing"]:
                     # The model judged the source not worth an article. Drop it
@@ -930,7 +936,7 @@ def main():
                     "pro": generated["pro"],
                 }
                 source_item["tags"] = generated["tags"] or source_item.get("tags", [])
-                source_item["fact_check"] = generated["fact_check"]
+                source_item["fact_check"] = unsupported + generated["fact_check"]
                 source_item["status"] = "review"
                 source_item["review"] = {
                     "assigned_to": None,
