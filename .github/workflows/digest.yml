@@ -5,6 +5,11 @@ on:
     # Mondays 06:00 UTC: the digest covers the week that ended on Sunday.
     - cron: '0 6 * * 1'
   workflow_dispatch:
+    inputs:
+      resend:
+        description: 'Отправить последний готовый дайджест в Telegram-канал ещё раз'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -41,12 +46,11 @@ jobs:
           echo "SITE_URL=${url/#http:/https:}" >> "$GITHUB_ENV"
       - name: Build the digest
         env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHANNEL_ID: ${{ vars.TELEGRAM_CHANNEL_ID }}
           DIGEST_SIZE: ${{ vars.DIGEST_SIZE }}
           DIGEST_MIN_ITEMS: ${{ vars.DIGEST_MIN_ITEMS }}
         run: python -m agent.digest
       - name: Commit the digest and deploy the site
+        id: publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -61,6 +65,7 @@ jobs:
           for attempt in 1 2 3 4; do
             if git push origin HEAD:main; then
               gh workflow run pages.yml --ref main
+              echo "new=true" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "Push rejected (attempt $attempt); rebasing onto origin/main"
@@ -69,3 +74,10 @@ jobs:
           done
           echo "Could not push the digest after 4 attempts" >&2
           exit 1
+      # Waits until the digest page opens, so the link in the post works.
+      - name: Post the digest to the Telegram channel
+        if: steps.publish.outputs.new == 'true' || inputs.resend
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ vars.TELEGRAM_CHANNEL_ID }}
+        run: python -m agent.channel digest latest

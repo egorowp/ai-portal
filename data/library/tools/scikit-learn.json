@@ -57,7 +57,7 @@
         "status": "review",
         "actor": "ai-agent",
         "timestamp": "2026-12-27T10:30:15.593471+00:00",
-        "comment": "Written by Claude from the listed sources"
+        "comment": "Написано Claude по указанным источникам"
       }
     ]
   }
