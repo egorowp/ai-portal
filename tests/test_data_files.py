@@ -39,6 +39,13 @@ class DataFilesTests(unittest.TestCase):
             self.write(data, "library/tools/links.json", {"slug": "links", "title": "L", "status": "rejected",
                                                           "sources": [{"title": "Bad", "url": "javascript:alert(1)"}]})
             self.write(data, "library/misc/x.json", {"slug": "x", "title": "X", "status": "rejected"})
+            self.write(data, "comparisons/bots.json", {
+                "slug": "bots", "title": "T", "summary": "S", "status": "published", "stale_after_days": 60,
+                "not_checked": [], "related": [], "payment": {"text": "P", "sources": ["a"]},
+                "sources": {"a": {"title": "A", "url": "https://e.com", "checked": "вчера"}},
+                "services": [{"name": "Bot", "russia": "yes", "table": {"free": "f", "paid": "p", "russia": "r"},
+                              "facts": [{"label": "Цена", "text": "1 $", "sources": ["b"]},
+                                        {"label": "Права", "text": "Ваши"}]}]})
             self.write(data, "inbox/123.json", {"id": "456", "title": "T", "url": "https://e.com", "source": "arXiv"})
             problems = "\n".join(validate_data.validate(data))
         for expected in (
@@ -50,9 +57,28 @@ class DataFilesTests(unittest.TestCase):
             "library/terms/token.json: slug 'tokens' must match the file name 'token'",
             "library/tools/links.json: sources must be a list",
             "library/misc/x.json: category folder 'misc'",
+            "comparisons/bots.json: sources.a.checked must be a date",
+            "comparisons/bots.json: Bot: Цена uses the unknown source 'b'",
+            "comparisons/bots.json: Bot: Права must name its sources",
             "inbox/123.json: id '456' must match the file name '123'",
         ):
             self.assertIn(expected, problems)
+
+    def test_comparisons_agree_on_check_dates(self):
+        def page(slug, checked):
+            fact = {"label": "Цена", "text": "1 $", "sources": ["a"]}
+            return {"slug": slug, "title": "T", "summary": "S", "status": "published", "stale_after_days": 60,
+                    "not_checked": [], "related": [], "payment": fact,
+                    "sources": {"a": {"title": "A", "url": "https://e.com", "checked": checked}},
+                    "services": [{"name": "Bot", "russia": "yes", "facts": [fact],
+                                  "table": {"free": "f", "paid": "p", "russia": "r"}}]}
+        with tempfile.TemporaryDirectory() as directory:
+            data = Path(directory) / "data"
+            self.write(data, "comparisons/a.json", page("a", "2026-12-01"))
+            self.write(data, "comparisons/b.json", page("b", "2026-12-01"))
+            self.assertEqual(validate_data.validate(data), [])
+            self.write(data, "comparisons/b.json", page("b", "2026-12-27"))
+            self.assertIn("different check dates: 2026-12-01, 2026-12-27", "\n".join(validate_data.validate(data)))
 
     def test_rejected_articles_need_no_content(self):
         record = {**GOOD_NEWS, "status": "rejected"}
