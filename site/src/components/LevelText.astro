@@ -10,7 +10,12 @@ const { content = {}, fallback = '', limit, targets = [] } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const text = (key: string) => {
   const value = content?.[key] || fallback;
-  return limit ? excerpt(value, limit) : value;
+  // A teaser has no room for code samples.
+  return limit ? excerpt(value.replace(/```[\s\S]*?(?:```|$)/g, ' '), limit) : value;
 };
+/** Cuts out ```code samples```: every second piece is code. */
+const pieces = (value: string) => value.split(/\s*```(?:\w*\n)?([\s\S]*?)(?:```\s*|$)/);
 ---
-{['kids', 'general', 'pro'].map((key) => <p class="lv prose" data-lv={key}>{linkMentions(text(key), targets).map((part) => part.entry ? <a href={`${base}/library/${part.entry.category}/${part.entry.slug}/`}>{part.text}</a> : part.text)}</p>)}
+{['kids', 'general', 'pro'].map((key) => <p class="lv prose" data-lv={key}>{linkMentions(text(key), targets).map((part) => part.entry
+  ? <a href={`${base}/library/${part.entry.category}/${part.entry.slug}/`}>{part.text}</a>
+  : pieces(part.text).map((piece, index) => index % 2 ? <code tabindex="0">{piece.trimEnd()}</code> : piece))}</p>)}

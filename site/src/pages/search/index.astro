@@ -6,7 +6,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <div class="page-head">
   <h1>Поиск</h1>
   <form class="search-form" role="search" action={`${base}/search/`}>
-    <input id="search-input" name="q" type="search" placeholder="Например: агенты, трансформер, Hugging Face" autocomplete="off" aria-label="Поисковый запрос" />
+    <input id="search-input" name="q" type="search" placeholder="Например: что такое токен" autocomplete="off" aria-label="Поисковый запрос" />
     <button class="button" type="submit">Найти</button>
   </form>
   <div id="search-tabs" class="search-tabs" role="group" aria-label="Где искать" hidden>
@@ -16,69 +16,53 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </div>
   <p id="search-status" class="muted" aria-live="polite"></p>
   </div>
-  <div id="search-results" class="search-results"></div>
-  <script define:vars={{ indexUrl: `${base}/search-index.json` }}>
-    const input = document.getElementById('search-input');
-    const status = document.getElementById('search-status');
-    const results = document.getElementById('search-results');
-    const normalize = (value) => String(value || '').toLowerCase().replace(/ё/g, 'е');
-    const tabs = document.getElementById('search-tabs');
-    const TABS = { all: 'Всё', news: 'Новости', library: 'Библиотека' };
-    let tab = 'all';
-    let index = null;
-    let last = { found: [], query: '', words: [] };
+  <div id="search-results" class="search-results" data-index={`${base}/search-index.json`}></div>
+  <script>
+    import { find, highlight, parseQuery, prepare } from '../../data/searching';
+    type Items = ReturnType<typeof prepare>;
+    type Tab = 'all' | 'news' | 'library';
 
-    /** Text with the query words wrapped in <mark>, built without innerHTML. */
-    function highlight(text, words) {
+    const input = document.getElementById('search-input') as HTMLInputElement;
+    const status = document.getElementById('search-status')!;
+    const results = document.getElementById('search-results')!;
+    const tabs = document.getElementById('search-tabs')!;
+    const buttons = [...tabs.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const TABS = { all: 'Всё', news: 'Новости', library: 'Библиотека' };
+    let tab: Tab = 'all';
+    let index: Promise<Items> | null = null;
+    let last = { found: [] as Items, exact: true, query: '', concepts: parseQuery('') };
+
+    /** Text with the matching words wrapped in <mark>, built without innerHTML. */
+    function marked(text: string) {
       const fragment = document.createDocumentFragment();
-      const plain = normalize(text);
-      let at = 0;
-      while (at < text.length) {
-        const hits = words.map((word) => [plain.indexOf(word, at), word.length]).filter(([start]) => start >= 0);
-        if (!hits.length) break;
-        const [start, length] = hits.sort((a, b) => a[0] - b[0] || b[1] - a[1])[0];
+      for (const part of highlight(text, last.concepts)) {
+        if (!part.hit) { fragment.append(part.text); continue; }
         const mark = document.createElement('mark');
-        mark.textContent = text.slice(start, start + length);
-        fragment.append(text.slice(at, start), mark);
-        at = start + length;
+        mark.textContent = part.text;
+        fragment.append(mark);
       }
-      fragment.append(text.slice(at));
       return fragment;
     }
 
-    async function loadIndex() {
-      if (index) return index;
-      const response = await fetch(indexUrl);
+    async function loadIndex(): Promise<Items> {
+      const response = await fetch(results.dataset.index!);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      index = (await response.json()).map((item) => ({
-        ...item, nt: normalize(item.t), nk: normalize(item.k), ns: normalize(item.s), nb: normalize(item.b),
-      }));
-      return index;
-    }
-
-    // Every word must occur somewhere; matches in the title weigh most.
-    function score(item, words) {
-      let total = 0;
-      for (const word of words) {
-        const points = (item.nt.includes(word) ? 6 : 0) + (item.nk.includes(word) ? 3 : 0)
-          + (item.ns.includes(word) ? 2 : 0) + (item.nb.includes(word) ? 1 : 0);
-        if (!points) return 0;
-        total += points;
-      }
-      return total;
+      return prepare(await response.json());
     }
 
     function render() {
-      const { found, query, words } = last;
+      const { found, exact, query } = last;
       const groups = { all: found, news: found.filter((item) => !item.l), library: found.filter((item) => item.l) };
       results.replaceChildren();
       tabs.hidden = !found.length;
-      for (const button of tabs.children) {
-        button.textContent = `${TABS[button.dataset.tab]}, ${groups[button.dataset.tab].length}`;
-        button.setAttribute('aria-pressed', String(button.dataset.tab === tab));
+      for (const button of buttons) {
+        const key = button.dataset.tab as Tab;
+        button.textContent = `${TABS[key]}, ${groups[key].length}`;
+        button.setAttribute('aria-pressed', String(key === tab));
       }
       if (!found.length) status.textContent = `По запросу «${query}» ничего не нашлось. Попробуйте другое слово.`;
-      else status.textContent = groups[tab].length ? `Найдено: ${groups[tab].length}` : 'В этом разделе ничего не нашлось.';
+      else if (!groups[tab].length) status.textContent = 'В этом разделе ничего не нашлось.';
+      else status.textContent = exact ? `Найдено: ${groups[tab].length}` : 'Всех слов сразу нет ни на одной странице. Вот самое близкое:';
       for (const item of groups[tab].slice(0, 50)) {
         const row = document.createElement('article');
         const meta = document.createElement('p');
@@ -88,10 +72,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         const title = document.createElement('h2');
         const link = document.createElement('a');
         link.href = item.u;
-        link.append(highlight(item.t, words));
+        link.append(marked(item.t));
         title.append(link);
         const summary = document.createElement('p');
-        summary.append(highlight(item.s, words));
+        summary.append(marked(item.s));
         body.append(title, summary);
         row.append(meta, body);
         results.append(row);
@@ -99,32 +83,32 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     }
 
     tabs.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-tab]');
-      if (button) { tab = button.dataset.tab; render(); }
+      const button = (event.target as Element).closest<HTMLElement>('[data-tab]');
+      if (button) { tab = button.dataset.tab as Tab; render(); }
     });
 
-    async function search(query) {
-      const words = normalize(query).split(/\s+/).filter((word) => word.length > 1);
-      if (!words.length) { results.replaceChildren(); tabs.hidden = true; status.textContent = ''; return; }
+    async function search(value: string) {
+      const query = value.trim();
+      const concepts = parseQuery(query);
+      if (!concepts.length) { results.replaceChildren(); tabs.hidden = true; status.textContent = ''; return; }
       status.textContent = 'Ищу…';
       try {
-        const items = await loadIndex();
-        const found = items
-          .map((item) => ({ item, points: score(item, words) }))
-          .filter((entry) => entry.points > 0)
-          .sort((a, b) => b.points - a.points)
-          .map((entry) => entry.item);
-        last = { found, query: query.trim(), words };
+        index ??= loadIndex();
+        const items = await index;
+        // The reader may have typed more while the index was loading.
+        if (query !== input.value.trim()) return;
+        last = { ...find(items, concepts), query, concepts };
         render();
-      } catch (error) {
+      } catch {
+        index = null;
         status.textContent = 'Не удалось загрузить поиск. Обновите страницу.';
       }
     }
 
     const initial = new URLSearchParams(location.search).get('q') || '';
     input.value = initial;
-    if (initial) search(initial);
-    let timer;
+    if (initial) search(initial); else input.focus();
+    let timer: ReturnType<typeof setTimeout>;
     input.addEventListener('input', () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
