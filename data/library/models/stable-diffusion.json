@@ -22,7 +22,7 @@
     "Stable Diffusion имеет открытый вес"
   ],
   "tags": [],
-  "status": "approved",
+  "status": "published",
   "source": "ai-agent",
   "created_at": "2026-12-27T11:55:27.005258+00:00",
   "generated_at": "2026-12-27T11:55:27.005258+00:00",
@@ -50,7 +50,15 @@
         "actor_name": "Val",
         "timestamp": "2026-12-27T12:37:24.226Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-27T12:38:57.263Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
-  }
+  },
+  "site_published_at": "2026-12-27T12:38:57.263Z"
 }
