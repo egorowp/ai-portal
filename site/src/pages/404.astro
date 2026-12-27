@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Страница не найдена — AI Portal" description="Такой страницы на AI Portal нет." noindex>
+  <section class="page-head">
+    <h1>Страница не найдена</h1>
+    <p class="lead">Возможно, она переехала или в адресе опечатка.</p>
+    <p><a href={`${base}/`}>На главную</a> · <a href={`${base}/news/`}>Новости</a> · <a href={`${base}/library/`}>Библиотека</a> · <a href={`${base}/search/`}>Поиск</a></p>
+  </section>
+</Base>
