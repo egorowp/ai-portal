@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { MOVED_TOPICS } from './src/data/topics.ts';
 
 // The Pages workflow passes the address the site is served from, so changing the
 // custom domain in the repository settings only needs a new deployment.
@@ -31,6 +32,10 @@ const HIDDEN = ['/editorial/', '/search/'];
 export default defineConfig({
   site: address.origin,
   base: address.pathname,
+  // GitHub Pages cannot redirect, so Astro writes small pages that do.
+  redirects: Object.fromEntries(Object.entries(MOVED_TOPICS).map(([from, to]) => [
+    `/library/topics/${from}`, `${address.pathname.replace(/\/$/, '')}/library/topics/${to}/`,
+  ])),
   integrations: [sitemap({
     filter: (page) => !HIDDEN.some((path) => page.endsWith(path)),
     serialize(item) {

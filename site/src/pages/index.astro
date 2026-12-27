@@ -5,7 +5,7 @@ import LevelArt from '../components/LevelArt.astro';
 import LevelSwitch from '../components/LevelSwitch.astro';
 import LevelText from '../components/LevelText.astro';
 import TermList from '../components/TermList.astro';
-import { articles, dayLabel, digests, publicDate, startPath } from '../data/articles';
+import { articles, comparisons, dayLabel, digests, publicDate, startPath } from '../data/articles';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const [lead, ...rest] = articles;
 const latest = digests[0];
@@ -30,6 +30,13 @@ const latest = digests[0];
       </div>
     )}
   </section>
+  {comparisons.length > 0 && (
+    <section class="section columns">
+      <h2>Какой сервис выбрать</h2>
+      <p class="section-note">Цены, бесплатные возможности и доступ из России. У каждого факта есть источник и дата проверки.</p>
+      <TermList items={comparisons} />
+    </section>
+  )}
   {rest.length > 0 && (
     <section class="section">
       <h2>Новости</h2>

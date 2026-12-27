@@ -51,6 +51,33 @@ class ChannelTests(unittest.TestCase):
         self.assertIn("HTTP 403 bot is not a member", output.getvalue())
         self.assertNotIn("SECRET", output.getvalue())
 
+    def post(self, outcomes, title="A"):
+        """Announce one page; returns the API methods called and their bodies."""
+        with mock.patch.object(channel, "urlopen", side_effect=outcomes) as opened, \
+                mock.patch.object(channel.time, "sleep"), redirect_stdout(io.StringIO()), \
+                mock.patch.dict(channel.os.environ, {"SITE_URL": SITE}):
+            channel.post_news([{"title": title, "summary": "", "page": "news/a/"}], "t", "@c")
+        requests = [call.args[0] for call in opened.call_args_list]
+        return [(r.full_url.rsplit("/", 1)[1], json.loads(r.data)) for r in requests]
+
+    def test_announcement_has_the_picture_of_its_page(self):
+        [(method, body)] = self.post([mock.MagicMock()])
+        self.assertEqual(method, "sendPhoto")
+        self.assertEqual(body["photo"], "https://example.com/portal/og/news/a.png")
+        self.assertIn("Читать на сайте", body["caption"])
+
+    def test_text_is_sent_when_the_picture_is_refused(self):
+        refused = HTTPError("u", 400, "Bad Request", {}, io.BytesIO(b'{"description": "wrong file"}'))
+        calls = self.post([refused, mock.MagicMock()])
+        self.assertEqual([method for method, _ in calls], ["sendPhoto", "sendMessage"])
+
+    def test_nothing_is_repeated_when_the_answer_is_lost(self):
+        self.assertEqual(len(self.post([TimeoutError()])), 1)
+
+    def test_text_too_long_for_a_caption_goes_without_the_picture(self):
+        [(method, _)] = self.post([mock.MagicMock()], title="Т" * 1100)
+        self.assertEqual(method, "sendMessage")
+
     def test_digest_is_not_posted_before_its_page_opens(self):
         with mock.patch.object(channel, "wait_for_page", return_value=False), \
                 mock.patch.object(channel, "send") as send, redirect_stdout(io.StringIO()):
