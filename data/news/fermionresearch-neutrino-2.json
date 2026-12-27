@@ -14,7 +14,7 @@
     "edge-ai",
     "apple-silicon"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-26T11:41:23.741745+00:00",
   "signals": {
     "likes": 467,
@@ -56,10 +56,18 @@
         "actor_name": "Val",
         "timestamp": "2026-12-27T05:26:02.334Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2026-12-27T05:26:39.407Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",
-  "generated_at": "2026-12-26T11:46:11.448358+00:00"
+  "generated_at": "2026-12-26T11:46:11.448358+00:00",
+  "site_published_at": "2026-12-27T05:26:39.407Z"
 }
