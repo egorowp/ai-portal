@@ -218,6 +218,8 @@ site/                  Astro frontend
 - `/search/` — поиск по новостям и библиотеке в браузере, без сервера; индекс собирается при сборке сайта (`/search-index.json`).
 - `/rss.xml` — 50 последних опубликованных новостей; ссылка на ленту есть в `<head>` каждой страницы.
 - Каждая страница получает canonical, описание, Open Graph и Twitter-карточку (картинка `site/public/og-default.png`); новости и статьи библиотеки — разметку Schema.org (`NewsArticle` / `Article`). Редакторская панель закрыта от индексации и исключена из sitemap.
+- `robots.txt` указывает поисковикам на `sitemap-index.xml`. В sitemap у материалов с известной датой публикации на сайте стоит `lastmod`.
+- Права на сайт подтверждают код Google в `site/src/data/verification.ts` и файлы `google*.html` и `yandex_*.html` в `site/public/`. Не удаляйте их: Google и Яндекс проверяют их повторно.
 
 ### Telegram-канал
 

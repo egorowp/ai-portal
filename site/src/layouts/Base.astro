@@ -3,6 +3,7 @@ import '@fontsource-variable/geologica/index.css';
 import '@fontsource-variable/golos-text/index.css';
 import '../styles/global.css';
 import Dots from '../components/Dots.astro';
+import { GOOGLE_SITE_VERIFICATION } from '../data/verification';
 interface Props {
   title?: string;
   description?: string;
@@ -52,6 +53,7 @@ const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title="AI Portal — новости" href={`${base}/rss.xml`} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />
     <meta property="og:site_name" content="AI Portal" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:type" content={type} />
