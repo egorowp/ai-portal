@@ -1,0 +1,65 @@
+{
+  "slug": "pytorch",
+  "title": "PyTorch",
+  "summary": "PyTorch — бесплатная библиотека для Python, с помощью которой создают и обучают нейронные сети. Её используют и в исследованиях, и в готовых продуктах.",
+  "content": {
+    "kids": "PyTorch — это мастерская, где собирают нейросети. Внутри лежат готовые детали, и из них на языке Python можно построить свою сеть. Потом сеть учится: пробует ответить, узнаёт, где ошиблась, и чуть-чуть подкручивает свои настройки. Так повторяется много раз, как тренировка бросков в кольцо. PyTorch сам подсчитывает, какую настройку и в какую сторону подкрутить.",
+    "general": "Нейросеть — это очень много вычислений с числами. PyTorch берёт их на себя: хранит данные, считает на видеокарте и сам определяет, как изменить параметры сети, чтобы она ошибалась меньше. Разработчику остаётся описать устройство сети и показать примеры.\n\nБиблиотека появилась в 2016 году в компании, которая теперь называется Meta. С 2022 года проектом управляет фонд PyTorch Foundation в составе Linux Foundation, среди его основателей были AMD, Amazon, Google, Microsoft и NVIDIA.\n\nPyTorch стоит учить, если вы хотите создавать или дообучать нейросети и уже немного знаете Python. Если нужно просто пообщаться с готовой моделью, хватит программы вроде Ollama. А для таблиц и простых прогнозов удобнее начать со scikit-learn.",
+    "pro": "В основе PyTorch — тензоры на CPU или GPU и модуль autograd: он записывает выполненные операции и вычисляет градиенты обратным проходом. Граф строится во время выполнения, поэтому работают обычные условия, циклы и отладчик Python.\n\nШаг обучения выглядит так:\nloss = loss_fn(model(x), y)\nloss.backward()\noptimizer.step()\noptimizer.zero_grad()\n\nЧастые ошибки:\n— забыли обнулить градиенты: по умолчанию они накапливаются;\n— не вызвали model.eval() перед проверкой, и слои dropout и batch normalization работают в режиме обучения;\n— проверяют качество без torch.no_grad() и зря тратят память;\n— модель и данные лежат на разных устройствах.\n\nДля данных есть DataLoader, для слоёв — torch.nn. Чужие файлы весов загружайте осторожно: формат pickle может выполнить посторонний код, поэтому предпочитайте safetensors. Команду установки берите на pytorch.org: она зависит от системы и видеокарты. Лицензия — в стиле BSD."
+  },
+  "related": [
+    "Нейронная сеть",
+    "Глубокое обучение",
+    "Hugging Face Transformers",
+    "scikit-learn",
+    "Google Colab"
+  ],
+  "fact_check": [
+    "PyTorch выпущен в 2016 году, передан Linux Foundation 12 сентября 2022 года (Linux Foundation)",
+    "Порядок шага обучения и роль eval и no_grad (учебник PyTorch)",
+    "Опасность pickle (документация Hugging Face)",
+    "Фрагмент кода в статье отдельно не запускался, это схема шага"
+  ],
+  "sources": [
+    {
+      "title": "PyTorch на GitHub",
+      "url": "https://github.com/pytorch/pytorch"
+    },
+    {
+      "title": "PyTorch: учебник по обучению модели",
+      "url": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html"
+    },
+    {
+      "title": "Linux Foundation: передача PyTorch фонду",
+      "url": "https://www.linuxfoundation.org/press/press-release/meta-transitions-pytorch-to-the-linux-foundation"
+    },
+    {
+      "title": "Hugging Face: чем опасен формат pickle",
+      "url": "https://huggingface.co/docs/hub/security-pickle"
+    }
+  ],
+  "tags": [],
+  "status": "review",
+  "source": "ai-agent",
+  "created_at": "2026-12-27T10:51:32.296158+00:00",
+  "generated_at": "2026-12-27T10:51:32.296158+00:00",
+  "ai_provider": "anthropic",
+  "ai_model": "claude-opus-5-6",
+  "review": {
+    "assigned_to": null,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "decision": null,
+    "comment": null,
+    "revision": 0,
+    "history": [
+      {
+        "action": "generated",
+        "status": "review",
+        "actor": "ai-agent",
+        "timestamp": "2026-12-27T10:51:32.296158+00:00",
+        "comment": "Написано Claude по указанным источникам"
+      }
+    ]
+  }
+}
