@@ -156,18 +156,20 @@ AI_KEYWORDS = re.compile(
     r"llama|qwen|deepseek|copilot|agents?|agentic|mcp|rag|neural|nnue|machine learning|deep learning|"
     r"reinforcement learning|transformers?|diffusion|inference|embeddings?|fine-?tun\w*|"
     r"prompts?|pytorch|tensorflow|language models?|vision models?|foundation models?|"
-    r"multimodal|computer vision|nlp|generative|artificial intelligence|tokens?)(?![a-z0-9])",
+    r"multimodal|computer vision|nlp|generative|artificial intelligence|tokens?|"
+    r"world models?|open-?weights?|embodied|hunyuan|ernie|kimi|glm|exaone)(?![a-z0-9])",
     re.IGNORECASE,
 )
 RELEVANCE_CHECKED_SOURCES = {"Hacker News"}
 
 
+def mentions_ai(entry: dict) -> bool:
+    return bool(AI_KEYWORDS.search(f"{entry.get('title') or ''} {entry.get('description') or ''}"))
+
+
 def is_off_topic(entry: dict) -> bool:
     """Return True when a Hacker News story is not about AI."""
-    if entry.get("source") not in RELEVANCE_CHECKED_SOURCES:
-        return False
-    text = f"{entry.get('title') or ''} {entry.get('description') or ''}"
-    return not AI_KEYWORDS.search(text)
+    return entry.get("source") in RELEVANCE_CHECKED_SOURCES and not mentions_ai(entry)
 
 
 # Sources whose collectors record a popularity signal. Cards from these sources
@@ -485,6 +487,9 @@ def collect_feeds(limit, source_cfg):
         except Exception as exc:  # One broken feed must not stop the others.
             errors.append(f"{feed.get('name') or feed['url']}: {type(exc).__name__} {exc}".strip())
             continue
+        if feed.get("ai_only"):
+            # General tech feeds: filter first, so max_items counts AI news only.
+            entries = [entry for entry in entries if mentions_ai(entry)]
         tags = feed.get("tags") or ["AI"]
         for entry in entries[: int(feed.get("max_items", limit))]:
             obj = item(entry["title"], entry["url"], feed.get("name") or "Блог", entry["description"],
@@ -652,8 +657,10 @@ def generate_content(manager: AIProviderManager, source_item):
    нечего, верни пустой массив.
 7. worth_publishing — true или false. Верни false, если материал не интересен
    читателям портала: личный или учебный проект, портфолио, домашнее задание,
-   копия чужой модели без изменений, реклама, пиратское ПО, или если в
-   источнике нет содержательной информации.
+   копия чужой модели без изменений, реклама, пиратское ПО, новость не про ИИ,
+   мелкая корпоративная новость (сделка, награда, участие в выставке) без новой
+   модели, продукта или исследования, или если в источнике нет
+   содержательной информации.
 8. skip_reason — если worth_publishing = false, коротко объясни почему
    на русском языке; иначе пустая строка.
 9. title — заголовок новости на русском языке, до 100 символов:
