@@ -89,7 +89,7 @@
     "d-terms": {
       "title": "DeepSeek: условия использования",
       "url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
-      "checked": "2026-10-27"
+      "checked": "2026-12-27"
     },
     "g-sub": {
       "title": "Gemini: подписки",
@@ -124,12 +124,12 @@
     "a-terms": {
       "title": "Алиса AI: условия использования",
       "url": "https://yandex.ru/legal/alice_chat/ru/",
-      "checked": "2026-10-26"
+      "checked": "2026-12-27"
     },
     "y-plus": {
       "title": "Яндекс Плюс: тарифы и опции",
       "url": "https://yandex.ru/support/plus/ru/types",
-      "checked": "2026-10-20"
+      "checked": "2026-12-27"
     },
     "giga-faq": {
       "title": "ГигаЧат: вопросы и ответы",
@@ -403,13 +403,6 @@
         {
           "label": "Права на ответы",
           "text": "Без подписки: только для личных некоммерческих целей. С опцией Алиса Плюс тексты и изображения можно использовать и в других целях.",
-          "sources": [
-            "a-terms"
-          ]
-        },
-        {
-          "label": "Возраст",
-          "text": "Несовершеннолетним нужно согласие родителей или других законных представителей.",
           "sources": [
             "a-terms"
           ]
