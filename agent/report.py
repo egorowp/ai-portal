@@ -21,6 +21,9 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 NEWS = ROOT / "data/news"
 LIBRARY = ROOT / "data/library"
+COMPARISONS = ROOT / "data/comparisons"
+# Editors hear about ageing facts this long before readers see a warning.
+RECHECK_NOTICE_DAYS = 14
 DEFAULT_SITE_URL = "https://aiponyatno.ru/"
 
 # Keys must match REJECT_REASONS in editorial-api/src/review.ts.
@@ -77,6 +80,29 @@ def build_report(articles: list[dict], now: datetime, window_hours: int = 26) ->
         "fresh": [{"title": article.get("title") or "", "source": article.get("source") or ""} for article in fresh],
         "reject_reasons": {source: dict(counter) for source, counter in reasons.items()},
     }
+
+
+def sources_to_recheck(comparisons: list[dict], now: datetime) -> list[dict]:
+    """Official pages behind the service comparisons that are due for another look, oldest first."""
+    due: dict[str, dict] = {}
+    for comparison in comparisons:
+        if comparison.get("status") not in {"approved", "published"}:
+            continue
+        limit = comparison.get("stale_after_days", 60) - RECHECK_NOTICE_DAYS
+        for source in (comparison.get("sources") or {}).values():
+            checked = parse_time(source.get("checked"))
+            if checked and (now - checked).days >= limit:
+                due[source["url"]] = source
+    return sorted(due.values(), key=lambda source: source["checked"])
+
+
+def format_recheck(sources: list[dict]) -> str:
+    lines = [f"Сравнения ИИ-сервисов: пора перепроверить страницы ({len(sources)})."]
+    lines += [f"• {source['title']}, проверено {source['checked']}: {source['url']}" for source in sources[:10]]
+    if len(sources) > 10:
+        lines.append(f"…и ещё {len(sources) - 10}")
+    lines.append("Новые цены и дату проверки впишите в data/comparisons/.")
+    return "\n".join(lines)
 
 
 def format_report(report: dict, editorial_url: str, library_fresh: int = 0) -> str:
@@ -150,6 +176,13 @@ def main(argv: list[str] | None = None) -> int:
     print(text)
     if report["fresh"] or library_fresh or os.getenv("TELEGRAM_NOTIFY_ALWAYS", "").strip().lower() in {"1", "true", "yes"}:
         notify(text)
+    # Its own message once a week, so that the daily summary stays short.
+    recheck = sources_to_recheck(load_articles(COMPARISONS), now)
+    if recheck:
+        text = format_recheck(recheck)
+        print(text)
+        if now.weekday() == 0:
+            notify(text)
     return 0
 
 

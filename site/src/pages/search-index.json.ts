@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { LIBRARY_CATEGORIES, articles, dayLabel, excerpt, libraryEntries, publicDate } from '../data/articles';
+import { LIBRARY_CATEGORIES, articles, comparisons, dayLabel, excerpt, libraryEntries, publicDate } from '../data/articles';
 
 /** Compact index of every public page for the client-side search. */
 export const GET: APIRoute = () => {
@@ -23,7 +23,17 @@ export const GET: APIRoute = () => {
     d: '',
     l: true,
   }));
-  return new Response(JSON.stringify([...library, ...news]), {
+  const compared = comparisons.map((item) => ({
+    t: item.title,
+    s: excerpt(item.summary, 220),
+    k: ['сравнение цены тарифы', ...item.services.map((service: any) => `${service.name} ${service.maker}`)].join(' '),
+    b: excerpt(item.choose.map((row: any) => `${row.need}. ${row.answer}`).join(' '), 1200),
+    u: `${base}/library/compare/${item.slug}/`,
+    g: 'Библиотека · Сравнения',
+    d: '',
+    l: true,
+  }));
+  return new Response(JSON.stringify([...compared, ...library, ...news]), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });
 };

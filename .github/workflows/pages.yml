@@ -8,6 +8,7 @@ on:
       - 'data/news/**'
       - 'data/library/**'
       - 'data/digests/**'
+      - 'data/comparisons/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 

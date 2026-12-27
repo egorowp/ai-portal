@@ -1,0 +1,127 @@
+---
+import Base from '../../../layouts/Base.astro';
+import TermList from '../../../components/TermList.astro';
+import { comparisons, dayLabel, libraryEntries } from '../../../data/articles';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+export function getStaticPaths() {
+  return comparisons.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+const { item } = Astro.props;
+const find = (key?: string) => libraryEntries.find((entry) => `${entry.category}/${entry.slug}` === key);
+const related = item.related.map(find).filter(Boolean);
+const others = comparisons.filter((other) => other !== item);
+const sourcesOf = (fact: any) => fact.sources.map((key: string) => item.sources[key]);
+const dates = Object.values(item.sources as Record<string, { checked: string }>).map((source) => source.checked).sort();
+const oldest = dayLabel(dates[0]);
+const newest = dayLabel(dates.at(-1));
+---
+<Base section="library" title={`${item.title} — AI Portal`} description={item.summary} type="article" jsonLd={{
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: item.title,
+  description: item.summary,
+  inLanguage: 'ru',
+  dateModified: dates.at(-1),
+  articleSection: 'Сравнения сервисов',
+  publisher: { '@type': 'Organization', name: 'AI Portal' },
+}}>
+  <div class="article-head">
+    <p class="meta"><a href={`${base}/library/`}>Библиотека</a> · <a href={`${base}/library/compare/`}>Сравнения сервисов</a></p>
+    <h1>{item.title}</h1>
+    <p class="lead">{item.summary}</p>
+    <p class="meta">
+      {oldest === newest ? `Данные проверены ${newest}.` : `Данные проверены с ${oldest} по ${newest}, дата стоит у каждого факта.`}
+      {' '}Сервисы идут по алфавиту. За место в списке никто не платил.
+      {item.disclosure && ` ${item.disclosure}`}
+    </p>
+  </div>
+
+  <div id="stale-note" class="note stale-note" data-days={item.stale_after_days} hidden>
+    <h2>Часть данных пора перепроверить</h2>
+    <p>С их проверки прошло больше {item.stale_after_days} дней, цены и правила могли измениться. Такие даты выделены ниже. Перед оплатой откройте страницу сервиса.</p>
+  </div>
+
+  <section>
+    <table class="compare-table">
+      <thead><tr><th scope="col">Сервис</th><th scope="col">Бесплатно</th><th scope="col">Подписка</th><th scope="col">Россия</th></tr></thead>
+      <tbody>
+        {item.services.map((service: any, index: number) => (
+          <tr>
+            <th scope="row"><a href={`#service-${index + 1}`}>{service.name}</a><small>{service.maker}</small></th>
+            <td data-label="Бесплатно"><span>{service.table.free}</span></td>
+            <td data-label="Подписка"><span>{service.table.paid}</span></td>
+            <td data-label="Россия"><span class="access" data-access={service.russia}>{service.table.russia}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Как выбрать</h2>
+    <dl class="choose">
+      {item.choose.map((row: any) => <div><dt>{row.need}</dt><dd>{row.answer}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="section">
+    <h2>Подробно о каждом</h2>
+    {item.services.map((service: any, index: number) => {
+      const entry = find(service.entry);
+      return (
+        <article class="service" id={`service-${index + 1}`}>
+          <h3>{service.name}</h3>
+          <p class="links">
+            <a class="text-link" href={service.url} target="_blank" rel="noopener noreferrer">Сайт сервиса</a>
+            {entry && <a class="text-link" href={`${base}/library/${entry.category}/${entry.slug}/`}>О модели {entry.title} в библиотеке</a>}
+          </p>
+          <dl class="facts">
+            {service.facts.map((fact: any) => (
+              <div>
+                <dt>{fact.label}</dt>
+                <dd>{fact.text}
+                  {sourcesOf(fact).map((source: any) => (
+                    <span class="checked"><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>, <time datetime={source.checked}>проверено {dayLabel(source.checked)}</time></span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      );
+    })}
+  </section>
+
+  <section class="section">
+    <div class="note">
+      <h2>Об оплате из России</h2>
+      <p>{item.payment.text}
+        {sourcesOf(item.payment).map((source: any) => (
+          <span class="checked"><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a>, <time datetime={source.checked}>проверено {dayLabel(source.checked)}</time></span>
+        ))}
+      </p>
+    </div>
+    <div class="note">
+      <h2>Что мы не проверили</h2>
+      <ul>{item.not_checked.map((text: string) => <li>{text}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section columns">
+    <h2>Читайте также</h2>
+    <TermList items={[...others, ...related]} />
+  </section>
+
+  <script is:inline>
+    // Counted in the browser: facts keep ageing even when the site is not rebuilt.
+    (() => {
+      const note = document.getElementById('stale-note');
+      const limit = Number(note.dataset.days) * 86400000;
+      document.querySelectorAll('.checked time').forEach((time) => {
+        if (Date.now() - Date.parse(time.dateTime) <= limit) return;
+        time.classList.add('stale');
+        note.hidden = false;
+      });
+    })();
+  </script>
+</Base>

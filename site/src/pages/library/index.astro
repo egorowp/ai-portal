@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import TermList from '../../components/TermList.astro';
-import { LIBRARY_CATEGORIES, libraryEntries, startPath, topics } from '../../data/articles';
+import { LIBRARY_CATEGORIES, comparisons, libraryEntries, startPath, topics } from '../../data/articles';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const categories = Object.entries(LIBRARY_CATEGORIES)
   .map(([key, meta]) => ({ key, ...meta, items: libraryEntries.filter((entry) => entry.category === key && !startPath.includes(entry)) }))
@@ -21,6 +21,12 @@ const topicList = topics(2);
       ))}
     </ol>
   </section>
+  {comparisons.length > 0 && (
+    <section class="section columns">
+      <h2>Сравнения сервисов</h2>
+      <TermList items={comparisons} />
+    </section>
+  )}
   {categories.map((category) => (
     <section class="section columns">
       <h2>{category.key === 'terms' && startPath.length > 0 ? 'Ещё термины' : category.title}</h2>

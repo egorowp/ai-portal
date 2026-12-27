@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import sys
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,6 +113,64 @@ def check_inbox(record: dict, path: Path) -> list[str]:
     return problems
 
 
+def _date(value) -> bool:
+    try:
+        date.fromisoformat(value)
+    except (TypeError, ValueError):
+        return False
+    return True
+
+
+def check_comparison(record: dict, path: Path) -> list[str]:
+    """Every fact must name an official page and the day it was read."""
+    problems = []
+    if record.get("slug") != path.stem:
+        problems.append(f"slug {record.get('slug')!r} must match the file name {path.stem!r}")
+    if record.get("status") not in STATUSES:
+        problems.append(f"status {record.get('status')!r} is not one of {sorted(STATUSES)}")
+    for key in ("title", "summary"):
+        if not isinstance(record.get(key), str) or not record[key].strip():
+            problems.append(f"{key} must be a non-empty string")
+    if not isinstance(record.get("stale_after_days"), int) or record["stale_after_days"] < 1:
+        problems.append("stale_after_days must be a positive number")
+    for key in ("not_checked", "related"):
+        if not _strings(record.get(key)):
+            problems.append(f"{key} must be a list of strings")
+    sources = record.get("sources")
+    if not isinstance(sources, dict) or not sources:
+        return problems + ["sources must be a non-empty object"]
+    for key, source in sources.items():
+        if not isinstance(source, dict) or not str(source.get("url", "")).startswith("https://") or not source.get("title"):
+            problems.append(f"sources.{key} must have a title and an https url")
+        elif not _date(source.get("checked")):
+            problems.append(f"sources.{key}.checked must be a date like 2026-12-27")
+
+    def check_fact(where: str, fact) -> None:
+        if not isinstance(fact, dict) or not fact.get("text"):
+            problems.append(f"{where} must have a text")
+            return
+        used = fact.get("sources")
+        if not _strings(used) or not used:
+            problems.append(f"{where} must name its sources")
+            return
+        problems.extend(f"{where} uses the unknown source {key!r}" for key in used if key not in sources)
+
+    check_fact("payment", record.get("payment"))
+    services = record.get("services")
+    if not isinstance(services, list) or not services or not all(isinstance(item, dict) for item in services):
+        return problems + ["services must be a non-empty list of objects"]
+    for service in services:
+        name = service.get("name")
+        if service.get("russia") not in {"yes", "no", "unknown"}:
+            problems.append(f"{name}: russia must be yes, no or unknown")
+        table = service.get("table")
+        if not isinstance(table, dict) or not all(table.get(key) for key in ("free", "paid", "russia")):
+            problems.append(f"{name}: table must have free, paid and russia")
+        for fact in service.get("facts") or [None]:
+            check_fact(f"{name}: {fact.get('label') if isinstance(fact, dict) else 'facts'}", fact)
+    return problems
+
+
 def check_digest(record: dict, path: Path) -> list[str]:
     problems = []
     if record.get("id") != path.stem:
@@ -155,6 +214,20 @@ def validate(data: Path = DATA) -> list[str]:
         record = load(path)
         if record is not None:
             problems += [f"{path.relative_to(data.parent)}: {problem}" for problem in check_library(record, path)]
+    checked: dict[str, set] = defaultdict(set)
+    for path in sorted((data / "comparisons").glob("*.json")):
+        record = load(path)
+        if record is None:
+            continue
+        found = check_comparison(record, path)
+        problems += [f"{path.relative_to(data.parent)}: {problem}" for problem in found]
+        if not found:
+            for source in record["sources"].values():
+                checked[source["url"]].add(source["checked"])
+    # Comparisons share facts: a page read again must be updated in all of them.
+    for url, dates in checked.items():
+        if len(dates) > 1:
+            problems.append(f"data/comparisons: {url} has different check dates: {', '.join(sorted(dates))}")
     for path in sorted((data / "inbox").glob("*.json")):
         record = load(path)
         if record is not None:
