@@ -57,6 +57,7 @@ h1 { font-size: 46px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025
 .search-link:hover { border-color: var(--ink); }
 .site-footer { margin-top: 80px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding-block: 24px; }
+.site-footer .ai-note { flex-basis: 100%; margin: 0; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .site-footer a { display: flex; align-items: center; min-height: 44px; color: var(--ink); }
 
