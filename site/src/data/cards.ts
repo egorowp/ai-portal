@@ -7,8 +7,9 @@ const blue = (label: string, title: string): Card => ({ label, title, theme: 'bl
 
 /** Pages with a picture of their own, by address; the rest use DEFAULT_CARD. */
 export const cards = new Map<string, Card>([
+  ['start/', { label: 'Для новичков', title: 'С чего начать знакомство с ИИ', theme: 'yellow' }],
   ['news/', blue('Новости', 'Новости об ИИ на трёх уровнях сложности')],
-  ['library/', blue('Библиотека', 'Библиотека знаний об ИИ: с чего начать')],
+  ['library/', blue('Библиотека', 'Библиотека знаний об ИИ')],
   ['library/compare/', blue('Библиотека', 'Сравнения ИИ-сервисов')],
   ['digest/', { label: 'Дайджест', title: 'Главное об ИИ за неделю', theme: 'yellow' }],
   ['about/', blue('О проекте', 'Как мы пишем об искусственном интеллекте')],

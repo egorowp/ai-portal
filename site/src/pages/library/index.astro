@@ -20,6 +20,7 @@ const topicList = topics(2);
         </a></li>
       ))}
     </ol>
+    {startPath.length > 0 && <a class="button on-panel" href={`${base}/start/`}>Весь маршрут для новичка</a>}
   </section>
   {comparisons.length > 0 && (
     <section class="section columns">

@@ -33,7 +33,17 @@ export const GET: APIRoute = () => {
     d: '',
     l: true,
   }));
-  return new Response(JSON.stringify([...compared, ...library, ...news]), {
+  const start = {
+    t: 'С чего начать',
+    s: 'Маршрут для новичка: статьи библиотеки по порядку, от простого к сложному.',
+    k: 'новичок новичкам начинающим основы введение обучение курс маршрут ИИ',
+    b: '',
+    u: `${base}/start/`,
+    g: 'Библиотека',
+    d: '',
+    l: true,
+  };
+  return new Response(JSON.stringify([start, ...compared, ...library, ...news]), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });
 };

@@ -1,13 +1,13 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-interface Props { items: any[]; numbered?: boolean; heading?: 'h2' | 'h3' }
-const { items, numbered = false, heading: Heading = 'h3' } = Astro.props;
+interface Props { items: any[]; numbered?: boolean; first?: number; heading?: 'h2' | 'h3' }
+const { items, numbered = false, first = 1, heading: Heading = 'h3' } = Astro.props;
 const Tag = numbered ? 'ol' : 'ul';
 ---
-<Tag class="terms">
+<Tag class="terms" start={numbered && first > 1 ? first : undefined}>
   {items.map((entry, index) => (
     <li>
-      {numbered && <span class="num" aria-hidden="true">{index + 1}</span>}
+      {numbered && <span class="num" aria-hidden="true">{first + index}</span>}
       <div>
         <Heading><a href={`${base}/library/${entry.category}/${entry.slug}/`}>{entry.title}</a></Heading>
         <p>{entry.summary}</p>
