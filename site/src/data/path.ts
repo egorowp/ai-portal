@@ -37,14 +37,16 @@ export const PARTS: Part[] = [
   },
   {
     title: 'Где ИИ уже работает',
-    note: 'Примеры из жизни: учёба, перевод, погода, медицина, транспорт и наука.',
+    note: 'Примеры из жизни: учёба, перевод, погода, медицина, транспорт и наука. И как не попасться на подделку.',
     entries: [
       'cases/ii-v-obrazovanii-personalnye-pomoshchniki-dlya-ucheby',
+      'guides/kak-uchitsya-s-nejrosetyu',
       'cases/ii-v-perevode-i-subtitrah',
       'cases/ii-v-prognoze-pogody',
       'cases/ii-v-medicine-analiz-medicinskih-snimkov',
       'cases/ii-v-bespilotnyh-avtomobilyah',
       'cases/ii-v-nauke-predskazanie-struktury-belkov',
+      'guides/kak-raspoznat-dipfejk',
     ],
   },
   {
@@ -63,6 +65,8 @@ export const PARTS: Part[] = [
     title: 'Известные модели',
     note: 'Кто их делает, что они умеют и какие из них можно скачать.',
     entries: [
+      'models/alisa-ai',
+      'models/gigachat',
       'models/gpt',
       'models/claude',
       'models/gemini',
