@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import LevelSwitch from '../../components/LevelSwitch.astro';
+import TermList from '../../components/TermList.astro';
+import { comparisons, entryPath, plural, readingMinutes, startParts, startSteps } from '../../data/articles';
+import { BASIC_PARTS } from '../../data/path';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const basics = startParts.slice(0, BASIC_PARTS);
+const further = startParts.slice(BASIC_PARTS);
+const basicEntries = basics.flatMap((part) => part.items);
+const minutes = readingMinutes(basicEntries);
+const articlesLabel = (n: number) => `${n} ${plural(n, 'статья', 'статьи', 'статей')}`;
+const comparison = (slug?: string) => comparisons.find((item) => item.slug === slug);
+---
+<Base section="start" title="С чего начать — AI Portal" description="Маршрут для новичка: короткие статьи об искусственном интеллекте по порядку, от простого к сложному.">
+  <section class="panel route-head">
+    <h1>С чего начать</h1>
+    <p class="intro">Здесь статьи библиотеки стоят по порядку, от простого к сложному. Для начала хватит первых двух частей: это {articlesLabel(basicEntries.length)}, примерно {minutes} {plural(minutes, 'минута', 'минуты', 'минут')} чтения.</p>
+    <div>
+      <p class="switch-label">Как вам объяснять?</p>
+      <LevelSwitch />
+    </div>
+    {startSteps.length > 0 && <a class="button on-panel" href={`${base}${entryPath(startSteps[0])}`}>Открыть первую статью</a>}
+  </section>
+  {basics.map((part) => (
+    <section class="section start" id={`part-${part.number}`}>
+      <div class="section-head">
+        <p class="meta">Часть {part.number}</p>
+        <h2>{part.title}</h2>
+        <p>{part.note}</p>
+        {comparison(part.compare) && <a class="text-link" href={`${base}${entryPath(comparison(part.compare))}`}>{comparison(part.compare).title}</a>}
+      </div>
+      <TermList items={part.items} numbered first={part.first} />
+    </section>
+  ))}
+  {further.length > 0 && (
+    <section class="section">
+      <h2>Дальше по интересу</h2>
+      <p class="section-note">После основ идите по порядку или откройте ту часть, которая нужна сейчас.</p>
+      {further.map((part) => (
+        <details class="part" id={`part-${part.number}`}>
+          <summary>
+            <span class="num" aria-hidden="true">{part.number}</span>
+            <span><strong>{part.title}</strong><span class="muted">{part.note}</span></span>
+            <span class="count">{articlesLabel(part.items.length)}</span>
+          </summary>
+          <div class="columns"><TermList items={part.items} numbered first={part.first} /></div>
+        </details>
+      ))}
+    </section>
+  )}
+  <script>
+    // A link to a part from an article opens it.
+    const open = () => {
+      const part = document.getElementById(location.hash.slice(1));
+      if (part instanceof HTMLDetailsElement) { part.open = true; part.scrollIntoView(); }
+    };
+    open();
+    addEventListener('hashchange', open);
+  </script>
+</Base>

@@ -16,7 +16,7 @@ interface Props {
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
   /** Menu item to highlight. */
-  section?: 'news' | 'library' | 'digest';
+  section?: 'start' | 'news' | 'library' | 'digest';
   /** Pages written for one audience switch the reader to its level. */
   level?: 'kids' | 'pro';
 }
@@ -32,6 +32,7 @@ const {
 } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const menu = [
+  ['start', 'Новичкам'],
   ['news', 'Новости'],
   ['library', 'Библиотека'],
   ['digest', 'Дайджест'],

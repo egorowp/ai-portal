@@ -1,4 +1,5 @@
 import { isAbout, isMentioned } from './links';
+import { PARTS } from './path';
 import { topicsOf, type Topic } from './topics';
 
 const PUBLIC_STATUSES = ['approved', 'published'];
@@ -77,11 +78,34 @@ export const libraryEntries = Object.entries(
   .filter((entry) => PUBLIC_STATUSES.includes(entry.status) && entry.category in LIBRARY_CATEGORIES)
   .sort((a, b) => String(a.title).localeCompare(String(b.title), 'ru')) as any[];
 
-/** Reading order for newcomers: each concept builds on the previous one. */
-const START_PATH = ['iskusstvennyj-intellekt', 'mashinnoe-obuchenie', 'nejronnaya-set', 'transformer', 'bolshaya-yazykovaya-model'];
-export const startPath = START_PATH
-  .map((slug) => libraryEntries.find((entry) => entry.category === 'terms' && entry.slug === slug))
-  .filter(Boolean) as any[];
+/** Address of a library entry or a comparison, without the site base. */
+export const entryPath = (entry: any): string => `/library/${entry.category}/${entry.slug}/`;
+
+/** Parts of the route for newcomers with their published articles; `first` is the number of the first one. */
+let steps = 0;
+export const startParts = PARTS
+  .map((part) => ({
+    ...part,
+    items: part.entries
+      .map((key) => libraryEntries.find((entry) => `${entry.category}/${entry.slug}` === key))
+      .filter(Boolean) as any[],
+  }))
+  .filter((part) => part.items.length > 0)
+  .map((part, index) => {
+    const first = steps + 1;
+    steps += part.items.length;
+    return { ...part, number: index + 1, first };
+  });
+
+/** All articles of the route in reading order. */
+export const startSteps = startParts.flatMap((part) => part.items);
+
+/** The opening articles, shown on the home page and in the library. */
+export const startPath: any[] = startParts[0]?.items || [];
+
+/** Rough reading time of the "general" texts, at an unhurried 150 words a minute. */
+export const readingMinutes = (entries: any[]): number =>
+  Math.max(1, Math.round(entries.reduce((sum, entry) => sum + String(entry.content?.general || '').split(/\s+/).length, 0) / 150));
 
 /** Public news about each library entry, newest first. */
 const newsByEntry = new Map<any, any[]>(
