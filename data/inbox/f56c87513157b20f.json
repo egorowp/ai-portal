@@ -1,0 +1,20 @@
+{
+  "id": "f56c87513157b20f",
+  "slug": "superdesk-one-superdesk",
+  "title": "superdesk-one/superdesk",
+  "url": "https://github.com/superdesk-one/superdesk",
+  "source": "GitHub",
+  "published_at": "2026-12-20T10:29:22Z",
+  "description": "AI analytic desk + Hybrid terminal for tokenized stocks, RWA, IPOs and crypto. MCP server for AI agents + Telegram alerts Темы: ai-agents, aster, binance, bybit, coingecko, coinmarketcap, crypto, crypto-screener.",
+  "tags": [
+    "open-source",
+    "GitHub",
+    "AI"
+  ],
+  "status": "review",
+  "created_at": "2026-12-28T14:17:45.278020+00:00",
+  "signals": {
+    "stars": 2050,
+    "forks": 1
+  }
+}

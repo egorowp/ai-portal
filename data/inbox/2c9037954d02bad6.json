@@ -1,0 +1,18 @@
+{
+  "id": "2c9037954d02bad6",
+  "slug": "syntx-ai-mcp-32-videomodeli-i-13-modelej-kartinok-pryamo-iz-vashego",
+  "title": "SYNTX.AI MCP: 32 видеомодели и 13 моделей картинок прямо из вашего агента",
+  "url": "https://habr.com/ru/companies/syntx_ai/articles/1126210/?utm_campaign=1126210&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: машинное обучение",
+  "published_at": "2026-12-28T13:46:51+00:00",
+  "description": "Агент верстает лендинг или пишет сценарий ролика, а за картинками и видео всё равно приходится идти в другой сервис. В декабре мы запустили MCP-сервер, через который Claude Code, Codex, Cursor, Claude и ChatGPT запускают генерации в SYNTX.AI прямо из чата.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-28T14:17:49.580802+00:00",
+  "signals": {
+    "priority": 55
+  },
+  "language": "ru"
+}

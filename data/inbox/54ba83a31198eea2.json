@@ -1,0 +1,18 @@
+{
+  "id": "54ba83a31198eea2",
+  "slug": "razrabotchik-zapustil-ii-ustm-1-na-kalkulyatore-casio-fx-9750giii",
+  "title": "Разработчик запустил ИИ USTM-1 на калькуляторе Casio fx-9750GIII",
+  "url": "https://habr.com/ru/articles/1126216/?utm_campaign=1126216&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: ИИ",
+  "published_at": "2026-12-28T13:08:21+00:00",
+  "description": "Разработчик под ником Mingaycat обучил с нуля модель USTM-1 (Ultra Small Tsundere Model v1) в нативном 4-битном формате MXFP4, с 155 тыс. параметрами, и запустил её на графическом калькуляторе Casio fx-9750GIII . Модель занимает 98,25 КБ флеш-памяти (около 67,8 КБ ОЗУ) и поддерживает диалог на английском в стиле « цундере » (язвительный влюбленный).",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-28T14:17:48.648588+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "ru"
+}

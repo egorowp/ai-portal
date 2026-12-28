@@ -1,0 +1,18 @@
+{
+  "id": "6df26d58c2d3dc86",
+  "slug": "dexmal-open-sources-dm1-flash-a-5b-embodied-foundation-model-for-robot",
+  "title": "Dexmal Open-Sources DM1-Flash, a 5B Embodied Foundation Model for Robot Tasks",
+  "url": "https://pandaily.com/dexmal-open-sources-dm1-flash-5b-embodied-foundation-model",
+  "source": "Pandaily",
+  "published_at": "2026-12-28T06:59:01+00:00",
+  "description": "Dexmal has open-sourced DM1-Flash, a 5-billion-parameter robot foundation model. The company reports a 62.92% zero-shot success rate across 178 real-robot tasks.",
+  "tags": [
+    "Китай"
+  ],
+  "status": "review",
+  "created_at": "2026-12-28T14:17:47.165242+00:00",
+  "signals": {
+    "priority": 65
+  },
+  "language": "en"
+}

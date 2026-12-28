@@ -1,0 +1,19 @@
+{
+  "id": "a0e3e3a7b37f695c",
+  "slug": "ask-hn-what-software-is-made-by-humans",
+  "title": "Ask HN: What software is made by humans?",
+  "url": "https://news.ycombinator.com/item?id=51073954",
+  "source": "Hacker News",
+  "published_at": "2026-12-27T14:08:15Z",
+  "description": "I can't find a list of software made entirely without the help of AI. All I can find are lists of software that doesn't integrate AI features, but when you check their github, they have AGENTS.md or LLM commits.",
+  "tags": [
+    "AI",
+    "Hacker News"
+  ],
+  "status": "review",
+  "created_at": "2026-12-28T14:17:42.907068+00:00",
+  "signals": {
+    "points": 59,
+    "comments": 71
+  }
+}

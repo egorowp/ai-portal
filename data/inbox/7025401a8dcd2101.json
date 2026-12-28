@@ -1,0 +1,18 @@
+{
+  "id": "7025401a8dcd2101",
+  "slug": "china-virus-center-warns-of-trojan-targeting-windows-ai-development",
+  "title": "China Virus Center Warns of Trojan Targeting Windows AI Development Environments",
+  "url": "https://pandaily.com/cverc-warns-trojan-targets-windows-ai-development-environments",
+  "source": "Pandaily",
+  "published_at": "2026-12-28T06:59:03+00:00",
+  "description": "CVERC says a trojan found on Windows AI development machines mines cryptocurrency with CPU and GPU power and seeks credentials from AI coding assistants and browsers.",
+  "tags": [
+    "Китай"
+  ],
+  "status": "review",
+  "created_at": "2026-12-28T14:17:47.165208+00:00",
+  "signals": {
+    "priority": 65
+  },
+  "language": "en"
+}
