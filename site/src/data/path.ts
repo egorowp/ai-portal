@@ -37,8 +37,10 @@ export const PARTS: Part[] = [
   },
   {
     title: 'Где ИИ уже работает',
-    note: 'Примеры из жизни: учёба, перевод, погода, медицина, транспорт и наука. И как не попасться на подделку.',
+    note: 'Примеры из жизни: тексты, старые фото, учёба, перевод, погода, медицина, транспорт и наука. А ещё подделки, проверка текста и закон.',
     entries: [
+      'guides/kak-pisat-teksty-s-nejrosetyu',
+      'guides/kak-ozhivit-staroe-foto',
       'cases/ii-v-obrazovanii-personalnye-pomoshchniki-dlya-ucheby',
       'guides/kak-uchitsya-s-nejrosetyu',
       'cases/ii-v-perevode-i-subtitrah',
@@ -47,7 +49,10 @@ export const PARTS: Part[] = [
       'cases/ii-v-bespilotnyh-avtomobilyah',
       'cases/ii-v-nauke-predskazanie-struktury-belkov',
       'guides/kak-raspoznat-dipfejk',
+      'guides/mozhno-li-verit-proverke-teksta-na-ii',
+      'guides/zakon-ob-ii-chto-izmenitsya',
     ],
+    compare: 'servisy-dlya-prezentacij',
   },
   {
     title: 'Что умеют чат-боты',
@@ -59,6 +64,7 @@ export const PARTS: Part[] = [
       'terms/embedding',
       'terms/rag-generaciya-s-poiskom',
       'terms/ii-agent',
+      'terms/vajb-koding',
     ],
   },
   {
