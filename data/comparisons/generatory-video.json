@@ -95,7 +95,7 @@
     "a-animate": {
       "title": "Алиса AI: как оживить фото",
       "url": "https://alice.yandex.ru/support/ru/assistant/chat/picture-animate",
-      "checked": "2026-10-24"
+      "checked": "2026-12-28"
     },
     "a-plus": {
       "title": "Алиса Плюс: справка",
@@ -145,7 +145,7 @@
     "s-video": {
       "title": "Шедеврум: как создать видео",
       "url": "https://yandex.ru/support/shedevrum/en/video/create",
-      "checked": "2026-10-22"
+      "checked": "2026-12-28"
     },
     "s-terms": {
       "title": "Шедеврум: условия использования",
