@@ -1,0 +1,559 @@
+{
+  "slug": "servisy-dlya-prezentacij",
+  "title": "Какая нейросеть сделает презентацию",
+  "status": "published",
+  "stale_after_days": 60,
+  "summary": "Gamma, Gemini, Presentsimple, Slider AI, Алиса AI, ГигаЧат и Слайда: кто отдаёт готовый файл, что доступно бесплатно и что правила говорят о России.",
+  "choose": [
+    {
+      "need": "Нужен бесплатный готовый файл, и сервис должен работать в России",
+      "answer": "Начните с ГигаЧата: он сохраняет презентацию в PPTX и PDF. В Слайде бесплатно открыты первые 10 слайдов, в Presentsimple первые 4."
+    },
+    {
+      "need": "Презентация нужна для работы",
+      "answer": "У ГигаЧата бесплатное использование только некоммерческое. Presentsimple и Слайда пишут, что созданное принадлежит вам, но о работе в коммерческих целях прямо не говорят."
+    },
+    {
+      "need": "Хватит плана и текста, а слайды соберу самостоятельно",
+      "answer": "Подойдёт Алиса AI: она бесплатно предложит структуру, тексты и картинки. Готовый файл она отдаёт только в версии для бизнеса."
+    },
+    {
+      "need": "Уже есть подписка на зарубежный сервис",
+      "answer": "Gemini переносит слайды в Google Презентации, Gamma отдаёт PPTX и PDF. Россия не входит в список стран Gemini, а российская карта в Gamma, скорее всего, не сработает."
+    }
+  ],
+  "not_checked": [
+    "Качество слайдов. Мы сравниваем условия, а не то, у кого презентация красивее.",
+    "Цены Gamma: страница тарифов открылась нам без сумм.",
+    "Число бесплатных презентаций в Gemini, Slider AI и ГигаЧате: на открытых страницах оно не названо.",
+    "Условия Slider AI о правах на презентации: они в отдельном файле, который мы не открывали.",
+    "Canva в таблицу не вошла: в 2022 году компания сама закрыла доступ из России."
+  ],
+  "related": [
+    "models/alisa-ai",
+    "models/gigachat",
+    "models/gemini",
+    "guides/kak-pisat-horoshie-prompty",
+    "guides/kak-proveryat-otvety-nejroseti"
+  ],
+  "sources": {
+    "ga-credits": {
+      "title": "Gamma: как работают кредиты",
+      "url": "https://help.gamma.app/en/articles/7834324-how-do-credits-work-in-gamma",
+      "checked": "2026-12-28"
+    },
+    "ga-price": {
+      "title": "Gamma: тарифы",
+      "url": "https://gamma.app/pricing",
+      "checked": "2026-12-28"
+    },
+    "ga-export": {
+      "title": "Gamma: о скачивании презентаций",
+      "url": "https://gamma.app/explore/content/guides/best-ai-presentation-tools-export-beyond-live-link",
+      "checked": "2026-12-28"
+    },
+    "ga-terms": {
+      "title": "Gamma: условия использования",
+      "url": "https://gamma.app/terms",
+      "checked": "2026-12-28"
+    },
+    "ga-pay": {
+      "title": "Gamma: способы оплаты",
+      "url": "https://help.gamma.app/en/articles/11048302-what-payment-methods-does-gamma-accept",
+      "checked": "2026-12-28"
+    },
+    "g-limits": {
+      "title": "Gemini: лимиты тарифов",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=en",
+      "checked": "2026-12-23"
+    },
+    "g-sub": {
+      "title": "Gemini: подписки",
+      "url": "https://gemini.google/subscriptions/",
+      "checked": "2026-12-04"
+    },
+    "g-one": {
+      "title": "Google One: тарифы Google AI",
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "checked": "2026-12-26"
+    },
+    "g-canvas": {
+      "title": "Gemini: презентации в Canvas",
+      "url": "https://support.google.com/gemini/answer/16047321?hl=en&co=GENIE.Platform%3DDesktop",
+      "checked": "2026-11-30"
+    },
+    "g-countries": {
+      "title": "Gemini: где работает веб-версия",
+      "url": "https://support.google.com/gemini/answer/13575153?hl=en",
+      "checked": "2026-12-20"
+    },
+    "g-terms": {
+      "title": "Google: условия использования",
+      "url": "https://policies.google.com/terms?hl=en-US",
+      "checked": "2026-12-27"
+    },
+    "ps-main": {
+      "title": "Presentsimple: возможности и тарифы",
+      "url": "https://presentsimple.ai/",
+      "checked": "2026-12-28"
+    },
+    "ps-terms": {
+      "title": "Presentsimple: лицензионное соглашение",
+      "url": "https://presentsimple.ai/terms",
+      "checked": "2026-12-28"
+    },
+    "sl-main": {
+      "title": "Slider AI: возможности и тарифы",
+      "url": "https://slider-ai.ru/",
+      "checked": "2026-12-28"
+    },
+    "a-pres": {
+      "title": "Алиса AI: помощь с презентацией",
+      "url": "https://alice.yandex.ru/skills/create-presentations/",
+      "checked": "2026-12-22"
+    },
+    "a-tasks": {
+      "title": "Алиса AI для бизнеса: режим «Задачи»",
+      "url": "https://alice.yandex.ru/support/ru/assistant/alice-business/tasks",
+      "checked": "2026-12-28"
+    },
+    "a-plus": {
+      "title": "Алиса Плюс: справка",
+      "url": "https://alice.yandex.ru/support/ru/assistant/alice-plus",
+      "checked": "2026-12-27"
+    },
+    "y-plus": {
+      "title": "Яндекс Плюс: тарифы и опции",
+      "url": "https://yandex.ru/support/plus/ru/types",
+      "checked": "2026-12-27"
+    },
+    "a-terms": {
+      "title": "Алиса AI: условия использования",
+      "url": "https://yandex.ru/legal/alice_chat/ru/",
+      "checked": "2026-12-27"
+    },
+    "giga-terms": {
+      "title": "GigaChat: пользовательское соглашение",
+      "url": "https://developers.sber.ru/docs/ru/policies/gigachat/agreement",
+      "checked": "2026-12-28"
+    },
+    "giga-start": {
+      "title": "ГигаЧат: инструкция для новичков",
+      "url": "https://giga.chat/help/articles/how-to-start-work-with-gigachat",
+      "checked": "2026-12-27"
+    },
+    "giga-pres": {
+      "title": "CNews: ГигаЧат научился создавать презентации",
+      "url": "https://www.cnews.ru/news/line/2025-09-25_gigachat_nauchilsya_sozdavat",
+      "checked": "2026-12-28"
+    },
+    "giga-faq": {
+      "title": "ГигаЧат: вопросы и ответы",
+      "url": "https://giga.chat/help/articles/faq",
+      "checked": "2026-12-27"
+    },
+    "sd-price": {
+      "title": "Слайда: тарифы",
+      "url": "https://slaida.ru/tarify",
+      "checked": "2026-12-28"
+    },
+    "sd-main": {
+      "title": "Слайда: возможности",
+      "url": "https://slaida.ru/",
+      "checked": "2026-12-28"
+    },
+    "sd-terms": {
+      "title": "Слайда: лицензионный договор",
+      "url": "https://slaida.ru/oferta",
+      "checked": "2026-12-28"
+    },
+    "play": {
+      "title": "Google Play: оплата в России и Беларуси",
+      "url": "https://support.google.com/googleplay/android-developer/answer/11950272?hl=en",
+      "checked": "2026-12-18"
+    }
+  },
+  "payment": {
+    "text": "Google Play с марта 2022 года не проводит платежи пользователей в России, поэтому оформить подписку через приложение для Android там нельзя.",
+    "sources": [
+      "play"
+    ]
+  },
+  "services": [
+    {
+      "name": "Gamma",
+      "maker": "Gamma",
+      "url": "https://gamma.app/",
+      "russia": "unknown",
+      "table": {
+        "free": "400 кредитов один раз",
+        "paid": "Цену не проверили",
+        "russia": "Карта вряд ли сработает"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "400 кредитов при регистрации, они не обновляются. За один запрос до 10 слайдов.",
+          "sources": [
+            "ga-credits",
+            "ga-price"
+          ]
+        },
+        {
+          "label": "Что меняет подписка",
+          "text": "Кредиты приходят каждый месяц, в Plus их 1 500. Пропадает надпись Made with Gamma.",
+          "sources": [
+            "ga-credits",
+            "ga-price"
+          ]
+        },
+        {
+          "label": "Готовый файл",
+          "text": "PDF, PPTX и PNG есть и бесплатно, но с надписью Made with Gamma. В PPTX оформление может сдвинуться.",
+          "sources": [
+            "ga-export"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Россия в условиях не названа, но сервис закрыт для стран под эмбарго США. Карты российских банков, по словам Gamma, скорее всего, не сработают.",
+          "sources": [
+            "ga-terms",
+            "ga-pay"
+          ]
+        },
+        {
+          "label": "Права на презентации",
+          "text": "Gamma не претендует на права. Пользоваться сервисом можно для личных целей и для внутренних нужд бизнеса.",
+          "sources": [
+            "ga-terms"
+          ]
+        },
+        {
+          "label": "Возраст",
+          "text": "С 16 лет.",
+          "sources": [
+            "ga-terms"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gemini",
+      "maker": "Google",
+      "url": "https://gemini.google.com/",
+      "entry": "models/gemini",
+      "russia": "no",
+      "table": {
+        "free": "Есть, лимит не назван",
+        "paid": "От 4,99 $ в месяц",
+        "russia": "Не поддерживается"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Слайды создаются в разделе Canvas, он доступен и без подписки. Лимит общий с остальными запросами.",
+          "sources": [
+            "g-limits"
+          ]
+        },
+        {
+          "label": "Платные тарифы",
+          "text": "AI Plus: 4,99 $ в месяц, AI Pro: 19,99 $, AI Ultra: от 99,99 $. В подписку входит и место в облаке Google.",
+          "sources": [
+            "g-sub",
+            "g-one"
+          ]
+        },
+        {
+          "label": "Готовый файл",
+          "text": "Слайды можно открыть в Google Презентациях или сохранить в PDF.",
+          "sources": [
+            "g-canvas"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "России нет в списке стран, где доступна веб-версия Gemini. Русский язык сервис при этом поддерживает.",
+          "sources": [
+            "g-countries"
+          ]
+        },
+        {
+          "label": "Права на презентации",
+          "text": "Google не претендует на права на созданное вами.",
+          "sources": [
+            "g-terms"
+          ]
+        },
+        {
+          "label": "Возраст",
+          "text": "Слайды из документа Canvas доступны с 18 лет.",
+          "sources": [
+            "g-canvas"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Presentsimple",
+      "maker": "Презент Симпл",
+      "url": "https://presentsimple.ai/",
+      "russia": "yes",
+      "table": {
+        "free": "4 слайда при регистрации",
+        "paid": "От 490 до 3 990 ₽ в месяц",
+        "russia": "Работает"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Первые 4 слайда: два обычных и два в режиме «Креатив».",
+          "sources": [
+            "ps-main"
+          ]
+        },
+        {
+          "label": "Платные тарифы",
+          "text": "Старт: 490 ₽ в месяц за 20 слайдов, Профи: 990 ₽ за 50, Бизнес: 3 990 ₽ за 1 000. Подписка продлевается автоматически.",
+          "sources": [
+            "ps-main"
+          ]
+        },
+        {
+          "label": "Готовый файл",
+          "text": "PPTX и PDF. Слайды из режима «Креатив» в PPTX сохраняются картинками, текст на них не поправить.",
+          "sources": [
+            "ps-main"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Сервис российской компании, цены в рублях.",
+          "sources": [
+            "ps-main"
+          ]
+        },
+        {
+          "label": "Права на презентации",
+          "text": "Права на созданное принадлежат пользователю. Неиспользованные слайды в конце периода сгорают.",
+          "sources": [
+            "ps-terms"
+          ]
+        },
+        {
+          "label": "Возраст",
+          "text": "С 14 лет, до 18 нужно согласие родителей.",
+          "sources": [
+            "ps-terms"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Slider AI",
+      "maker": "Слайдер Презентации",
+      "url": "https://slider-ai.ru/",
+      "russia": "yes",
+      "table": {
+        "free": "Редактор без скачивания",
+        "paid": "1 590 ₽ в месяц",
+        "russia": "Работает"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Создавать и править презентации можно в браузере. Скачивание среди бесплатных возможностей не указано.",
+          "sources": [
+            "sl-main"
+          ]
+        },
+        {
+          "label": "Платный тариф",
+          "text": "Бизнес: 1 590 ₽ в месяц. Даёт скачивание, больше запросов к ИИ и команду до пяти человек.",
+          "sources": [
+            "sl-main"
+          ]
+        },
+        {
+          "label": "Готовый файл",
+          "text": "PDF и PPTX в платном тарифе.",
+          "sources": [
+            "sl-main"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Сервис российской компании, цены в рублях.",
+          "sources": [
+            "sl-main"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Алиса AI",
+      "maker": "Яндекс",
+      "url": "https://alice.yandex.ru/",
+      "entry": "models/alisa-ai",
+      "russia": "yes",
+      "table": {
+        "free": "План, тексты и картинки",
+        "paid": "199 ₽ в месяц плюс Яндекс Плюс",
+        "russia": "Работает"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Составит план, напишет тексты слайдов и нарисует картинки. Собирать презентацию нужно самостоятельно в редакторе.",
+          "sources": [
+            "a-pres"
+          ]
+        },
+        {
+          "label": "Готовый файл",
+          "text": "PPTX умеет готовить Алиса AI для бизнеса в режиме «Задачи». В обычном чате такой возможности в справке нет.",
+          "sources": [
+            "a-tasks",
+            "a-pres"
+          ]
+        },
+        {
+          "label": "Платный тариф",
+          "text": "Алиса Плюс: 199 ₽ в месяц. Подключается только к подписке Яндекс Плюс, а она стоит отдельно: 449 ₽ в месяц.",
+          "sources": [
+            "a-plus",
+            "y-plus"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Сервис Яндекса. Платную опцию можно подключить только в России и Беларуси.",
+          "sources": [
+            "a-plus"
+          ]
+        },
+        {
+          "label": "Права на тексты и картинки",
+          "text": "Без подписки только личные некоммерческие цели. С Алисой Плюс тексты и изображения можно использовать и в других.",
+          "sources": [
+            "a-terms"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ГигаЧат",
+      "maker": "Сбер",
+      "url": "https://giga.chat/",
+      "entry": "models/gigachat",
+      "russia": "yes",
+      "table": {
+        "free": "Готовая презентация, лимит не назван",
+        "paid": "Тарифа для чата не нашли",
+        "russia": "Работает"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Чат бесплатный. Банк может вводить лимиты без предупреждения.",
+          "sources": [
+            "giga-terms"
+          ]
+        },
+        {
+          "label": "Как создать",
+          "text": "Откройте раздел «Проекты» и задайте тему. Можно приложить документ или ссылку, слайды правятся там же.",
+          "sources": [
+            "giga-start",
+            "giga-pres"
+          ]
+        },
+        {
+          "label": "Готовый файл",
+          "text": "PPTX и PDF. О скачивании сообщал сам Сбер при запуске в сентябре 2025 года, в нынешней справке форматы не названы.",
+          "sources": [
+            "giga-pres"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Сервис рассчитан на Россию: из других стран нужен российский IP-адрес. Клиентом банка быть не обязательно, достаточно номера российского оператора.",
+          "sources": [
+            "giga-faq"
+          ]
+        },
+        {
+          "label": "Права на презентации",
+          "text": "Принадлежат пользователю, но использовать сервис можно только в некоммерческих целях. Для коммерческих нужно отдельное платное соглашение.",
+          "sources": [
+            "giga-terms"
+          ]
+        },
+        {
+          "label": "Возраст",
+          "text": "С 18 лет. Младшим нужны согласие и контроль родителей.",
+          "sources": [
+            "giga-terms"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Слайда",
+      "maker": "ИП Боровик А. А.",
+      "url": "https://slaida.ru/",
+      "russia": "yes",
+      "table": {
+        "free": "10 слайдов и 25 токенов",
+        "paid": "599 ₽ в месяц",
+        "russia": "Работает"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Первые 10 слайдов и 25 токенов при регистрации. Карта не нужна.",
+          "sources": [
+            "sd-price"
+          ]
+        },
+        {
+          "label": "Платный тариф",
+          "text": "599 ₽ в месяц или 2 869 ₽ за год. Подписка даёт 250 токенов в день и продлевается автоматически.",
+          "sources": [
+            "sd-price"
+          ]
+        },
+        {
+          "label": "На что уходят токены",
+          "text": "Собрать или изменить слайд: 1 токен. Нарисовать картинку: 10 токенов.",
+          "sources": [
+            "sd-price"
+          ]
+        },
+        {
+          "label": "Готовый файл",
+          "text": "PDF и PPTX. Бесплатно скачиваются только первые 10 слайдов.",
+          "sources": [
+            "sd-price"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Сервис российского предпринимателя, цены в рублях.",
+          "sources": [
+            "sd-main",
+            "sd-price"
+          ]
+        },
+        {
+          "label": "Права на презентации",
+          "text": "Созданное принадлежит пользователю. За законность загруженных материалов отвечает тоже он.",
+          "sources": [
+            "sd-terms"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -76,6 +76,12 @@ const MENTIONS: Record<string, RegExp[]> = {
   'kak-ustroeno-doobuchenie-modeli-metodom-lora': [name('Q?LoRA')],
 
   'kak-raspoznat-dipfejk': [words('дип[- ]?фейк~|deepfakes?')],
+  'kak-ozhivit-staroe-foto': [words('реставраци~ (?:стар~ )?(?:фото|фотографи~|снимк~)|стар~ (?:фото|фотографи~)')],
+  'kak-pisat-teksty-s-nejrosetyu': [words('(?:письм~|резюме|пост~) с помощью (?:ИИ|нейросет~)')],
+  'mozhno-li-verit-proverke-teksta-na-ii': [words('(?:ИИ|AI)[-‑ ]детектор~|детектор~ (?:ИИ|AI)|антиплагиат~')],
+  // Not "закон об ИИ" alone: the news also write about laws of other countries.
+  'zakon-ob-ii-chto-izmenitsya': [words('243[-‑]ФЗ|российск~ закон~ об (?:ИИ|искусственном интеллекте)')],
+  'vajb-koding': [words('вайб[-‑ ]?кодинг~|vibe[-‑ ]?coding')],
 
   // Cases
   'ii-v-medicine-analiz-medicinskih-snimkov': [words('рентген~|маммогра~|томограф~|медицинск~ (?:снимк~|изображени~)')],
