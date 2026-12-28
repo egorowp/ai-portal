@@ -1,0 +1,410 @@
+{
+  "slug": "servisy-dlya-pesen",
+  "title": "Какой сервис выбрать, чтобы создать песню",
+  "status": "published",
+  "stale_after_days": 60,
+  "summary": "ElevenLabs, Gemini, Suno, Udio и ГигаЧат: можно ли скачать песню бесплатно, чья она и что правила сервисов говорят о России.",
+  "choose": [
+    {
+      "need": "Нужен сервис, который официально работает в России",
+      "answer": "ГигаЧат. ElevenLabs прямо закрыт для России, для Gemini она не входит в список стран. Suno в условиях Россию не упоминает, условия Udio нам не открылись."
+    },
+    {
+      "need": "Хочется бесплатно создать песню и сохранить файл",
+      "answer": "ГигаЧат отдаёт готовую песню в MP3. Gemini тоже разрешает скачать трек. В ElevenLabs без подписки скачивать нельзя, а в Suno бывают только пробные скачивания."
+    },
+    {
+      "need": "Песня нужна для рекламы, ролика с доходом или продажи",
+      "answer": "Нужна подписка Suno или ElevenLabs, причём для стриминговых площадок ElevenLabs требует тариф не ниже Creator. ГигаЧат без отдельного соглашения только для личных целей."
+    },
+    {
+      "need": "Песня нужна на праздник для своих",
+      "answer": "Подойдёт любой сервис, который отдаёт файл. Бесплатный Suno разрешает личное использование и ссылку на страницу песни."
+    }
+  ],
+  "not_checked": [
+    "Качество музыки, голоса и русского произношения. Мы сравниваем условия, а не звучание.",
+    "Цены и условия Udio: эти страницы открылись нам без текста.",
+    "Число бесплатных песен в Gemini и ГигаЧате: на открытых страницах оно не названо.",
+    "Длину песни в ГигаЧате: справка её не указывает."
+  ],
+  "related": [
+    "models/gemini",
+    "models/gigachat",
+    "terms/generativnyj-ii",
+    "guides/kak-pisat-horoshie-prompty"
+  ],
+  "sources": {
+    "el-music": {
+      "title": "ElevenLabs: условия для музыки",
+      "url": "https://elevenlabs.io/music-terms",
+      "checked": "2026-12-28"
+    },
+    "el-price": {
+      "title": "ElevenLabs: тарифы",
+      "url": "https://elevenlabs.io/pricing",
+      "checked": "2026-12-28"
+    },
+    "el-countries": {
+      "title": "ElevenLabs: где сервис недоступен",
+      "url": "https://elevenlabs.io/docs/help-center/legal/do-you-restrict-access-to-the-service-and-platform-for-any-specific-countries",
+      "checked": "2026-12-28"
+    },
+    "g-limits": {
+      "title": "Gemini: лимиты тарифов",
+      "url": "https://support.google.com/gemini/answer/16275805?hl=en",
+      "checked": "2026-12-23"
+    },
+    "g-music": {
+      "title": "Gemini: создание музыки",
+      "url": "https://gemini.google/overview/music-generation/",
+      "checked": "2026-12-27"
+    },
+    "g-sub": {
+      "title": "Gemini: подписки",
+      "url": "https://gemini.google/subscriptions/",
+      "checked": "2026-12-04"
+    },
+    "g-one": {
+      "title": "Google One: тарифы Google AI",
+      "url": "https://one.google.com/about/google-ai-plans/",
+      "checked": "2026-12-26"
+    },
+    "g-countries": {
+      "title": "Gemini: где работает веб-версия",
+      "url": "https://support.google.com/gemini/answer/13575153?hl=en",
+      "checked": "2026-12-20"
+    },
+    "g-terms": {
+      "title": "Google: условия использования",
+      "url": "https://policies.google.com/terms?hl=en-US",
+      "checked": "2026-12-27"
+    },
+    "su-price": {
+      "title": "Suno: тарифы",
+      "url": "https://suno.com/pricing",
+      "checked": "2026-12-28"
+    },
+    "su-down": {
+      "title": "Suno: как устроено скачивание",
+      "url": "https://help.suno.com/en/articles/13876865",
+      "checked": "2026-12-27"
+    },
+    "su-terms": {
+      "title": "Suno: условия использования",
+      "url": "https://suno.com/terms",
+      "checked": "2026-12-28"
+    },
+    "su-free": {
+      "title": "Suno: права на бесплатном тарифе",
+      "url": "https://help.suno.com/en/articles/9601601",
+      "checked": "2026-12-27"
+    },
+    "ud-credits": {
+      "title": "Udio: кредиты и лимиты",
+      "url": "https://help.udio.com/en/articles/10739134-credits-and-credit-limits",
+      "checked": "2026-12-28"
+    },
+    "ud-umg": {
+      "title": "Udio: изменения после соглашения с Universal",
+      "url": "https://help.udio.com/en/articles/12683565-changes-associated-with-the-universal-music-group-umg-partnership",
+      "checked": "2026-12-28"
+    },
+    "giga-song": {
+      "title": "ГигаЧат: песня и музыка для видео",
+      "url": "https://giga.chat/help/articles/how-to-overlay-music-on-video",
+      "checked": "2026-12-28"
+    },
+    "giga-terms": {
+      "title": "GigaChat: пользовательское соглашение",
+      "url": "https://developers.sber.ru/docs/ru/policies/gigachat/agreement",
+      "checked": "2026-12-28"
+    },
+    "giga-faq": {
+      "title": "ГигаЧат: вопросы и ответы",
+      "url": "https://giga.chat/help/articles/faq",
+      "checked": "2026-12-27"
+    },
+    "play": {
+      "title": "Google Play: оплата в России и Беларуси",
+      "url": "https://support.google.com/googleplay/android-developer/answer/11950272?hl=en",
+      "checked": "2026-12-18"
+    }
+  },
+  "payment": {
+    "text": "Google Play с марта 2022 года не проводит платежи пользователей в России, поэтому оформить подписку через приложение для Android там нельзя.",
+    "sources": [
+      "play"
+    ]
+  },
+  "services": [
+    {
+      "name": "ElevenLabs",
+      "maker": "ElevenLabs",
+      "url": "https://elevenlabs.io/music",
+      "russia": "no",
+      "table": {
+        "free": "11 минут музыки в месяц, без скачивания",
+        "paid": "От 6 $ в месяц",
+        "russia": "Недоступен"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "До 11 минут музыки в месяц. Скачивать её и выкладывать на стриминговые площадки нельзя.",
+          "sources": [
+            "el-music"
+          ]
+        },
+        {
+          "label": "Платные тарифы",
+          "text": "Starter: 6 $ в месяц, Creator: 22 $, Pro: 99 $. Первый месяц Starter и Creator дешевле.",
+          "sources": [
+            "el-price"
+          ]
+        },
+        {
+          "label": "Что меняет подписка",
+          "text": "Starter даёт 17 минут музыки в месяц, Creator 62, Pro 304. Начиная со Starter музыку можно скачивать.",
+          "sources": [
+            "el-music"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Россия прямо названа в списке стран, где доступ ограничен.",
+          "sources": [
+            "el-countries"
+          ]
+        },
+        {
+          "label": "Права на песни",
+          "text": "Коммерческое использование разрешено, кроме кино, телевидения, радио и крупных игр. Выкладывать песни на стриминговые площадки можно с тарифа Creator.",
+          "sources": [
+            "el-music"
+          ]
+        },
+        {
+          "label": "Запреты",
+          "text": "В запросе нельзя указывать имена исполнителей, названия песен и альбомов, а также большие куски чужих текстов.",
+          "sources": [
+            "el-music"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gemini",
+      "maker": "Google",
+      "url": "https://gemini.google.com/",
+      "entry": "models/gemini",
+      "russia": "no",
+      "table": {
+        "free": "Есть, лимит не назван",
+        "paid": "От 4,99 $ в месяц",
+        "russia": "Не поддерживается"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Музыка доступна и без подписки, но число песен ограничено.",
+          "sources": [
+            "g-limits",
+            "g-music"
+          ]
+        },
+        {
+          "label": "Платные тарифы",
+          "text": "AI Plus: 4,99 $ в месяц, AI Pro: 19,99 $, AI Ultra: от 99,99 $. В подписку входит и место в облаке Google.",
+          "sources": [
+            "g-sub",
+            "g-one"
+          ]
+        },
+        {
+          "label": "Что получится",
+          "text": "Трек до трёх минут, с голосом или без. Описать его можно словами или фотографией. Готовую музыку можно скачать.",
+          "sources": [
+            "g-music"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "России нет в списке стран, где доступна веб-версия Gemini. Русский язык сервис при этом поддерживает.",
+          "sources": [
+            "g-countries"
+          ]
+        },
+        {
+          "label": "Метка ИИ",
+          "text": "В каждый трек встроена неслышная метка SynthID: по ней можно узнать, что музыку создал ИИ.",
+          "sources": [
+            "g-music"
+          ]
+        },
+        {
+          "label": "Права на песни",
+          "text": "Google не претендует на права на созданное вами.",
+          "sources": [
+            "g-terms"
+          ]
+        },
+        {
+          "label": "Возраст",
+          "text": "С 18 лет.",
+          "sources": [
+            "g-music"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Suno",
+      "maker": "Suno",
+      "url": "https://suno.com/",
+      "russia": "unknown",
+      "table": {
+        "free": "50 кредитов в день, скачивание только пробное",
+        "paid": "От 10 до 120 $ в месяц",
+        "russia": "В правилах не сказано"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "50 кредитов в день. Ежемесячных скачиваний нет, иногда дают пробные.",
+          "sources": [
+            "su-price",
+            "su-down"
+          ]
+        },
+        {
+          "label": "Платные тарифы",
+          "text": "Pro: 10 $ в месяц, Premier: 30 $, Platinum: 120 $. При оплате за год 8, 24 и 100 $ в месяц.",
+          "sources": [
+            "su-price"
+          ]
+        },
+        {
+          "label": "Что меняет подписка",
+          "text": "2 500, 10 000 или 15 000 кредитов в месяц и более новые модели. Скачать можно 20, 60 или 120 песен в месяц.",
+          "sources": [
+            "su-price"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Россия в условиях не названа. Обходить региональные ограничения, в том числе через VPN, запрещено.",
+          "sources": [
+            "su-terms"
+          ]
+        },
+        {
+          "label": "Права на песни",
+          "text": "Бесплатно только личные некоммерческие цели. С подпиской коммерческое использование разрешено для песен, скачанных в пределах тарифа.",
+          "sources": [
+            "su-terms",
+            "su-free"
+          ]
+        },
+        {
+          "label": "Возраст",
+          "text": "С 18 лет. С 13 лет с согласия родителей.",
+          "sources": [
+            "su-terms"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Udio",
+      "maker": "Udio",
+      "url": "https://www.udio.com/",
+      "russia": "unknown",
+      "table": {
+        "free": "10 кредитов в день, без скачивания",
+        "paid": "Цену не проверили",
+        "russia": "Не проверили"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "10 кредитов в день и ещё 100 в месяц сверх этого. Двухминутных песен можно создать не больше трёх в день.",
+          "sources": [
+            "ud-credits"
+          ]
+        },
+        {
+          "label": "Скачивание",
+          "text": "Отключено после соглашения с Universal Music Group: нельзя скачать ни аудио, ни видео, ни отдельные дорожки.",
+          "sources": [
+            "ud-umg"
+          ]
+        },
+        {
+          "label": "Что меняет подписка",
+          "text": "До 2 400 кредитов в месяц в Standard и до 6 000 в Pro.",
+          "sources": [
+            "ud-credits"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ГигаЧат",
+      "maker": "Сбер",
+      "url": "https://giga.chat/",
+      "entry": "models/gigachat",
+      "russia": "yes",
+      "table": {
+        "free": "Без платы, песню можно скачать",
+        "paid": "Тарифа для чата не нашли",
+        "russia": "Работает"
+      },
+      "facts": [
+        {
+          "label": "Бесплатно",
+          "text": "Песня создаётся без оплаты. Банк может вводить лимиты без предупреждения.",
+          "sources": [
+            "giga-song",
+            "giga-terms"
+          ]
+        },
+        {
+          "label": "Как создать",
+          "text": "Откройте «Инструменты» и выберите создание песни. Задайте тему и жанр, вставьте свой текст, попросите написать его или выберите музыку без слов.",
+          "sources": [
+            "giga-song"
+          ]
+        },
+        {
+          "label": "Что получится",
+          "text": "Файл MP3 и обложка. Генерация занимает несколько минут.",
+          "sources": [
+            "giga-song"
+          ]
+        },
+        {
+          "label": "Доступ из России",
+          "text": "Сервис рассчитан на Россию: из других стран нужен российский IP-адрес. Клиентом банка быть не обязательно, достаточно номера российского оператора.",
+          "sources": [
+            "giga-faq"
+          ]
+        },
+        {
+          "label": "Права на песни",
+          "text": "Принадлежат пользователю, но использовать сервис можно только в некоммерческих целях. Для коммерческих нужно отдельное платное соглашение.",
+          "sources": [
+            "giga-terms"
+          ]
+        },
+        {
+          "label": "Возраст",
+          "text": "С 18 лет. Младшим нужны согласие и контроль родителей.",
+          "sources": [
+            "giga-terms"
+          ]
+        }
+      ]
+    }
+  ]
+}

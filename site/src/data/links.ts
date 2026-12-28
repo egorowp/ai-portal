@@ -58,6 +58,9 @@ const MENTIONS: Record<string, RegExp[]> = {
   claude: [name('Claude(?! (?:Shannon|Monet|Debussy))')],
   gemini: [name('Gemini(?! (?:Exchange|Trust|Observatory))')],
   mistral: [name('Mistral(?: AI)?')],
+  // Bare "Алиса" may be a person or a smart speaker.
+  'alisa-ai': [name('Алис[аыеу](?:й|ю)? AI|Alice AI')],
+  gigachat: [name('ГигаЧат(?:а|у|ом|е)?|GigaChat')],
 
   // Tools. The bare word "transformers" is too close to the architecture.
   'hugging-face-transformers': [words('(?:hugging face |библиотек~ )transformers|transformers от hugging face')],
@@ -71,6 +74,8 @@ const MENTIONS: Record<string, RegExp[]> = {
   'kak-bezopasno-polzovatsya-ii-pomoshchnikami': [words('prompt injection|промпт[-‑ ]инъекци~|безопасност~ (?:языковых моделей|чат-ботов)|утечк~ (?:\\p{L}+ )?данных')],
   'kak-obuchit-svoyu-pervuyu-model-mashinnogo-obucheniya': [words('scikit-learn|основ~ (?:ИИ и )?машинного обучения')],
   'kak-ustroeno-doobuchenie-modeli-metodom-lora': [name('Q?LoRA')],
+
+  'kak-raspoznat-dipfejk': [words('дип[- ]?фейк~|deepfakes?')],
 
   // Cases
   'ii-v-medicine-analiz-medicinskih-snimkov': [words('рентген~|маммогра~|томограф~|медицинск~ (?:снимк~|изображени~)')],
