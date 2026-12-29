@@ -120,17 +120,17 @@
     "a-plus": {
       "title": "Алиса Плюс: справка",
       "url": "https://alice.yandex.ru/support/ru/assistant/alice-plus",
-      "checked": "2026-12-27"
+      "checked": "2026-12-29"
     },
     "y-plus": {
       "title": "Яндекс Плюс: тарифы и опции",
       "url": "https://yandex.ru/support/plus/ru/types",
-      "checked": "2026-12-27"
+      "checked": "2026-12-29"
     },
     "a-terms": {
       "title": "Алиса AI: условия использования",
       "url": "https://yandex.ru/legal/alice_chat/ru/",
-      "checked": "2026-12-27"
+      "checked": "2026-12-29"
     },
     "giga-terms": {
       "title": "GigaChat: пользовательское соглашение",
