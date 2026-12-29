@@ -1,0 +1,15 @@
+{
+  "id": "ca50a058b49fdbfd",
+  "slug": "evo4d-agentic-evolution-of-seen-unseen-4d-worlds-for-video-generation",
+  "title": "Evo4D: Agentic Evolution of Seen & Unseen 4D Worlds for Video Generation",
+  "url": "http://arxiv.org/abs/2612.45392v1",
+  "source": "arXiv",
+  "published_at": "2026-12-28T18:59:52Z",
+  "description": "Camera-controlled video generators simulate only what a camera sees. Once objects or ongoing actions leave the view, off-screen dynamics stall, breaking consistency across time and cameras. We trace this failure to state representation: these models passively cache past observations rather than modeling an underlying world, so unseen dynamics cannot progress coherently. We present Evo4D, an agentic framework that represents the world explicitly as an executable 4D scene program in Blender. Given a first frame and a prompt, a coding agent reconstructs the visible 3D scene, extends it into unseen regions, and evolves its dynamics over time through scripted motion and physics simulation. An independent critic agent audits the constructed scene and motion programs against rubrics derived from the inputs, routing failures back for closed-loop revision. Virtual cameras then render the verified 4D scene along target trajectories into proxy videos, which an off-the-shelf video model translates into photorealistic footage with faithful camera control. Because every camera observes one shared 4D world, off-screen events progress continuously in time and synchronized views agree across space.",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-29T13:32:08.460373+00:00"
+}

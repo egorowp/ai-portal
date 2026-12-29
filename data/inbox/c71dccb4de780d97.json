@@ -1,0 +1,18 @@
+{
+  "id": "c71dccb4de780d97",
+  "slug": "izmenenie-politiki-playstation-pozvolyaet-sony-ispolzovat-dannye",
+  "title": "Изменение политики PlayStation позволяет Sony использовать данные пользователей для обучения ИИ без возможности отказа",
+  "url": "https://habr.com/ru/articles/1126454/?utm_campaign=1126454&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: машинное обучение",
+  "published_at": "2026-12-29T07:09:40+00:00",
+  "description": "В сентябре Sony Interactive Entertainment обновила политику конфиденциальности PlayStation, позволив себе использовать личные данные пользователей для обучения моделей искусственного интеллекта и машинного обучения без возможности отказаться. Однако предупреждать об этом пользователей японская компания начала только к концу года.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-29T13:32:13.443367+00:00",
+  "signals": {
+    "priority": 55
+  },
+  "language": "ru"
+}

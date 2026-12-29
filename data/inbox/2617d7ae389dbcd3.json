@@ -1,0 +1,15 @@
+{
+  "id": "2617d7ae389dbcd3",
+  "slug": "rl-can-be-unscrambled-llm-checkpoints-show-what-was-really-rewarded",
+  "title": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
+  "url": "http://arxiv.org/abs/2612.45376v1",
+  "source": "arXiv",
+  "published_at": "2026-12-28T18:56:44Z",
+  "description": "Developers say what their language models were rewarded for, and outsiders have to take it on trust; even the log can be lost, incomplete or wrong. Copies saved during reinforcement learning hold a second record, and it can be unscrambled. Between two copies, training mixes thousands of responses into one weight change. Each trained response pushes its words up if it scored above average and down if below, so we can separate them again and see what was really rewarded. The clearest case: we trained four 30B models on one log claiming twelve penalties and really applied all of them, none, or half. The log cannot tell them apart; the weights got every claim right, 48 of 48. The check held on 8B math full fine-tuning across AdamW, Hybrid Muon, averaged checkpoints and PPO, and broke when Pure Muon updated the output matrix directly. In public runs, weights gave away all 479 hidden steps and, read blind, named the rewarded response in 94% of pairs (against chance on an imitation model). In a sealed test on an unopened 120B run, weights exposed 194 of 200 falsified logs when told where to look, a text judge tuned afterwards exposed 192, and a 25 kB one-bit digest keeping weights private",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-29T13:32:08.460736+00:00"
+}

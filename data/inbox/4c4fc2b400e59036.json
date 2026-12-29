@@ -1,0 +1,22 @@
+{
+  "id": "4c4fc2b400e59036",
+  "slug": "kak-my-avtomatizirovali-analiz-konkurentov-s-pomoshchyu-claude-code",
+  "title": "Как мы автоматизировали анализ конкурентов с помощью Claude Code",
+  "url": "https://habr.com/ru/companies/naumen/articles/1126688/?utm_campaign=1126688&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: ИИ",
+  "published_at": "2026-12-29T13:19:46+00:00",
+  "description": "Привет, Хабр! Меня зовут Таня, я продуктовый аналитик в команде Naumen Erudite — платформы для автоматизации клиентского сервиса и продаж с помощью голосовых роботов, чат‑ботов и ИИ‑агентов. Раньше на подробный анализ одного конкурента у меня уходило от одного до двух рабочих дней . Сейчас большую часть информации собирает Claude, и на ту же задачу я трачу от получаса до двух часов . К началу автоматизации у нас уже был отлаженный процесс. Хотелось сохранить и глубину исследования, и привычный формат работы с результатами. А еще очень не хотелось потратить сэкономленные на сборе информации часы на проверку того, что насобирала нейросеть. Расскажу, как мы перенесли наш процесс в Claude Code, зачем понадобились линтер и отдельный агент-ревьюер и как теперь используем накопленные исследования в работе над продуктом.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-29T13:32:12.717749+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "ru",
+  "generation_attempts": 1,
+  "generation_error": "AIProviderError: All AI providers failed: groq:ValueError: AI response is missing fields: summary, kids, general, pro, tags, openrouter:AIProviderError: Provider returned empty response (finish_reason=length, refusal=False, tool_calls=0)",
+  "last_attempt_at": "2026-12-29T13:45:47.083739+00:00",
+  "retry_after": "2026-12-29T14:45:47.083765+00:00"
+}

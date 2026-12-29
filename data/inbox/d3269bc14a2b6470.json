@@ -1,0 +1,18 @@
+{
+  "id": "d3269bc14a2b6470",
+  "slug": "tencent-hunyuan-releases-hypa-letting-coding-agents-control-robots",
+  "title": "Tencent Hunyuan Releases Hypa, Letting Coding Agents Control Robots Through Five Interfaces",
+  "url": "https://pandaily.com/tencent-hunyuan-hypa-physical-agent-hy4-hypa-robot-control",
+  "source": "Pandaily",
+  "published_at": "2026-12-29T01:53:18+00:00",
+  "description": "Tencent Hunyuan released Hypa, a framework that lets coding agents control robots. It says Hy4-Hypa raised dual-arm simulation success from 34.0% to 64.7%.",
+  "tags": [
+    "Китай"
+  ],
+  "status": "review",
+  "created_at": "2026-12-29T13:32:11.361746+00:00",
+  "signals": {
+    "priority": 65
+  },
+  "language": "en"
+}

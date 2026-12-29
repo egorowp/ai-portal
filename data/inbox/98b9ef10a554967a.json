@@ -1,0 +1,18 @@
+{
+  "id": "98b9ef10a554967a",
+  "slug": "vyshla-ling-3-3-flash-model-stala-rezhe-vydumyvat-i-oboshla-deepseek-v",
+  "title": "Вышла Ling-3.3-flash. Модель стала реже выдумывать и обошла DeepSeek в общем индексе",
+  "url": "https://habr.com/ru/companies/selectel/articles/1126390/?utm_campaign=1126390&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: машинное обучение",
+  "published_at": "2026-12-29T11:30:07+00:00",
+  "description": "Ant Group, китайская компания, которой принадлежит Alipay, выложила веса Ling-3.3-flash . Сделала она это незаметно, сам анонс появился только на следующий день. Предыдущая версия вышла всего 18 дней назад. Размер модели с тех пор не изменился, а результаты заметно выросли. Разбираемся, что в ней нового и кому она пригодится.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-29T13:32:13.443167+00:00",
+  "signals": {
+    "priority": 55
+  },
+  "language": "ru"
+}

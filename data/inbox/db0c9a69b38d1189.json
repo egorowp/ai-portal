@@ -1,0 +1,18 @@
+{
+  "id": "db0c9a69b38d1189",
+  "slug": "chatgpt-6-2-astra-proigrala-lyudyam-konkurs-smeshnyh-podpisej-v-74",
+  "title": "ChatGPT 6.2 Astra проиграла людям конкурс смешных подписей в 74% сравнений",
+  "url": "https://habr.com/ru/companies/syntx_ai/articles/1126110/?utm_campaign=1126110&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: машинное обучение",
+  "published_at": "2026-12-29T10:03:09+00:00",
+  "description": "Если вы просите нейросеть выбрать самый смешной или цепляющий вариант из десятка, она может подсунуть то, что нравится ей, а не вашему читателю. На юморе это хорошо видно в новом исследовании Mercor. Бывшие финалисты конкурса подписей журнала New Yorker в 74% сравнений предпочли шутку человека шутке GPT-6.2 Astra. А нейросети в роли судей выбирали подписи ИИ намного чаще, чем люди.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-29T13:32:13.443236+00:00",
+  "signals": {
+    "priority": 55
+  },
+  "language": "ru"
+}
