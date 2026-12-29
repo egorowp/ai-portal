@@ -3,8 +3,10 @@ import '@fontsource-variable/geologica/index.css';
 import '@fontsource-variable/golos-text/index.css';
 import '../styles/global.css';
 import Dots from '../components/Dots.astro';
+import Metrika from '../components/Metrika.astro';
 import { excerpt } from '../data/articles';
 import { cardImage } from '../data/cards';
+import { metrikaSettings } from '../data/metrika';
 import { GOOGLE_SITE_VERIFICATION } from '../data/verification';
 interface Props {
   title?: string;
@@ -48,6 +50,8 @@ const telegramChannel = /^@(\w+)$/.exec((import.meta.env.PUBLIC_TELEGRAM_CHANNEL
 // Cloudflare Web Analytics: no cookies, enabled only when the token is set.
 const analyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN || '';
 const analyticsBeacon = analyticsToken && !noindex ? JSON.stringify({ token: analyticsToken }) : '';
+// Yandex Metrica: off until its variables are set, and loads only after the reader agrees.
+const metrika = metrikaSettings(import.meta.env);
 const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
 ---
 <!doctype html>
@@ -128,6 +132,7 @@ const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
         <span>Независимый образовательный проект об искусственном интеллекте</span>
         <nav aria-label="Дополнительно">
           <a href={`${base}/about/`}>О проекте</a>
+          {metrika && <a href={`${base}/privacy/`}>Обработка данных</a>}
           <a href={`${base}/kids/`}>Для школьников</a>
           <a href={`${base}/pro/`}>Для специалистов</a>
           {telegramChannel && <a href={`https://t.me/${telegramChannel}`}>Telegram-канал</a>}
@@ -137,5 +142,6 @@ const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
         </nav>
       </div>
     </footer>
+    {metrika && !noindex && <Metrika id={metrika.id} />}
   </body>
 </html>

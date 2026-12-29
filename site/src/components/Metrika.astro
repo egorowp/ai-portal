@@ -1,0 +1,100 @@
+---
+/** Asks for consent and only then loads Yandex Metrica. */
+interface Props { id: string }
+const { id } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section id="consent" class="consent" aria-label="Согласие на сбор статистики" data-metrika={id} data-nosnippet hidden>
+  <div class="wrap">
+    <p>Можно ли собирать статистику вашего визита через Яндекс Метрику? Она использует cookie и помогает понять, что на сайте читают. Без разрешения Метрика не включится, а сайт будет работать как обычно. <a href={`${base}/privacy/consent/`}>Текст согласия</a> и <a href={`${base}/privacy/`}>политика обработки данных</a>.</p>
+    <div class="consent-buttons">
+      <button type="button" class="button" data-consent="yes">Разрешаю</button>
+      <button type="button" class="button" data-consent="no">Не разрешаю</button>
+    </div>
+  </div>
+</section>
+<script>
+  import { CONSENT_VERSION, decodeChoice, encodeChoice, type Choice } from '../data/metrika';
+
+  const KEY = 'ai-portal-metrika';
+  const banner = document.getElementById('consent')!;
+  const id = Number(banner.dataset.metrika);
+  const w = window as any;
+  let started = false;
+
+  const saved = () => { try { return decodeChoice(localStorage.getItem(KEY)); } catch { return null; } };
+
+  function start() {
+    if (started) return;
+    started = true;
+    w.ym = w.ym || function () { (w.ym.a = w.ym.a || []).push(arguments); };
+    w.ym.l = Date.now();
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://mc.yandex.ru/metrika/tag.js';
+    document.head.append(script);
+    // Session Replay stays off: it records far more than the site needs.
+    w.ym(id, 'init', { clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: false, params: { consent: CONSENT_VERSION } });
+    watchReading();
+  }
+
+  /** Goal "read_end": the end of the text was on the screen, at least 15 seconds after counting began. */
+  function watchReading() {
+    const end = document.querySelector('.reader .level-art') || document.querySelector('.reader');
+    if (!end) return;
+    let visible = false;
+    let ready = false;
+    let sent = false;
+    const check = () => {
+      if (!visible || !ready || sent) return;
+      sent = true;
+      observer.disconnect();
+      w.ym(id, 'reachGoal', 'read_end', { level: document.documentElement.dataset.level });
+    };
+    const observer = new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; check(); });
+    observer.observe(end);
+    setTimeout(() => { ready = true; check(); }, 15_000);
+  }
+
+  /** Removes what Metrica has stored on this site. */
+  function forget() {
+    const names = document.cookie.split('; ').map((item) => item.split('=')[0]).filter((name) => name.startsWith('_ym'));
+    const parts = location.hostname.split('.');
+    const domains = ['', ...parts.slice(0, -1).map((_, index) => `; domain=.${parts.slice(index).join('.')}`)];
+    for (const name of names) for (const domain of domains) document.cookie = `${name}=; path=/; max-age=0${domain}`;
+    for (const storage of ['localStorage', 'sessionStorage'] as const) {
+      try {
+        for (const key of Object.keys(window[storage])) if (key.startsWith('_ym')) window[storage].removeItem(key);
+      } catch {}
+    }
+  }
+
+  function showStatus(choice: Choice | null) {
+    const status = document.getElementById('consent-status');
+    if (status) status.textContent = choice === 'yes' ? 'Сейчас вы разрешаете сбор статистики.' : choice === 'no' ? 'Сейчас сбор статистики запрещён.' : 'Вы ещё не сделали выбор. Пока его нет, статистика не собирается.';
+  }
+
+  function choose(choice: Choice) {
+    try { localStorage.setItem(KEY, encodeChoice(choice)); } catch {}
+    banner.hidden = true;
+    showStatus(choice);
+    if (choice === 'yes') { start(); return; }
+    forget();
+    // A counter that is already running stops only with the page.
+    if (started) { w[`disableYaCounter${id}`] = true; location.reload(); }
+  }
+
+  document.addEventListener('click', (event) => {
+    const button = (event.target as Element).closest?.<HTMLElement>('[data-consent]');
+    if (button) choose(button.dataset.consent as Choice);
+  });
+
+  const choice = saved();
+  showStatus(choice);
+  if (choice === 'yes') start();
+  else {
+    // The counter may have written once more while the page was closing.
+    if (choice === 'no') forget();
+    banner.hidden = choice !== null;
+  }
+</script>
