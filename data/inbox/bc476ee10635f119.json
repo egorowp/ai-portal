@@ -1,0 +1,19 @@
+{
+  "id": "bc476ee10635f119",
+  "slug": "sand-ai-magi-2",
+  "title": "sand-ai/MAGI-2",
+  "url": "https://huggingface.co/sand-ai/MAGI-2",
+  "source": "Hugging Face",
+  "published_at": "2026-12-20T10:55:29.000Z",
+  "description": "Задача: text-to-video. Библиотека: magi-2. Статистика Hugging Face: загрузок: 80, лайков: 563. Теги: magi-2, safetensors, video-generation, audio-generation, text-to-video, image-to-video, mixture-of-experts.",
+  "tags": [
+    "models",
+    "Hugging Face"
+  ],
+  "status": "review",
+  "created_at": "2026-12-30T12:51:24.119181+00:00",
+  "signals": {
+    "likes": 563,
+    "downloads": 80
+  }
+}

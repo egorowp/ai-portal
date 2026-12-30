@@ -1,0 +1,15 @@
+{
+  "id": "1c30298c9f2f0931",
+  "slug": "which-interventions-leave-the-training-set-guidance-and-composition-in",
+  "title": "Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching",
+  "url": "http://arxiv.org/abs/2612.47173v1",
+  "source": "arXiv",
+  "published_at": "2026-12-29T18:54:34Z",
+  "description": "For a finite training set, the exact field of conditional flow matching, which networks approximate, memorises: its deterministic flow returns training examples almost surely. Which modifications of this field, by label noise, classifier-free guidance or compositional generation, move its endpoints off the training set? If every combined field gives all training examples positive weight, as under Gaussian label noise, then fixed positive mixtures and fixed affine combinations of two fields, guidance included, only change how often each example is returned; if a trained sampler copies less under them, the endpoint law of the exact flow does not account for it. Leaving the training set at constant coefficients then takes three or more fields, some subtracted. The conjunction of two conditions averages their fields and subtracts the unconditional one. If they favour one example each with log-odds $2B$, and no third example is as near to the midpoint of the two, it ends at this midpoint, a blend, with positive probability exactly when the guidance weight exceeds $1/\\sinh^2B$. Without label noise, two classes that share no example can blend at every nonnegative weight; for guidance at o",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-30T12:51:22.688510+00:00"
+}

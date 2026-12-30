@@ -1,0 +1,15 @@
+{
+  "id": "76f392979865f6f7",
+  "slug": "poisson-limits-of-bernoulli-bandits",
+  "title": "Poisson Limits of Bernoulli Bandits",
+  "url": "http://arxiv.org/abs/2612.47167v1",
+  "source": "arXiv",
+  "published_at": "2026-12-29T18:52:23Z",
+  "description": "We study Bernoulli bandits in the ``hard luck'' parameter regime, where the success probabilities are small across actions and contexts, and the time horizon scales inversely with the success probability level. In this regime, we show that the process-level dynamics of a broad class of randomized policies in a discrete-time Bernoulli bandit can be approximated by those of corresponding policies in a continuous-time Poisson bandit. In the limiting model, cumulative reward is driven by Poisson processes associated with possible action and context pairs, each with an unknown success rate per unit of sampling effort. The approximation captures the essential dynamics---in the limit of small success probabilities, randomness from action selection and exogenous contexts averages out, leaving only randomness from success arrivals. Between success arrivals, the dynamics evolve predictably according to an ordinary differential equation, conditional on the sampling allocations and observed successes so far. The Poisson bandit thus provides a simpler description of the dynamics in the hard luck regime. This simpler description also supports efficient simulation-based offline tuning of paramete",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-30T12:51:22.688795+00:00"
+}

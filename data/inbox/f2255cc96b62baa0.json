@@ -1,0 +1,18 @@
+{
+  "id": "f2255cc96b62baa0",
+  "slug": "kak-dlina-embeddinga-pomogaet-populyarnym-tovaram-podnyatsya-v",
+  "title": "Как длина эмбеддинга помогает популярным товарам подняться в рекомендациях",
+  "url": "https://habr.com/ru/companies/rwb/articles/1125278/?utm_campaign=1125278&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: машинное обучение",
+  "published_at": "2026-12-30T12:42:18+00:00",
+  "description": "Андрей Атаманюк из RecSys Lab RWB рассказывает про механизм обучения энкодеров в рекомендательных системах — про первую статью от RWB, принятую на main track A* конференции.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-30T12:51:27.894976+00:00",
+  "signals": {
+    "priority": 55
+  },
+  "language": "ru"
+}

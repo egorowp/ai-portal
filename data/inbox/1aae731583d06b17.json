@@ -1,0 +1,15 @@
+{
+  "id": "1aae731583d06b17",
+  "slug": "precisegen-enabling-precise-image-generation-and-editing-in-unified",
+  "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+  "url": "http://arxiv.org/abs/2612.47191v1",
+  "source": "arXiv",
+  "published_at": "2026-12-29T18:59:57Z",
+  "description": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices o",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-30T12:51:22.688104+00:00"
+}

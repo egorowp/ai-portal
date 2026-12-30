@@ -1,0 +1,18 @@
+{
+  "id": "5d908f823eae5574",
+  "slug": "sledstvie-vedet-habr-razbiraem-ograblenie-zubotehnika-shpaka",
+  "title": "Следствие ведёт Хабр: разбираем ограбление зуботехника Шпака",
+  "url": "https://habr.com/ru/companies/studyai/articles/1127074/?utm_campaign=1127074&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: ИИ",
+  "published_at": "2026-12-30T12:33:48+00:00",
+  "description": "Новый год совсем близко, а значит, самое время вспомнить старую добрую советскую классику! Сегодня Хабр проведёт небольшое расследование о том, сколько потерял Шпак в советских рублях после налёта Милославского и откуда у него могли быть такие деньги. Для наведения справок нам поможет GPT Astra 6.3.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-30T12:51:27.158180+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "ru"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "fa0327b1b67d4054",
+  "slug": "kak-my-obuchili-pii-model-na-399-mb-dlya-llm-shlyuza-i-pochemu-rubert",
+  "title": "Как мы обучили PII-модель на 399 МБ для LLM-шлюза — и почему ruBERT проиграл на реальном трафике",
+  "url": "https://habr.com/ru/companies/agima/articles/1127056/?utm_campaign=1127056&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: ИИ",
+  "published_at": "2026-12-30T12:02:37+00:00",
+  "description": "Запретить сотрудникам внешние LLM или пустить и замаскировать данные? Мы в AGIMA выбрали второй путь — и обнаружили, что готовые NER-модели ломаются на живом IT-трафике: маскируют «Москву», FastAPI и пути к файлам. Рассказываем, как обучили компактную PII-модель на mDeBERTa-v3 (399 МБ RAM, 17,3 мс на CPU), нашли четыре артефакта в открытом РФ-корпусе ПДн и почему ruBERT в честной абляции выиграл публичный бенчмарк, но провалился на реальном проде.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-30T12:51:27.158381+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "ru"
+}

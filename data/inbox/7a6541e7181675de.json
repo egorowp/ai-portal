@@ -1,0 +1,18 @@
+{
+  "id": "7a6541e7181675de",
+  "slug": "durov-pohvalil-tinyasr-my-sravnili-ee-s-whisper-parakeet-i-gigaam-na",
+  "title": "Дуров похвалил TinyASR. Мы сравнили её с Whisper, Parakeet и GigaAM на русской речи с английскими терминами",
+  "url": "https://habr.com/ru/articles/1126852/?utm_campaign=1126852&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: ИИ",
+  "published_at": "2026-12-30T12:22:38+00:00",
+  "description": "Недавно господин Дуров прорекламировал у себя в канале новую модель Telegram для распознавания речи, TinyASR . По его словам, она вышла на первое место на Hugging Face среди всех моделей и лучше всех переводит речь в текст прямо на устройстве, причём на 75 языках. Обучали её для приложений Telegram, но пользоваться может кто угодно и бесплатно. Мы решили её попробовать и сравнить с мировыми аналогами: Whisper от OpenAI и Parakeet от NVIDIA. И... с гигачатной моделью, GigaAM от Сбера. Она показала себя хорошо. Настолько, что на русской и смешанной речи ошиблась реже всех...",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-30T12:51:27.158248+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "ru"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "1e43cf39145c5818",
+  "slug": "prodolzhenie-activation-steering-opasnaya-igrushka",
+  "title": "Продолжение. Activation Steering — опасная игрушка",
+  "url": "https://habr.com/ru/articles/1126838/?utm_campaign=1126838&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: ИИ",
+  "published_at": "2026-12-30T10:57:31+00:00",
+  "description": "Совсем недавно я писал пост про Activation Steering , в котором я упомянул о том, что этот метод не является надежным. В этом посте мы попробуем ответить на вопрос \"Почему же все-таки этот метод не является надежным?\".",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-30T12:51:27.158696+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "ru"
+}

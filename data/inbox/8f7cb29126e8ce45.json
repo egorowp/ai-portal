@@ -1,0 +1,18 @@
+{
+  "id": "8f7cb29126e8ce45",
+  "slug": "v-dedicated-inference-poyavilas-inkling-2-mini-kompaktnaya-otkrytaya",
+  "title": "В Dedicated Inference появилась Inkling 2 Mini — компактная открытая модель для ИИ-агентов и кода",
+  "url": "https://habr.com/ru/companies/selectel/articles/1126764/?utm_campaign=1126764&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: ИИ",
+  "published_at": "2026-12-30T11:01:31+00:00",
+  "description": "Привет, Хабр! В каталоге Dedicated Inference , сервиса для запуска ИИ-моделей на выделенных ресурсах Selectel, появилась Inkling 2 Mini. Модель можно использовать в качестве помощника в мультиагентных системах, например, для работы с кодом и поиска информации. Выпущена с открытыми весами — ее можно использовать для исследований, дообучать на своих данных и интегрировать со сторонними продуктами.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-30T12:51:27.158633+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "ru"
+}
