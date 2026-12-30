@@ -12,7 +12,7 @@
     "DeepSeek",
     "Qwen"
   ],
-  "status": "review",
+  "status": "approved",
   "created_at": "2026-12-29T13:32:13.443110+00:00",
   "signals": {
     "priority": 55
@@ -34,11 +34,11 @@
   ],
   "review": {
     "assigned_to": null,
-    "reviewed_by": null,
-    "reviewed_at": null,
-    "decision": null,
-    "comment": null,
-    "revision": 0,
+    "reviewed_by": "val",
+    "reviewed_at": "2026-12-30T21:25:21.402Z",
+    "decision": "approve",
+    "comment": "",
+    "revision": 1,
     "history": [
       {
         "action": "generated",
@@ -53,6 +53,14 @@
         "actor": "ai-agent",
         "timestamp": "2026-12-29T13:46:54.500032+00:00",
         "comment": "Вторая проверка (groq, openai/gpt-oss-120b): исправлено мест — 0"
+      },
+      {
+        "action": "approve",
+        "status": "approved",
+        "actor": "val",
+        "actor_name": "Val",
+        "timestamp": "2026-12-30T21:25:21.402Z",
+        "comment": ""
       }
     ]
   },
