@@ -1,0 +1,18 @@
+{
+  "id": "3e8b7f319384974e",
+  "slug": "china-telecom-open-sources-xing4-1-flash-a-285b-agentic-model-trained",
+  "title": "China Telecom Open-Sources Xing4.1-Flash, a 285B Agentic Model Trained on Ascend 910C",
+  "url": "https://pandaily.com/china-telecom-xing4-1-flash-285b-ascend-open-weight-release",
+  "source": "Pandaily",
+  "published_at": "2026-12-31T07:03:45+00:00",
+  "description": "China Telecom's XingChen AGI Lab open-sourced Xing4.1-Flash, a 285B MoE model trained on 8,192 Ascend 910C chips, the formal release after November's preview.",
+  "tags": [
+    "Китай"
+  ],
+  "status": "review",
+  "created_at": "2026-12-31T13:07:21.703977+00:00",
+  "signals": {
+    "priority": 65
+  },
+  "language": "en"
+}

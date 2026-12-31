@@ -1,0 +1,18 @@
+{
+  "id": "703c5f70033c0a74",
+  "slug": "do-124-tok-s-na-qwen4-35b-na-noutbuchnoj-rtx-2070-super-8-gb-razgon",
+  "title": "До 124 tok/s на Qwen4-35B на ноутбучной RTX 2070 Super (8 ГБ): разгон под Turing и тест против Tesla T4 16 ГБ",
+  "url": "https://habr.com/ru/articles/1127176/?utm_campaign=1127176&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: машинное обучение",
+  "published_at": "2026-12-30T17:13:47+00:00",
+  "description": "Пробую выжать максимум из 35-миллиардной Qwen4-35B-A3B на 6-летнем ноутбуке с RTX 2070 Super (8 ГБ) под обычной Windows 11 и сравниваю с облачной Colab Tesla T4 на 16 ГБ. В llama.cpp модель ползала на 4-11 tok/s, в итоге удалось довести её до 97,7 tok/s в среднем и 123,5 в пике с контекстом 131K и Vision - и неожиданно обогнать 16-гигабайтную T4.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-31T13:07:24.258121+00:00",
+  "signals": {
+    "priority": 55
+  },
+  "language": "ru"
+}

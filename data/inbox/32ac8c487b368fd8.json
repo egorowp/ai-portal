@@ -1,0 +1,18 @@
+{
+  "id": "32ac8c487b368fd8",
+  "slug": "kak-silero-nauchila-supertonic-3-govorit-po-russki",
+  "title": "Как Silero научила Supertonic 3 говорить по-русски",
+  "url": "https://habr.com/ru/articles/1127224/?utm_campaign=1127224&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: машинное обучение",
+  "published_at": "2026-12-30T22:31:10+00:00",
+  "description": "Привет, Хабр! Сегодня хочу рассказать о развитии нашего приложения SayFable. Мы уже опубликовали сборку 24 (бета в TestFlight), а в текущей статье хочу описать, что в приложении нового и почему вам это может быть интересно.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2026-12-31T13:07:24.257985+00:00",
+  "signals": {
+    "priority": 55
+  },
+  "language": "ru"
+}

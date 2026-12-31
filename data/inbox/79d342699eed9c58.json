@@ -1,0 +1,15 @@
+{
+  "id": "79d342699eed9c58",
+  "slug": "in-context-calibration-enables-universal-motor-decoding-across",
+  "title": "In-context calibration enables universal motor decoding across individuals, tasks and species",
+  "url": "http://arxiv.org/abs/2612.49156v1",
+  "source": "arXiv",
+  "published_at": "2026-12-30T18:59:37Z",
+  "description": "Motor decoders translate brain activity into movement, yet recorded neural populations rarely share a fixed correspondence across individuals or remain stable over time. As a result, even large pretrained motor decoders require fine-tuning or new unit embeddings whenever a subject, task or session changes. Here we introduce PANEA, a motor decoder that generalizes to novel brains across species without fine-tuning. By combining in-context estimation with population functional inversion, PANEA adapts to new subjects without any weight updates. Given a few calibration trials pairing neural activity with movement, an in-context estimator infers a functional descriptor independently for each unit or channel. A temporal decoder then performs population functional inversion, combining incoming neural activity with the calibration context to predict continuous movement in a single forward pass. Pretrained solely on macaque motor-execution recordings and simulated trajectories, PANEA transferred directly to unseen macaques, novel effectors and clinical human motor imagery. Across all nine offline velocity benchmarks, it ranked first with ten calibration trials and widened its lead under 75%",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-31T13:07:17.449803+00:00"
+}

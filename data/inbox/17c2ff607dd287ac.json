@@ -1,0 +1,15 @@
+{
+  "id": "17c2ff607dd287ac",
+  "slug": "focusbranch-2-fast-few-pixel-robustness-verification-on-gpus",
+  "title": "FocusBranch 2: Fast Few-Pixel Robustness Verification on GPUs",
+  "url": "http://arxiv.org/abs/2612.49125v1",
+  "source": "arXiv",
+  "published_at": "2026-12-30T18:52:48Z",
+  "description": "Changing a few pixels can be enough to flip an image classifier's prediction. Proving that no such perturbation exists is a combinatorial problem: even for five pixels, an MNIST image has over $10^{12}$ sets of pixels to rule out. FocusBranch tackles this problem by branch-and-bound over nodes, i.e., sets of perturbed images, and verifies more instances than earlier tools. However, its evaluation took hundreds of GPU-hours and still left 12% of the instances unresolved. We present FocusBranch 2, a re-engineered implementation that accelerates every stage of the verification process. (1) For searching nodes, it vectorizes the generator of covering blocks on the GPUs, and uses an Apriori join for building the next level of concrete nodes, which reduces the complexity from quadratic to almost linear. (2) For bounding nodes, it uses two fused kernels that read the coefficients of affine bounds only once, one for $\\ell_0$ concretization and one for ReLU back-substitution. It also adopts existing techniques, namely sparse back-substitution, pruning of stable neurons, and interval bounds. (3) For solving the remaining hard nodes, it splits their input boxes, which considerably reduces the",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2026-12-31T13:07:17.450599+00:00"
+}
