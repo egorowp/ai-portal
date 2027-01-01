@@ -13,7 +13,7 @@
     "Ollama",
     "бенчмарк"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-31T13:07:23.226410+00:00",
   "signals": {
     "priority": 60
@@ -61,10 +61,18 @@
         "actor_name": "Val",
         "timestamp": "2027-01-01T10:09:21.762Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2027-01-01T10:10:07.731Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "groq",
   "ai_model": "openai/gpt-oss-120b",
-  "generated_at": "2026-12-31T13:13:54.105834+00:00"
+  "generated_at": "2026-12-31T13:13:54.105834+00:00",
+  "site_published_at": "2027-01-01T10:10:07.731Z"
 }
