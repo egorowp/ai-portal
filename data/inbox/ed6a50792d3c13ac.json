@@ -1,0 +1,15 @@
+{
+  "id": "ed6a50792d3c13ac",
+  "slug": "clio-long-video-generation-with-memory-caching",
+  "title": "Clio: Long Video Generation with Memory Caching",
+  "url": "http://arxiv.org/abs/2612.51179v1",
+  "source": "arXiv",
+  "published_at": "2026-12-31T18:56:41Z",
+  "description": "Long video generation requires models to maintain visual fidelity, temporal coherence, and semantic consistency across many scenes. Diffusion Transformers provide strong generative backbones, but scaling them to long durations remains difficult because full attention over the entire video history is prohibitively expensive. Recent approaches based on neural memories offer a more scalable alternative, yet they can still struggle to retain and reuse relevant information from earlier video segments, leading to degraded coherence over long horizons. Motivated by this gap, We present Clio, a scalable framework for long video generation that enhances neural memories with a caching mechanism. Clio caches compact representations of video context at segment boundaries and retrieves relevant cached memories when generating segments. By integrating these retrieved memories with the online memory state, the model reuses long-range information without attending to all past tokens. Combining local self-attention for short-range visual detail with cached neural memories for long-range consistency, Clio enables efficient long video generation while better preserving temporal and semantic coherence",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2027-01-01T13:40:01.081059+00:00"
+}

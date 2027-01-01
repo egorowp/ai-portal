@@ -1,0 +1,15 @@
+{
+  "id": "2b345482ee1ee66f",
+  "slug": "sapience-a-hybrid-architecture-for-long-context-reasoning-and",
+  "title": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+  "url": "http://arxiv.org/abs/2612.51130v1",
+  "source": "arXiv",
+  "published_at": "2026-12-31T18:45:25Z",
+  "description": "Frontier models meet long inputs by widening the context window. Complementary learning systems theory predicts that a transformer alone is incomplete: like a neocortex without a hippocampus, one substrate cannot serve both fast episodic recall and slow generalization. In Sapience, a replaceable transformer reader works beside a persistent, versioned store that keeps what it has read, records which facts replaced which, selects the few facts each question needs and supplies weight-update material. The theory is an analogy for testable predictions, with no anatomical claim. With the reader fixed, ~700 tokens from the store instead of a ~959K-token raw window lift 3-hop accuracy from 34.4% to 66.7%, mostly through fact extraction at ingest (all extracted facts: 67.8%; BM25+dense over them: 60.0%, 3 draws, n.s. vs the store). On one benchmark selection holds ~82% from 2M to 1B tokens (3 seeds at 2M-10M, n=100/scale/seed). The store's record of which value replaced which beats naive relevance retrieval by +40.4pp on real Wikipedia revision histories. In an internally pre-registered design, replay from the store (phase-1 training rows verbatim) cuts forgetting in two-phase LoRA of <=8B ",
+  "tags": [
+    "research",
+    "arXiv"
+  ],
+  "status": "review",
+  "created_at": "2027-01-01T13:40:01.081290+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "4d09a7ddd9e8a5e4",
+  "slug": "huawei-says-atlas-650e-pushes-deepseek-v4-1-flash-decode-throughput",
+  "title": "Huawei Says Atlas 650E Pushes DeepSeek-V4.1-Flash Decode Throughput Past 5,000 Tokens/s",
+  "url": "https://pandaily.com/huawei-ascend-atlas-650e-deepseek-v4-1-flash-inference-optimization",
+  "source": "Pandaily",
+  "published_at": "2027-01-01T01:40:36+00:00",
+  "description": "Huawei says its Ascend Atlas 650E pushed DeepSeek-V4.1-Flash per-card decode throughput past 5,000 tokens/s at 128K context in a vLLM-Ascend v0.35.0rc proof-of-concept build.",
+  "tags": [
+    "Китай"
+  ],
+  "status": "review",
+  "created_at": "2027-01-01T13:40:07.270973+00:00",
+  "signals": {
+    "priority": 65
+  },
+  "language": "en"
+}

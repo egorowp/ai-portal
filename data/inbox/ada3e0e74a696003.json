@@ -1,0 +1,18 @@
+{
+  "id": "ada3e0e74a696003",
+  "slug": "rag-na-net-i-pgvector-chto-realno-povliyalo-na-kachestvo",
+  "title": "RAG на .NET и pgvector: что реально повлияло на качество",
+  "url": "https://habr.com/ru/articles/1127324/?utm_campaign=1127324&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: ИИ",
+  "published_at": "2026-12-31T15:43:58+00:00",
+  "description": "Я backend-разработчик на .NET, разбираюсь с LLM и собрал RAG, чтобы понять, что в нём на самом деле влияет на качество. Это вопросно-ответная система по 50 публичным PDF с тарифами банка. Она работает целиком локально, на ноутбучной видеокарте с 8 ГБ памяти: .NET 10, PostgreSQL с pgvector и Ollama.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2027-01-01T13:40:08.543029+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "ru"
+}

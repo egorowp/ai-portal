@@ -1,0 +1,18 @@
+{
+  "id": "fb8bbded059f62c0",
+  "slug": "claude-ai-pomog-vernut-k-zhizni-linux-na-rabochih-stanciyah-sun",
+  "title": "Claude AI помог вернуть к жизни Linux на рабочих станциях Sun Microsystems конца 1980-х годов",
+  "url": "https://habr.com/ru/articles/1127400/?utm_campaign=1127400&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: ИИ",
+  "published_at": "2027-01-01T11:37:25+00:00",
+  "description": "В этом году ядро ​​Linux лишилось поддержки многих устаревших аппаратных платформ. Однако в сфере поддержки «винтажного» оборудования для Linux есть исключение — архитектура Motorola 68 000 (m68k), работа над которой продолжается. Благодаря помощи ИИ и больших языковых моделей, в том числе Claude, поддержку рабочих станций Sun-3 UNIX конца 1980-х годов удалось восстановить .",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2027-01-01T13:40:08.542820+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "ru"
+}
