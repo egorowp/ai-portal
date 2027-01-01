@@ -13,7 +13,7 @@
     "Ollama",
     "бенчмарк"
   ],
-  "status": "review",
+  "status": "approved",
   "created_at": "2026-12-31T13:07:23.226410+00:00",
   "signals": {
     "priority": 60
@@ -34,11 +34,11 @@
   ],
   "review": {
     "assigned_to": null,
-    "reviewed_by": null,
-    "reviewed_at": null,
-    "decision": null,
-    "comment": null,
-    "revision": 0,
+    "reviewed_by": "val",
+    "reviewed_at": "2027-01-01T10:09:21.762Z",
+    "decision": "approve",
+    "comment": "",
+    "revision": 1,
     "history": [
       {
         "action": "generated",
@@ -53,6 +53,14 @@
         "actor": "ai-agent",
         "timestamp": "2026-12-31T13:13:54.105830+00:00",
         "comment": "Вторая проверка (groq, openai/gpt-oss-120b): исправлено мест — 4"
+      },
+      {
+        "action": "approve",
+        "status": "approved",
+        "actor": "val",
+        "actor_name": "Val",
+        "timestamp": "2027-01-01T10:09:21.762Z",
+        "comment": ""
       }
     ]
   },
