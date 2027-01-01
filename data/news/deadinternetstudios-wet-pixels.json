@@ -13,7 +13,7 @@
     "пиксель-арт",
     "геймдев"
   ],
-  "status": "review",
+  "status": "approved",
   "created_at": "2026-12-31T13:07:20.019498+00:00",
   "signals": {
     "stars": 3321,
@@ -36,11 +36,11 @@
   ],
   "review": {
     "assigned_to": null,
-    "reviewed_by": null,
-    "reviewed_at": null,
-    "decision": null,
-    "comment": null,
-    "revision": 0,
+    "reviewed_by": "val",
+    "reviewed_at": "2027-01-01T10:09:55.939Z",
+    "decision": "approve",
+    "comment": "",
+    "revision": 1,
     "history": [
       {
         "action": "generated",
@@ -55,6 +55,14 @@
         "actor": "ai-agent",
         "timestamp": "2026-12-31T13:11:50.861776+00:00",
         "comment": "Вторая проверка (groq, openai/gpt-oss-120b): исправлено мест — 1"
+      },
+      {
+        "action": "approve",
+        "status": "approved",
+        "actor": "val",
+        "actor_name": "Val",
+        "timestamp": "2027-01-01T10:09:55.939Z",
+        "comment": ""
       }
     ]
   },
