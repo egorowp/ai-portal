@@ -13,7 +13,7 @@
     "пиксель-арт",
     "геймдев"
   ],
-  "status": "approved",
+  "status": "published",
   "created_at": "2026-12-31T13:07:20.019498+00:00",
   "signals": {
     "stars": 3321,
@@ -63,10 +63,18 @@
         "actor_name": "Val",
         "timestamp": "2027-01-01T10:09:55.939Z",
         "comment": ""
+      },
+      {
+        "action": "published",
+        "status": "published",
+        "actor": "github-actions[bot]",
+        "timestamp": "2027-01-01T10:10:59.645Z",
+        "comment": "GitHub Pages deployment completed successfully"
       }
     ]
   },
   "ai_provider": "gemini",
   "ai_model": "gemini-3.8-flash",
-  "generated_at": "2026-12-31T13:11:50.861780+00:00"
+  "generated_at": "2026-12-31T13:11:50.861780+00:00",
+  "site_published_at": "2027-01-01T10:10:59.645Z"
 }
