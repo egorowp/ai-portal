@@ -220,9 +220,18 @@ h1 { font-size: 46px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025
 /* About */
 .about { max-width: 760px; }
 .about h2 { margin: 40px 0 12px; font-size: 28px; }
-.about p, .about ol { margin: 0 0 14px; }
-.about ol { padding-left: 24px; }
+.about p, .about ol, .about ul { margin: 0 0 14px; }
+.about ol, .about ul { padding-left: 24px; }
+.page-head .lead + .meta { margin-top: 12px; }
 .about li + li { margin-top: 10px; }
+
+/* Consent to statistics: sticks to the bottom and never covers the footer. */
+.consent { position: sticky; bottom: 0; z-index: 1; border-top: 2px solid var(--ink); background: #fff; }
+.consent .wrap { display: flex; align-items: center; gap: 16px 40px; padding-block: 18px; }
+.consent p { flex: 1; margin: 0; font-size: 16px; }
+.consent-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.consent .consent-buttons { flex: none; margin: 0; }
+.consent-buttons .button { font: inherit; font-weight: 600; cursor: pointer; }
 
 /* Digest */
 .issue-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px 48px; }
@@ -285,6 +294,9 @@ mark { padding: 0 2px; border-radius: 3px; background: var(--yellow); color: var
   .logo .dots { width: 20px; height: 20px; }
   .site-header nav { order: 1; flex-basis: 100%; justify-content: space-between; gap: 8px; font-size: clamp(13.5px, 4.2vw, 16px); }
   .site-footer { margin-top: 48px; }
+  .consent .wrap { flex-direction: column; align-items: stretch; gap: 12px; padding-block: 14px; }
+  .consent p { font-size: 15px; line-height: 1.4; }
+  .consent .button { flex: 1; min-height: 46px; padding: 0 12px; }
 
   /* Panels run edge to edge. */
   .panel { margin-inline: -20px; padding: 28px 20px; border-radius: 0; }
