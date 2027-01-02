@@ -1,0 +1,18 @@
+{
+  "id": "7415615590fc67d7",
+  "slug": "kak-zapihnut-shahmatnyj-dvizhok-v-1-kb-i-obygrat-im-sovremennye",
+  "title": "Как запихнуть шахматный движок в 1 КБ — и обыграть им современные флагманские нейросети",
+  "url": "https://habr.com/ru/articles/1127548/?utm_campaign=1127548&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: машинное обучение",
+  "published_at": "2027-01-02T08:47:04+00:00",
+  "description": "1,023 байта кода на C — без нейросетей, дебютных книг и гигабайтных весов. И этот малыш побил 17-летний рекорд Toledo Nanochess, отобрал 5 побед у Stockfish 2100 и выиграл 45 из 50 партий у флагманских нейросетей (Gemini 4, DeepSeek, Claude и GPT). Рассказываю, как мы выжали максимум из 1 КБ и где проходит физический потолок такого кода.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2027-01-02T12:14:26.558392+00:00",
+  "signals": {
+    "priority": 55
+  },
+  "language": "ru"
+}

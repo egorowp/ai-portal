@@ -1,0 +1,22 @@
+{
+  "id": "9f7e086a0139ada1",
+  "slug": "iskusstvennyj-intellekt-ot-ady-lavlejs-do-lichnogo-naparnika-v-kode",
+  "title": "Искусственный интеллект: от Ады Лавлейс до личного напарника в коде",
+  "url": "https://habr.com/ru/articles/1127590/?utm_campaign=1127590&utm_source=habrahabr&utm_medium=rss",
+  "source": "Хабр: ИИ",
+  "published_at": "2027-01-02T12:08:08+00:00",
+  "description": "Ещё в 1843 году Ада Лавлейс предупреждала: вычислительная машина способна делать лишь то, что мы умеем ей приказать. Спустя почти два века это правило никуда не делось — изменились только масштабы алгоритмов. В статье разбираем, почему одни люди боятся нейросетей, а другие слепо перекладывают на них всю работу, почему ответ модели на 50% зависит от точности вашего вопроса и как автор с помощью ИИ освоил C# и WPF, но всё равно пишет код короче нейросети.",
+  "tags": [
+    "Хабр"
+  ],
+  "status": "review",
+  "created_at": "2027-01-02T12:14:25.569480+00:00",
+  "signals": {
+    "priority": 60
+  },
+  "language": "ru",
+  "generation_attempts": 1,
+  "generation_error": "AIProviderError: All AI providers failed: gemini:InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}], groq:ValueError: AI response must be a JSON object, openrouter:AIProviderError: Provider returned empty response (finish_reason=length, refusal=False, tool_calls=0)",
+  "last_attempt_at": "2027-01-02T12:20:26.635976+00:00",
+  "retry_after": "2027-01-02T13:20:26.636009+00:00"
+}

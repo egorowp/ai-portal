@@ -1,0 +1,18 @@
+{
+  "id": "7d4f54becb6ac32e",
+  "slug": "huawei-cloud-unveils-rsi-for-infra-using-ai-agents-to-tune-ascend",
+  "title": "Huawei Cloud Unveils RSI for Infra, Using AI Agents to Tune Ascend Operators",
+  "url": "https://pandaily.com/huawei-cloud-rsi-for-infra-ascend-multi-agent-operator-tuning",
+  "source": "Pandaily",
+  "published_at": "2027-01-02T01:55:14+00:00",
+  "description": "Huawei Cloud introduced RSI for Infra, a multi-agent system for tuning Ascend operators, and says it cut DeepSeek-V4.1-Flash single-step decode latency by 49.4%.",
+  "tags": [
+    "Китай"
+  ],
+  "status": "review",
+  "created_at": "2027-01-02T12:14:24.139374+00:00",
+  "signals": {
+    "priority": 65
+  },
+  "language": "en"
+}
